@@ -68,7 +68,7 @@ class StudyHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(400, {"error": "Invalid JSON"})
                 return
             state = load_state()
-            for k in ("progress", "tasks", "dailyLog", "focusLog", "focusSessions", "revision", "notes", "settings", "clips"):
+            for k in ("progress", "tasks", "dailyLog", "focusLog", "focusSessions", "revision", "notes", "settings", "clips", "removedSchedule"):
                 if k in incoming and isinstance(incoming[k], (dict, list)):
                     state[k] = incoming[k]
             save_state(state)
