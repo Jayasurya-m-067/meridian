@@ -17,6 +17,11 @@ const ROUTES = {
   calendar:  { mod: () => import('./screens/calendar.js'),  crumb: ['Calendar'],   title: 'Calendar' },
   reports:   { mod: () => import('./screens/reports.js'),   crumb: ['Reports'],    title: 'Reports' },
   settings:  { mod: () => import('./screens/settings.js'),  crumb: ['Settings'],   title: 'Settings' },
+
+  /* --- Meridian modules --- */
+  board:     { mod: () => import('./modules/board/board.js'),      crumb: ['Board'], title: 'Board' },
+  ask:       { mod: () => import('./modules/ask/ask-screen.js'),   crumb: ['Ask'],   title: 'Ask' },
+  vault:     { mod: () => import('./modules/vault/notes-vault.js'), crumb: ['Vault'], title: 'Vault' },
 };
 
 const DEFAULT = 'overview';

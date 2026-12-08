@@ -14,6 +14,7 @@ export const NAV = [
       { id: 'overview', label: 'Overview', icon: 'grid' },
       { id: 'queue', label: 'Study Queue', icon: 'list', count: String(GENERATED_VIDEOS.length) },
       { id: 'roadmaps', label: 'Roadmaps', icon: 'tree' },
+      { id: 'board', label: 'Board', icon: 'layers' },
     ],
   },
   {
@@ -22,7 +23,9 @@ export const NAV = [
       { id: 'planner', label: 'Planner', icon: 'calendar' },
       { id: 'focus', label: 'Focus Center', icon: 'timer' },
       { id: 'notes', label: 'Notes', icon: 'note', count: String(5 + GENERATED_NOTES.length) },
+      { id: 'vault', label: 'Vault', icon: 'note' },
       { id: 'revision', label: 'Revision', icon: 'cards', count: String(GENERATED_REVISION_CARDS.length) },
+      { id: 'ask', label: 'Ask', icon: 'spark' },
     ],
   },
   {
