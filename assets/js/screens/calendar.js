@@ -33,6 +33,22 @@ function selectedISO() {
   return isoFor(state.year, state.month, state.sel);
 }
 
+function addDaysISO(iso, delta) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + delta);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+}
+
+function centerDateLabel(iso) {
+  const t = todayISO();
+  if (iso === t) return 'Today';
+  if (iso === addDaysISO(t, 1)) return 'Tomorrow';
+  if (iso === addDaysISO(t, -1)) return 'Yesterday';
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
 function videosForDate(dateStr) {
   return QUEUE.filter((v) => v.dateStart && dateStr >= v.dateStart && dateStr <= (v.dateEnd || v.dateStart));
 }
@@ -201,10 +217,10 @@ export function render(root) {
       <div id="calLedger">${ledger(computeDayLedger(dateStr))}</div>
 
       <div class="monthbar">
-        <h2 id="calMonthLabel">${monthLabel(state.year, state.month)}</h2>
+        <h2 id="calMonthLabel" style="min-width:170px">${monthLabel(state.year, state.month)}</h2>
         <div class="seg" role="group" aria-label="Month navigation">
           <button type="button" aria-label="Previous month" data-prev-month>${icon('chevleft', 12)}</button>
-          <button type="button" data-today>Today</button>
+          <button type="button" data-today id="calTodayBtn" style="min-width:82px;text-align:center">${centerDateLabel(dateStr)}</button>
           <button type="button" aria-label="Next month" data-next-month>${icon('chevron', 12)}</button>
         </div>
         <span id="calMonthMeta" style="margin-left:auto;font-size:var(--t-sm);color:var(--muted)">
@@ -237,10 +253,12 @@ export function render(root) {
   const calLedger = qs('#calLedger');
   const mLabel = qs('#calMonthLabel');
   const mMeta = qs('#calMonthMeta');
+  const todayBtn = qs('#calTodayBtn');
 
   function paintDay() {
     if (mLabel) mLabel.textContent = monthLabel(state.year, state.month);
     if (mMeta) mMeta.textContent = `${monthScheduledCount(state.year, state.month)} videos scheduled this month`;
+    if (todayBtn) todayBtn.textContent = centerDateLabel(selectedISO());
     grid.innerHTML = gridHTML();
     day.innerHTML = dayHTML();
     calLedger.innerHTML = String(ledger(computeDayLedger(selectedISO())));
