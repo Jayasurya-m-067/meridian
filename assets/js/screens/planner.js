@@ -25,7 +25,8 @@ function ensureScheduledTasks(dateStr) {
   seededDates.add(dateStr);
   const due = QUEUE.filter((v) => v.dateStart && dateStr >= v.dateStart && dateStr <= (v.dateEnd || v.dateStart));
   for (const v of due) {
-    const mins = Math.max(15, Math.min(120, Math.round((v.durSec || 1800) / 60)));
+    const rawMin = Math.max(15, Math.round((v.durSec || 1800) / 60));
+    const mins = Math.min(360, rawMin);
     cur.push({
       id: `sched-${v.id}-${dateStr}`,
       title: v.t,
@@ -221,7 +222,7 @@ export function render(root) {
   const tasks = ensureScheduledTasks(selectedDate);
   const suggestions = getSuggestions(selectedDate);
   const plannedMin = tasks.reduce((s, t) => s + (t.durMin || parseDurMin(t.dur, 30)), 0);
-  const capPct = Math.min(100, Math.round((plannedMin / 120) * 100));
+  const capPct = Math.min(100, Math.round((plannedMin / 720) * 100));
   const overdue = getOverdueCount();
 
   root.innerHTML = String(html`
@@ -273,10 +274,10 @@ export function render(root) {
 
           <div class="mini">
             <div class="k">Capacity today</div>
-            <div class="v" id="capVal">${plannedMin} <u>/ 120 min</u></div>
+            <div class="v" id="capVal">${plannedMin} <u>/ 720 min</u></div>
             <div class="bar" style="margin-top:var(--s2)"><i id="capBar" style="width:${capPct}%"></i></div>
             <p style="font-size:var(--t-xs);color:var(--faint);margin-top:8px;line-height:1.55">
-              Target 120 min per study day across your roadmaps.
+              Target 720 min/day (6h Data-Analyst + 6h Machine-Learning).
             </p>
           </div>
 
@@ -324,8 +325,8 @@ export function render(root) {
     body.innerHTML = taskRows(curTasks, selectedDate, curSugg);
     planLedger.innerHTML = String(ledger(computePlannerLedger(curTasks, selectedDate)));
     const pMin = curTasks.reduce((s, t) => s + (t.durMin || parseDurMin(t.dur, 30)), 0);
-    if (capVal) capVal.innerHTML = `${pMin} <u>/ 120 min</u>`;
-    if (capBar) capBar.style.width = `${Math.min(100, Math.round((pMin / 120) * 100))}%`;
+    if (capVal) capVal.innerHTML = `${pMin} <u>/ 720 min</u>`;
+    if (capBar) capBar.style.width = `${Math.min(100, Math.round((pMin / 720) * 100))}%`;
   }
   paint();
 

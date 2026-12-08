@@ -1,3 +1,4 @@
+import datetime
 import json
 import os
 import re
@@ -213,8 +214,37 @@ def scan_media(media_root: str = DEFAULT_MEDIA_ROOT):
     return videos, roadmaps, resources
 
 
+def assign_daily_schedule(videos, start_iso="2026-12-09", hours_per_track=6.0):
+    base = datetime.date.fromisoformat(start_iso)
+    budget = hours_per_track * 3600.0
+    for track in ("DA", "ML"):
+        day_idx = 0
+        day_sec = 0.0
+        for v in videos:
+            if v["track"] != track:
+                continue
+            rem = float(v["durSec"] or 1800.0)
+            start_day = day_idx
+            while rem > 0.5:
+                avail = budget - day_sec
+                if avail <= 60.0:
+                    day_idx += 1
+                    day_sec = 0.0
+                    avail = budget
+                take = min(rem, avail)
+                day_sec += take
+                rem -= take
+                if rem > 0.5:
+                    day_idx += 1
+                    day_sec = 0.0
+            end_day = day_idx
+            v["dateStart"] = (base + datetime.timedelta(days=start_day)).isoformat()
+            v["dateEnd"] = (base + datetime.timedelta(days=end_day)).isoformat()
+
+
 def write_generated_js(out_path: Path, media_root: str = DEFAULT_MEDIA_ROOT):
     videos, roadmaps, resources = scan_media(media_root)
+    assign_daily_schedule(videos, "2026-12-09", 6.0)
     content = (
         "// Auto-generated from M:\\projecto1 by scan_videos.py\n"
         f"export const GENERATED_VIDEOS = {json.dumps(videos, ensure_ascii=False, indent=2)};\n\n"

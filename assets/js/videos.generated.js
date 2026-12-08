@@ -14,8 +14,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-11-30",
-    "dateEnd": "2026-12-01",
+    "dateStart": "2026-12-09",
+    "dateEnd": "2026-12-10",
     "relPath": "Data-Analyst Roadmap/01_Excel_and_Spreadsheet_Analytics/01_[2026-11-30_to_2026-12-01]_Excel-Full for DataAnalyst.mp4"
   },
   {
@@ -32,8 +32,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-01",
-    "dateEnd": "2026-12-01",
+    "dateStart": "2026-12-10",
+    "dateEnd": "2026-12-10",
     "relPath": "Data-Analyst Roadmap/01_Excel_and_Spreadsheet_Analytics/02_[2026-12-01]_Metric Trees_ Building a Tree Live_1080p.mp4"
   },
   {
@@ -50,8 +50,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-01",
-    "dateEnd": "2026-12-02",
+    "dateStart": "2026-12-10",
+    "dateEnd": "2026-12-11",
     "relPath": "Data-Analyst Roadmap/02_SQL_and_Git/01_[2026-12-01_to_2026-12-02]_Git&Github for DataAnalyst.mp4"
   },
   {
@@ -68,8 +68,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-02",
-    "dateEnd": "2026-12-02",
+    "dateStart": "2026-12-11",
+    "dateEnd": "2026-12-11",
     "relPath": "Data-Analyst Roadmap/02_SQL_and_Git/02_[2026-12-02]_SQL-Basic &Project course.mp4"
   },
   {
@@ -86,8 +86,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-02",
-    "dateEnd": "2026-12-03",
+    "dateStart": "2026-12-11",
+    "dateEnd": "2026-12-12",
     "relPath": "Data-Analyst Roadmap/02_SQL_and_Git/03_[2026-12-02_to_2026-12-03]_SQL-Intermediate &Project course.mp4"
   },
   {
@@ -104,8 +104,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-03",
-    "dateEnd": "2026-12-03",
+    "dateStart": "2026-12-12",
+    "dateEnd": "2026-12-12",
     "relPath": "Data-Analyst Roadmap/02_SQL_and_Git/04_[2026-12-03]_Window Functions in MySQL _ Intermediate MySQL_1080p.mp4"
   },
   {
@@ -122,8 +122,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-03",
-    "dateEnd": "2026-12-03",
+    "dateStart": "2026-12-12",
+    "dateEnd": "2026-12-12",
     "relPath": "Data-Analyst Roadmap/02_SQL_and_Git/05_[2026-12-03]_SQL_ Explain Plan for knowing the Query performance_720p.mp4"
   },
   {
@@ -140,8 +140,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-03",
-    "dateEnd": "2026-12-05",
+    "dateStart": "2026-12-12",
+    "dateEnd": "2026-12-14",
     "relPath": "Data-Analyst Roadmap/02_SQL_and_Git/06_[2026-12-03_to_2026-12-05]_dbt for Data Analytics & Engineering - Full Course with 2 Projects.mp4"
   },
   {
@@ -158,8 +158,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-05",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-14",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/01_[2026-12-05_to_2026-12-06]_vidssave.com Statistics - A Full University Course on Data Science Basics 720P.mp4"
   },
   {
@@ -176,8 +176,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/02_[2026-12-06]_StatQuest_ Histograms, Clearly Explained_720p.mp4"
   },
   {
@@ -194,8 +194,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/03_[2026-12-06]_Boxplots are Awesome!!!_720p.mp4"
   },
   {
@@ -212,8 +212,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/04_[2026-12-06]_Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!_720p.mp4"
   },
   {
@@ -230,8 +230,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/05_[2026-12-06]_Sampling from a Distribution, Clearly Explained!!!_480p.mp4"
   },
   {
@@ -248,8 +248,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/06_[2026-12-06]_The Central Limit Theorem, Clearly Explained!!!_720p.mp4"
   },
   {
@@ -266,8 +266,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/07_[2026-12-06]_Population and Estimated Parameters, Clearly Explained!!!_720p.mp4"
   },
   {
@@ -284,8 +284,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/03_Statistics_Foundations/08_[2026-12-06]_Confidence Intervals, Clearly Explained!!!_480p.mp4"
   },
   {
@@ -302,8 +302,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/04_Experiments_and_AB_Testing/01_Hypothesis_Testing_and_Experiment_Design/01_[2026-12-06]_p-values_ What they are and how to interpret them_720p.mp4"
   },
   {
@@ -320,8 +320,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/04_Experiments_and_AB_Testing/01_Hypothesis_Testing_and_Experiment_Design/02_[2026-12-06]_StatQuickie_ Which t test to use_480p.mp4"
   },
   {
@@ -338,8 +338,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/04_Experiments_and_AB_Testing/01_Hypothesis_Testing_and_Experiment_Design/03_[2026-12-06]_Power Analysis, Clearly Explained!!!_1080p.mp4"
   },
   {
@@ -356,8 +356,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/04_Experiments_and_AB_Testing/01_Hypothesis_Testing_and_Experiment_Design/04_[2026-12-06]_p-hacking_ What it is and how to avoid it!_1080p.mp4"
   },
   {
@@ -374,8 +374,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/04_Experiments_and_AB_Testing/01_Hypothesis_Testing_and_Experiment_Design/05_[2026-12-06]_A_B Testing Made Easy_ Real-Life Example and Step-by-Step Walkthrough for Data Scientists!_1080p.mp4"
   },
   {
@@ -392,8 +392,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-15",
     "relPath": "Data-Analyst Roadmap/04_Experiments_and_AB_Testing/02_AB_Testing/06_[2026-12-06]_A_B Testing Made Easy_ Real-Life Example and Step-by-Step Walkthrough for Data Scientists!_1080p.mp4"
   },
   {
@@ -410,8 +410,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-17",
     "relPath": "Data-Analyst Roadmap/05_Python_for_Data_Analysis/01_Python_for_Data_Analyst/01_[2026-12-06_to_2026-12-08]_Python-Full for Data Analyst.mp4"
   },
   {
@@ -428,8 +428,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-17",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/06_Power_BI_and_Data_Visualization/01_[2026-12-08_to_2026-12-10]_Power-BI for DataAnalyst.mp4"
   },
   {
@@ -446,8 +446,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/06_Power_BI_and_Data_Visualization/02_[2026-12-10]_Data Modeling Best Practices in Power BI_ Avoid Wide Tables & Use Star Schemas_1080p.mp4"
   },
   {
@@ -464,8 +464,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/06_Power_BI_and_Data_Visualization/03_[2026-12-10]_Power BI Data Modeling & Star Schema _ Complete Data Modeling Project _ 2 Hour Full Course [2026]_1080p.mp4"
   },
   {
@@ -482,8 +482,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/01_Business_Analytics/01_[2026-12-10]_Business Analytical Video-1.mp4"
   },
   {
@@ -500,8 +500,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/01_Business_Analytics/02_[2026-12-10]_Business Analytical Video-2.mp4"
   },
   {
@@ -518,8 +518,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/01_Business_Analytics/03_[2026-12-10]_Business  Analytical Video-3.mp4"
   },
   {
@@ -536,8 +536,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/01_Business_Analytics/04_[2026-12-10]_Business Analytical Video-3.mp4"
   },
   {
@@ -554,8 +554,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/01_Business_Analytics/05_[2026-12-10]_Business Analytical Video-4.mp4"
   },
   {
@@ -572,8 +572,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/01_Business_Analytics/06_[2026-12-10_to_2026-12-11]_Business Analytical Video-5.mp4"
   },
   {
@@ -590,8 +590,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/02_Product_Analytics_and_Data_Quality/07_[2026-12-11]_How to Set a Great North Star Metric_720p.mp4"
   },
   {
@@ -608,8 +608,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/02_Product_Analytics_and_Data_Quality/08_[2026-12-11]_Pirate Metrics for Startups - AARRR Framework by Dave McClure_1080p.mp4"
   },
   {
@@ -626,8 +626,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/02_Product_Analytics_and_Data_Quality/09_[2026-12-11]_Build Your First Tracking Plan _ Product Analytics Basics_1080p60.mp4"
   },
   {
@@ -644,8 +644,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/02_Product_Analytics_and_Data_Quality/10_[2026-12-11]_Learn to Use Mixpanel_ Users and Cohorts_720p.mp4"
   },
   {
@@ -662,8 +662,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/02_Product_Analytics_and_Data_Quality/11_[2026-12-11]_Rethink Attribution_ How Modern Marketers Measure What Matters_1080p.mp4"
   },
   {
@@ -680,8 +680,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/02_Product_Analytics_and_Data_Quality/12_[2026-12-11]_Great Expectation Tutorial _ Mastering Data Quality_1080p.mp4"
   },
   {
@@ -698,8 +698,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Data-Analyst Roadmap/07_Business_and_Product_Analytics/02_Product_Analytics_and_Data_Quality/13_[2026-12-11]_Watch me Do a Data Analyst Project in minutes with SQL_1080p.mp4"
   },
   {
@@ -716,8 +716,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-17",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-26",
     "relPath": "Data-Analyst Roadmap/08_Storytelling_and_Capstone/01_[2026-12-11_to_2026-12-17]_01_Full_Data_Analyst_Course_Capstone.mp4"
   },
   {
@@ -734,8 +734,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-17",
-    "dateEnd": "2026-12-17",
+    "dateStart": "2026-12-26",
+    "dateEnd": "2026-12-26",
     "relPath": "Data-Analyst Roadmap/08_Storytelling_and_Capstone/02_[2026-12-17]_02_Data_Storytelling.mp4"
   },
   {
@@ -752,8 +752,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-17",
-    "dateEnd": "2026-12-17",
+    "dateStart": "2026-12-26",
+    "dateEnd": "2026-12-26",
     "relPath": "Data-Analyst Roadmap/08_Storytelling_and_Capstone/03_[2026-12-17]_03_ChatGPT_for_Data_Analysts.mp4"
   },
   {
@@ -770,8 +770,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-17",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-26",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/09_Practice_Review_and_Interview/01_Foundations_Review/01_[2026-12-17_to_2026-12-18]_Introduction-to-the-SnapYT.App.mp4"
   },
   {
@@ -788,8 +788,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/09_Practice_Review_and_Interview/01_Foundations_Review/02_[2026-12-18]_Statistics-The-average-SnapYT.App.mp4"
   },
   {
@@ -806,8 +806,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/09_Practice_Review_and_Interview/01_Foundations_Review/03_[2026-12-18]_Statistics-Standard-deviation-SnapYT.App.mp4"
   },
   {
@@ -824,8 +824,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/09_Practice_Review_and_Interview/01_Foundations_Review/04_[2026-12-18]_vidssave.com Judging outliers in a dataset _ Summarizing quantitative data _ AP Statistics _ Khan Academy 720P.mp4"
   },
   {
@@ -842,8 +842,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/09_Practice_Review_and_Interview/01_Foundations_Review/05_[2026-12-18]_Probability-with-permutations-SnapYT.App.mp4"
   },
   {
@@ -860,8 +860,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/09_Practice_Review_and_Interview/01_Foundations_Review/06_[2026-12-18]_Hypothesis-testing-and-SnapYT.App.mp4"
   },
   {
@@ -878,8 +878,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/09_Practice_Review_and_Interview/01_Foundations_Review/07_[2026-12-18]_videoplayback.mp4"
   },
   {
@@ -896,8 +896,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/01_[2026-12-18]_001 - A Gentle Introduction to Machine Learning.mp4"
   },
   {
@@ -914,8 +914,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/02_[2026-12-18]_002 - Machine Learning Fundamentals： Cross Validation.mp4"
   },
   {
@@ -932,8 +932,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/03_[2026-12-18]_003 - Machine Learning Fundamentals： The Confusion Matrix.mp4"
   },
   {
@@ -950,8 +950,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/04_[2026-12-18]_004 - Machine Learning Fundamentals： Sensitivity and Specificity.mp4"
   },
   {
@@ -968,8 +968,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/05_[2026-12-18]_005 - The Sensitivity, Specificity, Precision, Recall Sing-a-Long!!!.mp4"
   },
   {
@@ -986,8 +986,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/06_[2026-12-18]_006 - Machine Learning Fundamentals： Bias and Variance.mp4"
   },
   {
@@ -1004,8 +1004,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/07_[2026-12-18]_007 - Entropy (for data science) Clearly Explained!!!.mp4"
   },
   {
@@ -1022,8 +1022,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/08_[2026-12-18]_008 - Mutual Information, Clearly Explained!!!.mp4"
   },
   {
@@ -1040,8 +1040,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/09_[2026-12-18]_009 - The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.).mp4"
   },
   {
@@ -1058,8 +1058,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/100_[2026-12-22]_100 - Long Short-Term Memory with PyTorch + Lightning.mp4"
   },
   {
@@ -1076,8 +1076,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/101_[2026-12-22]_101 - Word Embedding in PyTorch + Lightning.mp4"
   },
   {
@@ -1094,8 +1094,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/102_[2026-12-22]_102 - Coding a ChatGPT Like Transformer From Scratch in PyTorch.mp4"
   },
   {
@@ -1112,8 +1112,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/103_[2026-12-22]_103 - Reinforcement Learning： Essential Concepts.mp4"
   },
   {
@@ -1130,8 +1130,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/104_[2026-12-22_to_2026-12-23]_104 - Reinforcement Learning with Neural Networks： Essential Concepts.mp4"
   },
   {
@@ -1148,8 +1148,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-23",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/105_[2026-12-23]_105 - Reinforcement Learning with Neural Networks： Mathematical Details.mp4"
   },
   {
@@ -1166,8 +1166,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-23",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/106_[2026-12-23]_106 - Reinforcement Learning with Human Feedback (RLHF), Clearly Explained!!!.mp4"
   },
   {
@@ -1184,8 +1184,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-23",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/107_[2026-12-23]_Evaluation Metrics For Regression - When & Why To Use What_1080p60.mp4"
   },
   {
@@ -1202,8 +1202,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-23",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/108_[2026-12-23]_AI Evaluations Clearly Explained in 50 Minutes (Real Example) _ Hamel Husain_1080p.mp4"
   },
   {
@@ -1220,8 +1220,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/10_[2026-12-18]_010 - Linear Regression, Clearly Explained!!!.mp4"
   },
   {
@@ -1238,8 +1238,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/11_[2026-12-18]_011 - Multiple Regression, Clearly Explained!!!.mp4"
   },
   {
@@ -1256,8 +1256,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/12_[2026-12-18]_012 - Using Linear Models for t-tests and ANOVA, Clearly Explained!!!.mp4"
   },
   {
@@ -1274,8 +1274,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/13_[2026-12-18]_013 - Design Matrices For Linear Models, Clearly Explained!!!.mp4"
   },
   {
@@ -1292,8 +1292,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/14_[2026-12-18]_014 - Odds and Log(Odds), Clearly Explained!!!.mp4"
   },
   {
@@ -1310,8 +1310,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/15_[2026-12-18]_015 - Odds Ratios and Log(Odds Ratios), Clearly Explained!!!.mp4"
   },
   {
@@ -1328,8 +1328,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/16_[2026-12-18]_016 - StatQuest： Logistic Regression.mp4"
   },
   {
@@ -1346,8 +1346,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/17_[2026-12-18]_017 - Logistic Regression Details Pt1： Coefficients.mp4"
   },
   {
@@ -1364,8 +1364,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/18_[2026-12-18]_018 - Logistic Regression Details Pt 2： Maximum Likelihood.mp4"
   },
   {
@@ -1382,8 +1382,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/19_[2026-12-18]_019 - Logistic Regression Details Pt 3： R-squared and p-value.mp4"
   },
   {
@@ -1400,8 +1400,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/20_[2026-12-18]_020 - Saturated Models and Deviance.mp4"
   },
   {
@@ -1418,8 +1418,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/21_[2026-12-18]_021 - Logistic Regression in R, Clearly Explained!!!!.mp4"
   },
   {
@@ -1436,8 +1436,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/22_[2026-12-18]_022 - Deviance Residuals.mp4"
   },
   {
@@ -1454,8 +1454,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/23_[2026-12-18]_023 - ROC and AUC, Clearly Explained!.mp4"
   },
   {
@@ -1472,8 +1472,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/24_[2026-12-18_to_2026-12-19]_024 - ROC and AUC in R.mp4"
   },
   {
@@ -1490,8 +1490,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/25_[2026-12-19]_025 - Regularization Part 1： Ridge (L2) Regression.mp4"
   },
   {
@@ -1508,8 +1508,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/26_[2026-12-19]_026 - Regularization Part 2： Lasso (L1) Regression.mp4"
   },
   {
@@ -1526,8 +1526,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/27_[2026-12-19]_027 - Ridge vs Lasso Regression, Visualized!!!.mp4"
   },
   {
@@ -1544,8 +1544,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/28_[2026-12-19]_028 - Regularization Part 3： Elastic Net Regression.mp4"
   },
   {
@@ -1562,8 +1562,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/29_[2026-12-19]_029 - Ridge, Lasso and Elastic-Net Regression in R.mp4"
   },
   {
@@ -1580,8 +1580,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/30_[2026-12-19]_030 - StatQuest： Principal Component Analysis (PCA), Step-by-Step.mp4"
   },
   {
@@ -1598,8 +1598,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-28",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/31_[2026-12-19]_031 - StatQuest： PCA main ideas in only 5 minutes!!!.mp4"
   },
   {
@@ -1616,8 +1616,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-28",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/32_[2026-12-19]_032 - StatQuest： PCA - Practical Tips.mp4"
   },
   {
@@ -1634,8 +1634,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/33_[2026-12-19]_033 - StatQuest： PCA in R.mp4"
   },
   {
@@ -1652,8 +1652,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/34_[2026-12-19]_034 - StatQuest： PCA in Python.mp4"
   },
   {
@@ -1670,8 +1670,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/35_[2026-12-19]_035 - StatQuest： Linear Discriminant Analysis (LDA) clearly explained..mp4"
   },
   {
@@ -1688,8 +1688,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/36_[2026-12-19]_036 - Bam!!! Clearly Explained!!!.mp4"
   },
   {
@@ -1706,8 +1706,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/37_[2026-12-19]_037 - StatQuest： MDS and PCoA.mp4"
   },
   {
@@ -1724,8 +1724,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/38_[2026-12-19]_038 - StatQuest： MDS and PCoA in R.mp4"
   },
   {
@@ -1742,8 +1742,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/39_[2026-12-19]_039 - StatQuest： t-SNE, Clearly Explained.mp4"
   },
   {
@@ -1760,8 +1760,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/40_[2026-12-19]_040 - StatQuest： Hierarchical Clustering.mp4"
   },
   {
@@ -1778,8 +1778,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/41_[2026-12-19]_041 - StatQuest： K-means clustering.mp4"
   },
   {
@@ -1796,8 +1796,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/42_[2026-12-19]_042 - Clustering with DBSCAN, Clearly Explained!!!.mp4"
   },
   {
@@ -1814,8 +1814,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/43_[2026-12-19]_043 - StatQuest： K-nearest neighbors, Clearly Explained.mp4"
   },
   {
@@ -1832,8 +1832,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/44_[2026-12-19]_044 - Naive Bayes, Clearly Explained!!!.mp4"
   },
   {
@@ -1850,8 +1850,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/45_[2026-12-19]_045 - Gaussian Naive Bayes, Clearly Explained!!!.mp4"
   },
   {
@@ -1868,8 +1868,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/46_[2026-12-19]_046 - Decision and Classification Trees, Clearly Explained!!!.mp4"
   },
   {
@@ -1886,8 +1886,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/47_[2026-12-19]_047 - StatQuest： Decision Trees, Part 2 - Feature Selection and Missing Data.mp4"
   },
   {
@@ -1904,8 +1904,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/48_[2026-12-19]_048 - Regression Trees, Clearly Explained!!!.mp4"
   },
   {
@@ -1922,8 +1922,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/49_[2026-12-19]_049 - How to Prune Regression Trees, Clearly Explained!!!.mp4"
   },
   {
@@ -1940,8 +1940,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/50_[2026-12-19]_050 - One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!.mp4"
   },
   {
@@ -1958,8 +1958,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/51_[2026-12-19_to_2026-12-20]_051 - Classification Trees in Python from Start to Finish.mp4"
   },
   {
@@ -1976,8 +1976,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/52_[2026-12-20]_052 - StatQuest： Random Forests Part 1 - Building, Using and Evaluating.mp4"
   },
   {
@@ -1994,8 +1994,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/53_[2026-12-20]_053 - StatQuest： Random Forests Part 2： Missing data and clustering.mp4"
   },
   {
@@ -2012,8 +2012,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/54_[2026-12-20]_054 - StatQuest： Random Forests in R.mp4"
   },
   {
@@ -2030,8 +2030,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/55_[2026-12-20]_055 - The Chain Rule, Clearly Explained!!!.mp4"
   },
   {
@@ -2048,8 +2048,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-29",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/56_[2026-12-20]_056 - Gradient Descent, Step-by-Step.mp4"
   },
   {
@@ -2066,8 +2066,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-29",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/57_[2026-12-20]_057 - Stochastic Gradient Descent, Clearly Explained!!!.mp4"
   },
   {
@@ -2084,8 +2084,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/58_[2026-12-20]_058 - AdaBoost, Clearly Explained.mp4"
   },
   {
@@ -2102,8 +2102,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/59_[2026-12-20]_059 - Gradient Boost Part 1 (of 4)： Regression Main Ideas.mp4"
   },
   {
@@ -2120,8 +2120,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/60_[2026-12-20]_060 - Gradient Boost Part 2 (of 4)： Regression Details.mp4"
   },
   {
@@ -2138,8 +2138,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/61_[2026-12-20]_061 - Gradient Boost Part 3 (of 4)： Classification.mp4"
   },
   {
@@ -2156,8 +2156,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/62_[2026-12-20]_062 - Gradient Boost Part 4 (of 4)： Classification Details.mp4"
   },
   {
@@ -2174,8 +2174,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/63_[2026-12-20]_063 - Troll 2, Clearly Explained!!!.mp4"
   },
   {
@@ -2192,8 +2192,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/64_[2026-12-20]_064 - XGBoost Part 1 (of 4)： Regression.mp4"
   },
   {
@@ -2210,8 +2210,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/65_[2026-12-20]_065 - XGBoost Part 2 (of 4)： Classification.mp4"
   },
   {
@@ -2228,8 +2228,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/66_[2026-12-20]_066 - XGBoost Part 3 (of 4)： Mathematical Details.mp4"
   },
   {
@@ -2246,8 +2246,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/67_[2026-12-20]_067 - XGBoost Part 4 (of 4)： Crazy Cool Optimizations.mp4"
   },
   {
@@ -2264,8 +2264,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/68_[2026-12-20_to_2026-12-21]_068 - XGBoost in Python from Start to Finish.mp4"
   },
   {
@@ -2282,8 +2282,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/69_[2026-12-21]_069 - CatBoost Part 1： Ordered Target Encoding.mp4"
   },
   {
@@ -2300,8 +2300,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/70_[2026-12-21]_070 - CatBoost Part 2： Building and Using Trees.mp4"
   },
   {
@@ -2318,8 +2318,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/71_[2026-12-21]_071 - Cosine Similarity, Clearly Explained!!!.mp4"
   },
   {
@@ -2336,8 +2336,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/72_[2026-12-21]_072 - Support Vector Machines Part 1 (of 3)： Main Ideas!!!.mp4"
   },
   {
@@ -2354,8 +2354,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/73_[2026-12-21]_073 - Support Vector Machines Part 2： The Polynomial Kernel (Part 2 of 3).mp4"
   },
   {
@@ -2372,8 +2372,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/74_[2026-12-21]_074 - Support Vector Machines Part 3： The Radial (RBF) Kernel (Part 3 of 3).mp4"
   },
   {
@@ -2390,8 +2390,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/75_[2026-12-21]_075 - Support Vector Machines in Python from Start to Finish..mp4"
   },
   {
@@ -2408,8 +2408,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/76_[2026-12-21]_076 - The Essential Main Ideas of Neural Networks.mp4"
   },
   {
@@ -2426,8 +2426,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/77_[2026-12-21]_077 - Neural Networks Pt. 2： Backpropagation Main Ideas.mp4"
   },
   {
@@ -2444,8 +2444,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/78_[2026-12-21]_078 - Backpropagation Details Pt. 1： Optimizing 3 parameters simultaneously..mp4"
   },
   {
@@ -2462,8 +2462,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/79_[2026-12-21]_079 - Backpropagation Details Pt. 2： Going bonkers with The Chain Rule.mp4"
   },
   {
@@ -2480,8 +2480,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/80_[2026-12-21]_080 - Neural Networks Pt. 3： ReLU In Action!!!.mp4"
   },
   {
@@ -2498,8 +2498,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/81_[2026-12-21]_081 - Neural Networks Pt. 4： Multiple Inputs and Outputs.mp4"
   },
   {
@@ -2516,8 +2516,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/82_[2026-12-21]_082 - Neural Networks Part 5： ArgMax and SoftMax.mp4"
   },
   {
@@ -2534,8 +2534,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/83_[2026-12-21]_083 - The SoftMax Derivative, Step-by-Step!!!.mp4"
   },
   {
@@ -2552,8 +2552,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/84_[2026-12-21]_084 - Neural Networks Part 6： Cross Entropy.mp4"
   },
   {
@@ -2570,8 +2570,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/85_[2026-12-21]_085 - Neural Networks Part 7： Cross Entropy Derivatives and Backpropagation.mp4"
   },
   {
@@ -2588,8 +2588,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/86_[2026-12-21]_086 - Neural Networks Part 8： Image Classification with Convolutional Neural Networks (CNNs).mp4"
   },
   {
@@ -2606,8 +2606,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/87_[2026-12-21]_087 - Recurrent Neural Networks (RNNs), Clearly Explained!!!.mp4"
   },
   {
@@ -2624,8 +2624,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/88_[2026-12-21]_088 - Long Short-Term Memory (LSTM), Clearly Explained.mp4"
   },
   {
@@ -2642,8 +2642,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/89_[2026-12-21_to_2026-12-22]_089 - Word Embedding and Word2Vec, Clearly Explained!!!.mp4"
   },
   {
@@ -2660,8 +2660,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/90_[2026-12-22]_090 - Sequence-to-Sequence (seq2seq) Encoder-Decoder Neural Networks, Clearly Explained!!!.mp4"
   },
   {
@@ -2678,8 +2678,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/91_[2026-12-22]_091 - Attention for Neural Networks, Clearly Explained!!!.mp4"
   },
   {
@@ -2696,8 +2696,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2026-12-31",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/92_[2026-12-22]_092 - Transformer Neural Networks, ChatGPT's foundation, Clearly Explained!!!.mp4"
   },
   {
@@ -2714,8 +2714,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2027-01-01",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/93_[2026-12-22]_093 - Decoder-Only Transformers, ChatGPTs specific Transformer, Clearly Explained!!!.mp4"
   },
   {
@@ -2732,8 +2732,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/94_[2026-12-22]_094 - Encoder-Only Transformers (like BERT) for RAG, Clearly Explained!!!.mp4"
   },
   {
@@ -2750,8 +2750,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/95_[2026-12-22]_095 - Tensors for Neural Networks, Clearly Explained!!!.mp4"
   },
   {
@@ -2768,8 +2768,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/96_[2026-12-22]_096 - Essential Matrix Algebra for Neural Networks, Clearly Explained!!!.mp4"
   },
   {
@@ -2786,8 +2786,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/97_[2026-12-22]_097 - The matrix math behind transformer neural networks, one step at a time!!!.mp4"
   },
   {
@@ -2804,8 +2804,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/98_[2026-12-22]_098 - The StatQuest Introduction to PyTorch.mp4"
   },
   {
@@ -2822,8 +2822,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
     "relPath": "Data-Analyst Roadmap/10_Optional_ML_for_Data_Analysts/99_[2026-12-22]_099 - Introduction to Coding Neural Networks with PyTorch and Lightning.mp4"
   },
   {
@@ -2840,8 +2840,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-11-30",
-    "dateEnd": "2026-12-01",
+    "dateStart": "2026-12-09",
+    "dateEnd": "2026-12-11",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/01_[2026-11-30_to_2026-12-01]_vidssave.com Learn Python for Data Science – Full Course for Beginners 720P.mp4"
   },
   {
@@ -2858,8 +2858,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-01",
-    "dateEnd": "2026-12-01",
+    "dateStart": "2026-12-11",
+    "dateEnd": "2026-12-12",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/02_[2026-12-01]_Git & GitHub Crash Course for Beginners [2026].mp4"
   },
   {
@@ -2876,8 +2876,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-01",
-    "dateEnd": "2026-12-02",
+    "dateStart": "2026-12-12",
+    "dateEnd": "2026-12-12",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/03_[2026-12-01_to_2026-12-02]_SQL-Basic &Project course.mp4"
   },
   {
@@ -2894,8 +2894,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-02",
-    "dateEnd": "2026-12-02",
+    "dateStart": "2026-12-12",
+    "dateEnd": "2026-12-13",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/04_[2026-12-02]_SQL-Intermediate &Project course.mp4"
   },
   {
@@ -2912,8 +2912,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-02",
-    "dateEnd": "2026-12-02",
+    "dateStart": "2026-12-13",
+    "dateEnd": "2026-12-13",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/05_[2026-12-02]_Window Functions in MySQL _ Intermediate MySQL_1080p.mp4"
   },
   {
@@ -2930,8 +2930,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-02",
-    "dateEnd": "2026-12-02",
+    "dateStart": "2026-12-13",
+    "dateEnd": "2026-12-13",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/06_[2026-12-02]_SQL_ Explain Plan for knowing the Query performance_720p.mp4"
   },
   {
@@ -2948,8 +2948,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-02",
-    "dateEnd": "2026-12-03",
+    "dateStart": "2026-12-13",
+    "dateEnd": "2026-12-14",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/07_[2026-12-02_to_2026-12-03]_vidssave.com Object Oriented Programming with Python - Full Course for Beginners 720P.mp4"
   },
   {
@@ -2966,8 +2966,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-03",
-    "dateEnd": "2026-12-03",
+    "dateStart": "2026-12-14",
+    "dateEnd": "2026-12-15",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/08_[2026-12-03]_vidssave.com Introduction to Linux – Full Course for Beginners 720P.mp4"
   },
   {
@@ -2984,8 +2984,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-03",
-    "dateEnd": "2026-12-05",
+    "dateStart": "2026-12-15",
+    "dateEnd": "2026-12-17",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/09_[2026-12-03_to_2026-12-05]_vidssave.com Data Structures and Algorithms in Python - Full Course for Beginners 480P.mp4"
   },
   {
@@ -3002,8 +3002,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-05",
-    "dateEnd": "2026-12-05",
+    "dateStart": "2026-12-17",
+    "dateEnd": "2026-12-18",
     "relPath": "Machine-Learning Roadmap/01_Core_Fundamentals/10_[2026-12-05]_dbt for Data Analytics & Engineering - Full Course with 2 Projects.mp4"
   },
   {
@@ -3020,8 +3020,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-05",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-18",
+    "dateEnd": "2026-12-19",
     "relPath": "Machine-Learning Roadmap/02_Mathematics_and_Preprocessing/01_[2026-12-05_to_2026-12-06]_vidssave.com Linear Algebra for Machine Learning _ Mathematics for Machine Learning Part 1 480P.mp4"
   },
   {
@@ -3038,8 +3038,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-19",
     "relPath": "Machine-Learning Roadmap/02_Mathematics_and_Preprocessing/02_[2026-12-06]_Calculus for Machine Learning _ Mathematics for Machine Learning Part 2_720p.mp4"
   },
   {
@@ -3056,8 +3056,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-20",
     "relPath": "Machine-Learning Roadmap/02_Mathematics_and_Preprocessing/03_[2026-12-06]_Probability Must-Knows for Machine Learning _ Math for ML (Part 1)_1080p60.mp4"
   },
   {
@@ -3074,8 +3074,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-06",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-20",
     "relPath": "Machine-Learning Roadmap/02_Mathematics_and_Preprocessing/04_[2026-12-06]_Statistics & PCA for Machine Learning _ Mathematics for Machine Learning Part 3_720p.mp4"
   },
   {
@@ -3092,8 +3092,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-06",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-20",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/02_Mathematics_and_Preprocessing/05_[2026-12-06_to_2026-12-07]_vidssave.com Data Analysis with Python Course - Numpy, Pandas, Data Visualization 480P.mp4"
   },
   {
@@ -3110,8 +3110,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/01_[2026-12-07]_001 - A Gentle Introduction to Machine Learning.mp4"
   },
   {
@@ -3128,8 +3128,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/02_[2026-12-07]_002 - Machine Learning Fundamentals： Cross Validation.mp4"
   },
   {
@@ -3146,8 +3146,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/03_[2026-12-07]_003 - Machine Learning Fundamentals： The Confusion Matrix.mp4"
   },
   {
@@ -3164,8 +3164,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/04_[2026-12-07]_004 - Machine Learning Fundamentals： Sensitivity and Specificity.mp4"
   },
   {
@@ -3182,8 +3182,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/05_[2026-12-07]_005 - The Sensitivity, Specificity, Precision, Recall Sing-a-Long!!!.mp4"
   },
   {
@@ -3200,8 +3200,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/06_[2026-12-07]_006 - Machine Learning Fundamentals： Bias and Variance.mp4"
   },
   {
@@ -3218,8 +3218,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/07_[2026-12-07]_007 - Entropy (for data science) Clearly Explained!!!.mp4"
   },
   {
@@ -3236,8 +3236,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-07",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/08_[2026-12-07]_008 - Mutual Information, Clearly Explained!!!.mp4"
   },
   {
@@ -3254,8 +3254,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-07",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/09_[2026-12-07_to_2026-12-08]_009 - The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.).mp4"
   },
   {
@@ -3272,8 +3272,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/10_[2026-12-08]_010 - Linear Regression, Clearly Explained!!!.mp4"
   },
   {
@@ -3290,8 +3290,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/11_[2026-12-08]_011 - Multiple Regression, Clearly Explained!!!.mp4"
   },
   {
@@ -3308,8 +3308,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/12_[2026-12-08]_012 - Using Linear Models for t-tests and ANOVA, Clearly Explained!!!.mp4"
   },
   {
@@ -3326,8 +3326,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/13_[2026-12-08]_013 - Design Matrices For Linear Models, Clearly Explained!!!.mp4"
   },
   {
@@ -3344,8 +3344,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/14_[2026-12-08]_014 - Odds and Log(Odds), Clearly Explained!!!.mp4"
   },
   {
@@ -3362,8 +3362,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/15_[2026-12-08]_015 - Odds Ratios and Log(Odds Ratios), Clearly Explained!!!.mp4"
   },
   {
@@ -3380,8 +3380,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/16_[2026-12-08]_016 - StatQuest： Logistic Regression.mp4"
   },
   {
@@ -3398,8 +3398,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/17_[2026-12-08]_017 - Logistic Regression Details Pt1： Coefficients.mp4"
   },
   {
@@ -3416,8 +3416,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/18_[2026-12-08]_018 - Logistic Regression Details Pt 2： Maximum Likelihood.mp4"
   },
   {
@@ -3434,8 +3434,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/19_[2026-12-08]_019 - Logistic Regression Details Pt 3： R-squared and p-value.mp4"
   },
   {
@@ -3452,8 +3452,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/20_[2026-12-08]_020 - Saturated Models and Deviance.mp4"
   },
   {
@@ -3470,8 +3470,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/21_[2026-12-08]_021 - Logistic Regression in R, Clearly Explained!!!!.mp4"
   },
   {
@@ -3488,8 +3488,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/22_[2026-12-08]_022 - Deviance Residuals.mp4"
   },
   {
@@ -3506,8 +3506,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/23_[2026-12-08]_023 - ROC and AUC, Clearly Explained!.mp4"
   },
   {
@@ -3524,8 +3524,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-22",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/24_[2026-12-08]_024 - ROC and AUC in R.mp4"
   },
   {
@@ -3542,8 +3542,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-22",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/25_[2026-12-08]_025 - Regularization Part 1： Ridge (L2) Regression.mp4"
   },
   {
@@ -3560,8 +3560,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/26_[2026-12-08]_026 - Regularization Part 2： Lasso (L1) Regression.mp4"
   },
   {
@@ -3578,8 +3578,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/27_[2026-12-08]_027 - Ridge vs Lasso Regression, Visualized!!!.mp4"
   },
   {
@@ -3596,8 +3596,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/28_[2026-12-08]_028 - Regularization Part 3： Elastic Net Regression.mp4"
   },
   {
@@ -3614,8 +3614,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/29_[2026-12-08]_029 - Ridge, Lasso and Elastic-Net Regression in R.mp4"
   },
   {
@@ -3632,8 +3632,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/30_[2026-12-08]_030 - StatQuest： Principal Component Analysis (PCA), Step-by-Step.mp4"
   },
   {
@@ -3650,8 +3650,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/31_[2026-12-08]_031 - StatQuest： PCA main ideas in only 5 minutes!!!.mp4"
   },
   {
@@ -3668,8 +3668,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/32_[2026-12-08]_032 - StatQuest： PCA - Practical Tips.mp4"
   },
   {
@@ -3686,8 +3686,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/33_[2026-12-08]_033 - StatQuest： PCA in R.mp4"
   },
   {
@@ -3704,8 +3704,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/34_[2026-12-08]_034 - StatQuest： PCA in Python.mp4"
   },
   {
@@ -3722,8 +3722,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/35_[2026-12-08]_035 - StatQuest： Linear Discriminant Analysis (LDA) clearly explained..mp4"
   },
   {
@@ -3740,8 +3740,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/36_[2026-12-08]_036 - Bam!!! Clearly Explained!!!.mp4"
   },
   {
@@ -3758,8 +3758,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/37_[2026-12-08]_037 - StatQuest： MDS and PCoA.mp4"
   },
   {
@@ -3776,8 +3776,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/38_[2026-12-08]_038 - StatQuest： MDS and PCoA in R.mp4"
   },
   {
@@ -3794,8 +3794,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/39_[2026-12-08]_039 - StatQuest： t-SNE, Clearly Explained.mp4"
   },
   {
@@ -3812,8 +3812,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/40_[2026-12-08]_040 - StatQuest： Hierarchical Clustering.mp4"
   },
   {
@@ -3830,8 +3830,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/41_[2026-12-08]_041 - StatQuest： K-means clustering.mp4"
   },
   {
@@ -3848,8 +3848,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/42_[2026-12-08]_042 - Clustering with DBSCAN, Clearly Explained!!!.mp4"
   },
   {
@@ -3866,8 +3866,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/43_[2026-12-08]_043 - StatQuest： K-nearest neighbors, Clearly Explained.mp4"
   },
   {
@@ -3884,8 +3884,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/44_[2026-12-08]_044 - Naive Bayes, Clearly Explained!!!.mp4"
   },
   {
@@ -3902,8 +3902,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/45_[2026-12-08]_045 - Gaussian Naive Bayes, Clearly Explained!!!.mp4"
   },
   {
@@ -3920,8 +3920,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/46_[2026-12-08]_046 - Decision and Classification Trees, Clearly Explained!!!.mp4"
   },
   {
@@ -3938,8 +3938,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/47_[2026-12-08]_047 - StatQuest： Decision Trees, Part 2 - Feature Selection and Missing Data.mp4"
   },
   {
@@ -3956,8 +3956,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/48_[2026-12-08]_048 - Regression Trees, Clearly Explained!!!.mp4"
   },
   {
@@ -3974,8 +3974,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/49_[2026-12-08]_049 - How to Prune Regression Trees, Clearly Explained!!!.mp4"
   },
   {
@@ -3992,8 +3992,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/50_[2026-12-08]_050 - One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!.mp4"
   },
   {
@@ -4010,8 +4010,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-08",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-23",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/51_[2026-12-08]_051 - Classification Trees in Python from Start to Finish.mp4"
   },
   {
@@ -4028,8 +4028,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-08",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-23",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/52_[2026-12-08_to_2026-12-09]_052 - StatQuest： Random Forests Part 1 - Building, Using and Evaluating.mp4"
   },
   {
@@ -4046,8 +4046,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/53_[2026-12-09]_053 - StatQuest： Random Forests Part 2： Missing data and clustering.mp4"
   },
   {
@@ -4064,8 +4064,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/54_[2026-12-09]_054 - StatQuest： Random Forests in R.mp4"
   },
   {
@@ -4082,8 +4082,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/55_[2026-12-09]_055 - The Chain Rule, Clearly Explained!!!.mp4"
   },
   {
@@ -4100,8 +4100,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/56_[2026-12-09]_056 - Gradient Descent, Step-by-Step.mp4"
   },
   {
@@ -4118,8 +4118,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/57_[2026-12-09]_057 - Stochastic Gradient Descent, Clearly Explained!!!.mp4"
   },
   {
@@ -4136,8 +4136,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/58_[2026-12-09]_058 - AdaBoost, Clearly Explained.mp4"
   },
   {
@@ -4154,8 +4154,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/59_[2026-12-09]_059 - Gradient Boost Part 1 (of 4)： Regression Main Ideas.mp4"
   },
   {
@@ -4172,8 +4172,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/60_[2026-12-09]_060 - Gradient Boost Part 2 (of 4)： Regression Details.mp4"
   },
   {
@@ -4190,8 +4190,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/61_[2026-12-09]_061 - Gradient Boost Part 3 (of 4)： Classification.mp4"
   },
   {
@@ -4208,8 +4208,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/62_[2026-12-09]_062 - Gradient Boost Part 4 (of 4)： Classification Details.mp4"
   },
   {
@@ -4226,8 +4226,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/63_[2026-12-09]_063 - Troll 2, Clearly Explained!!!.mp4"
   },
   {
@@ -4244,8 +4244,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/64_[2026-12-09]_064 - XGBoost Part 1 (of 4)： Regression.mp4"
   },
   {
@@ -4262,8 +4262,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/65_[2026-12-09]_065 - XGBoost Part 2 (of 4)： Classification.mp4"
   },
   {
@@ -4280,8 +4280,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/66_[2026-12-09]_066 - XGBoost Part 3 (of 4)： Mathematical Details.mp4"
   },
   {
@@ -4298,8 +4298,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-24",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/67_[2026-12-09]_067 - XGBoost Part 4 (of 4)： Crazy Cool Optimizations.mp4"
   },
   {
@@ -4316,8 +4316,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-24",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/68_[2026-12-09]_068 - XGBoost in Python from Start to Finish.mp4"
   },
   {
@@ -4334,8 +4334,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/69_[2026-12-09]_069 - CatBoost Part 1： Ordered Target Encoding.mp4"
   },
   {
@@ -4352,8 +4352,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/70_[2026-12-09]_070 - CatBoost Part 2： Building and Using Trees.mp4"
   },
   {
@@ -4370,8 +4370,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/71_[2026-12-09]_071 - Cosine Similarity, Clearly Explained!!!.mp4"
   },
   {
@@ -4388,8 +4388,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/72_[2026-12-09]_072 - Support Vector Machines Part 1 (of 3)： Main Ideas!!!.mp4"
   },
   {
@@ -4406,8 +4406,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/73_[2026-12-09]_073 - Support Vector Machines Part 2： The Polynomial Kernel (Part 2 of 3).mp4"
   },
   {
@@ -4424,8 +4424,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/74_[2026-12-09]_074 - Support Vector Machines Part 3： The Radial (RBF) Kernel (Part 3 of 3).mp4"
   },
   {
@@ -4442,8 +4442,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/75_[2026-12-09]_075 - Support Vector Machines in Python from Start to Finish..mp4"
   },
   {
@@ -4460,8 +4460,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/76_[2026-12-09]_Sampling from a Distribution, Clearly Explained!!!_480p.mp4"
   },
   {
@@ -4478,8 +4478,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/77_[2026-12-09]_The Central Limit Theorem, Clearly Explained!!!_720p.mp4"
   },
   {
@@ -4496,8 +4496,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/78_[2026-12-09]_Population and Estimated Parameters, Clearly Explained!!!_720p.mp4"
   },
   {
@@ -4514,8 +4514,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/79_[2026-12-09]_Confidence Intervals, Clearly Explained!!!_480p.mp4"
   },
   {
@@ -4532,8 +4532,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/80_[2026-12-09]_p-values_ What they are and how to interpret them_720p.mp4"
   },
   {
@@ -4550,8 +4550,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/81_[2026-12-09]_vidssave.com How to calculate p-values 480P.mp4"
   },
   {
@@ -4568,8 +4568,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/82_[2026-12-09]_StatQuickie_ Which t test to use_480p.mp4"
   },
   {
@@ -4586,8 +4586,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/83_[2026-12-09]_p-hacking_ What it is and how to avoid it!_1080p.mp4"
   },
   {
@@ -4604,8 +4604,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-09",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/84_[2026-12-09]_Power Analysis, Clearly Explained!!!_1080p.mp4"
   },
   {
@@ -4622,8 +4622,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-09",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/85_[2026-12-09_to_2026-12-10]_A_B Testing Made Easy_ Real-Life Example and Step-by-Step Walkthrough for Data Scientists!_1080p.mp4"
   },
   {
@@ -4640,8 +4640,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/86_[2026-12-10]_Evaluation Metrics For Regression - When & Why To Use What_1080p60.mp4"
   },
   {
@@ -4658,8 +4658,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-10",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-27",
     "relPath": "Machine-Learning Roadmap/03_ML_Fundamentals_and_Classical_ML/87_[2026-12-10]_01_Machine_Learning_Fundamentals_In_Depth.mp4"
   },
   {
@@ -4676,8 +4676,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-10",
-    "dateEnd": "2026-12-11",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-27",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/01_[2026-12-10_to_2026-12-11]_01_Machine_Learning_for_Everybody.mp4"
   },
   {
@@ -4694,8 +4694,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-11",
-    "dateEnd": "2026-12-13",
+    "dateStart": "2026-12-27",
+    "dateEnd": "2026-12-30",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/02_[2026-12-11_to_2026-12-13]_02_Machine_Learning_with_Python_and_Scikit_Learn.mp4"
   },
   {
@@ -4712,8 +4712,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-13",
-    "dateEnd": "2026-12-13",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-30",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/03_[2026-12-13]_03_DBSCAN_Clustering_with_Scikit_Learn.mp4"
   },
   {
@@ -4730,8 +4730,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-13",
-    "dateEnd": "2026-12-13",
+    "dateStart": "2026-12-30",
+    "dateEnd": "2026-12-31",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/04_[2026-12-13]_04_Time_Series_Forecasting_in_Python.mp4"
   },
   {
@@ -4748,8 +4748,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-13",
-    "dateEnd": "2026-12-14",
+    "dateStart": "2026-12-31",
+    "dateEnd": "2027-01-01",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/05_[2026-12-13_to_2026-12-14]_AI Foundations Course – Python, Machine Learning, Deep Learning, Data Science.mp4"
   },
   {
@@ -4766,8 +4766,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-14",
-    "dateEnd": "2026-12-15",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-03",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/06_[2026-12-14_to_2026-12-15]_vidssave.com Harvard CS50’s Artificial Intelligence with Python – Full University Course 720P.mp4"
   },
   {
@@ -4784,8 +4784,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-15",
-    "dateEnd": "2026-12-15",
+    "dateStart": "2027-01-03",
+    "dateEnd": "2027-01-03",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/07_[2026-12-15]_But what is a neural network？ ｜ Deep learning chapter 1.mp4"
   },
   {
@@ -4802,8 +4802,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-15",
-    "dateEnd": "2026-12-15",
+    "dateStart": "2027-01-03",
+    "dateEnd": "2027-01-03",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/08_[2026-12-15]_096 - Essential Matrix Algebra for Neural Networks, Clearly Explained!!!.mp4"
   },
   {
@@ -4820,8 +4820,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-15",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2027-01-03",
+    "dateEnd": "2027-01-08",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/09_[2026-12-15_to_2026-12-18]_05_PyTorch_for_Deep_Learning_and_Machine_Learning.mp4"
   },
   {
@@ -4838,8 +4838,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2027-01-08",
+    "dateEnd": "2027-01-08",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/10_[2026-12-18]_The spelled-out intro to neural networks and backpropagation： building micrograd.mp4"
   },
   {
@@ -4856,8 +4856,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2027-01-08",
+    "dateEnd": "2027-01-08",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/11_[2026-12-18]_CS231n_Lecture_01 - Introduction to Convolutional Neural Networks for Visual Recognition.mp4"
   },
   {
@@ -4874,8 +4874,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2027-01-08",
+    "dateEnd": "2027-01-08",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/12_[2026-12-18]_CS231n_Lecture_02 - Image Classification.mp4"
   },
   {
@@ -4892,8 +4892,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2027-01-08",
+    "dateEnd": "2027-01-09",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/13_[2026-12-18]_CS231n_Lecture_03 - Loss Functions and Optimization.mp4"
   },
   {
@@ -4910,8 +4910,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2027-01-09",
+    "dateEnd": "2027-01-09",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/14_[2026-12-18]_CS231n_Lecture_04 - Introduction to Neural Networks.mp4"
   },
   {
@@ -4928,8 +4928,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-18",
+    "dateStart": "2027-01-09",
+    "dateEnd": "2027-01-09",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/15_[2026-12-18]_CS231n_Lecture_05 - Convolutional Neural Networks.mp4"
   },
   {
@@ -4946,8 +4946,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-18",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-09",
+    "dateEnd": "2027-01-09",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/16_[2026-12-18_to_2026-12-19]_CS231n_Lecture_06 - Training Neural Networks I.mp4"
   },
   {
@@ -4964,8 +4964,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-09",
+    "dateEnd": "2027-01-09",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/17_[2026-12-19]_CS231n_Lecture_07 - Training Neural Networks II.mp4"
   },
   {
@@ -4982,8 +4982,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-09",
+    "dateEnd": "2027-01-10",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/18_[2026-12-19]_CS231n_Lecture_08 - Deep Learning Software.mp4"
   },
   {
@@ -5000,8 +5000,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-10",
+    "dateEnd": "2027-01-10",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/19_[2026-12-19]_CS231n_Lecture_09 - CNN Architectures.mp4"
   },
   {
@@ -5018,8 +5018,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-10",
+    "dateEnd": "2027-01-10",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/20_[2026-12-19]_CS231n_Lecture_10 - Recurrent Neural Networks.mp4"
   },
   {
@@ -5036,8 +5036,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-10",
+    "dateEnd": "2027-01-10",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/21_[2026-12-19]_CS231n_Lecture_11 - Detection and Segmentation.mp4"
   },
   {
@@ -5054,8 +5054,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-10",
+    "dateEnd": "2027-01-11",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/22_[2026-12-19]_CS231n_Lecture_12 - Visualizing and Understanding.mp4"
   },
   {
@@ -5072,8 +5072,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-19",
+    "dateStart": "2027-01-11",
+    "dateEnd": "2027-01-11",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/23_[2026-12-19]_CS231n_Lecture_13 - Generative Models.mp4"
   },
   {
@@ -5090,8 +5090,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2027-01-11",
+    "dateEnd": "2027-01-11",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/24_[2026-12-19_to_2026-12-20]_CS231n_Lecture_14 - Deep Reinforcement Learning.mp4"
   },
   {
@@ -5108,8 +5108,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2027-01-11",
+    "dateEnd": "2027-01-11",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/25_[2026-12-20]_CS231n_Lecture_15 - Efficient Methods and Hardware for Deep Learning.mp4"
   },
   {
@@ -5126,8 +5126,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2027-01-11",
+    "dateEnd": "2027-01-11",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/26_[2026-12-20]_CS231n_Lecture_16 - Adversarial Examples and Adversarial Training.mp4"
   },
   {
@@ -5144,8 +5144,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2027-01-11",
+    "dateEnd": "2027-01-11",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/27_[2026-12-20]_086 - Neural Networks Part 8： Image Classification with Convolutional Neural Networks (CNNs).mp4"
   },
   {
@@ -5162,8 +5162,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2027-01-11",
+    "dateEnd": "2027-01-12",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/28_[2026-12-20]_OpenCV Course - Full Tutorial with Python.mp4"
   },
   {
@@ -5180,8 +5180,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-20",
+    "dateStart": "2027-01-12",
+    "dateEnd": "2027-01-12",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/29_[2026-12-20]_097 - The matrix math behind transformer neural networks, one step at a time!!!.mp4"
   },
   {
@@ -5198,8 +5198,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-20",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2027-01-12",
+    "dateEnd": "2027-01-13",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/30_[2026-12-20_to_2026-12-21]_vidssave.com Become an AI Researcher Course – LLM, Math, PyTorch, Neural Networks, Transformers 720P.mp4"
   },
   {
@@ -5216,8 +5216,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-21",
+    "dateStart": "2027-01-13",
+    "dateEnd": "2027-01-14",
     "relPath": "Machine-Learning Roadmap/04_Model_Building_Deep_Learning_and_RAG/31_[2026-12-21]_vidssave.com Deploying AI Models with Hugging Face – Hands-On Course 720P.mp4"
   },
   {
@@ -5234,8 +5234,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-21",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-14",
+    "dateEnd": "2027-01-14",
     "relPath": "Machine-Learning Roadmap/05_TensorFlow_and_Keras/01_[2026-12-21_to_2026-12-22]_01_Keras_with_TensorFlow.mp4"
   },
   {
@@ -5252,8 +5252,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-14",
+    "dateEnd": "2027-01-14",
     "relPath": "Machine-Learning Roadmap/05_TensorFlow_and_Keras/02_[2026-12-22]_Natural Language Processing with TensorFlow 2 - Beginner's Course.mp4"
   },
   {
@@ -5270,8 +5270,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-14",
+    "dateEnd": "2027-01-15",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/01_[2026-12-22]_Natural Language Processing with spaCy & Python - Course for Beginners.mp4"
   },
   {
@@ -5288,8 +5288,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-22",
+    "dateStart": "2027-01-15",
+    "dateEnd": "2027-01-15",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/02_[2026-12-22]_Let's build GPT： from scratch, in code, spelled out..mp4"
   },
   {
@@ -5306,8 +5306,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-22",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2027-01-15",
+    "dateEnd": "2027-01-16",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/03_[2026-12-22_to_2026-12-23]_Prompt Engineering for Web Devs - ChatGPT and Bard Tutorial.mp4"
   },
   {
@@ -5324,8 +5324,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-23",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2027-01-16",
+    "dateEnd": "2027-01-16",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/04_[2026-12-23]_Vector Databases Full Course for Beginners – Embeddings, Similarity Search & ChromaDB.mp4"
   },
   {
@@ -5342,8 +5342,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-23",
-    "dateEnd": "2026-12-23",
+    "dateStart": "2027-01-16",
+    "dateEnd": "2027-01-17",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/05_[2026-12-23]_01_Production_RAG_with_LangChain_and_Vector_Databases.mp4"
   },
   {
@@ -5360,8 +5360,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-23",
-    "dateEnd": "2026-12-24",
+    "dateStart": "2027-01-17",
+    "dateEnd": "2027-01-18",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/06_[2026-12-23_to_2026-12-24]_LLM Course – Build a Semantic Book Recommender (Python, OpenAI, LangChain, Gradio).mp4"
   },
   {
@@ -5378,8 +5378,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-24",
-    "dateEnd": "2026-12-26",
+    "dateStart": "2027-01-18",
+    "dateEnd": "2027-01-21",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/07_[2026-12-24_to_2026-12-26]_02_Generative_AI_for_Developers.mp4"
   },
   {
@@ -5396,8 +5396,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-26",
-    "dateEnd": "2026-12-27",
+    "dateStart": "2027-01-21",
+    "dateEnd": "2027-01-23",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/08_[2026-12-26_to_2026-12-27]_LLM Fine-Tuning Course – From Supervised FT to RLHF, LoRA, and Multimodal.mp4"
   },
   {
@@ -5414,8 +5414,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-27",
-    "dateEnd": "2026-12-27",
+    "dateStart": "2027-01-23",
+    "dateEnd": "2027-01-24",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/09_[2026-12-27]_vidssave.com RAG & MCP Fundamentals – A Hands-On Crash Course 720P.mp4"
   },
   {
@@ -5432,8 +5432,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-27",
-    "dateEnd": "2026-12-28",
+    "dateStart": "2027-01-24",
+    "dateEnd": "2027-01-25",
     "relPath": "Machine-Learning Roadmap/06_Generative_AI_and_Agentic_Systems/10_[2026-12-27_to_2026-12-28]_03_Agentic_AI_LangChain_LangGraph_RAG_Guardrails_and_Evals.mp4"
   },
   {
@@ -5450,8 +5450,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-28",
-    "dateEnd": "2026-12-30",
+    "dateStart": "2027-01-25",
+    "dateEnd": "2027-01-29",
     "relPath": "Machine-Learning Roadmap/07_Software_Engineering_API_and_Docker/01_[2026-12-28_to_2026-12-30]_Python API Development - Comprehensive Course for Beginners.mp4"
   },
   {
@@ -5468,8 +5468,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-30",
-    "dateEnd": "2026-12-31",
+    "dateStart": "2027-01-29",
+    "dateEnd": "2027-01-30",
     "relPath": "Machine-Learning Roadmap/07_Software_Engineering_API_and_Docker/02_[2026-12-30_to_2026-12-31]_Learn Docker – Full DevOps Course for Deploying Containerized Apps.mp4"
   },
   {
@@ -5486,8 +5486,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2026-12-31",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-30",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/07_Software_Engineering_API_and_Docker/03_[2026-12-31_to_2027-01-01]_Docker Containers and Kubernetes Fundamentals – Full Hands-On Course.mp4"
   },
   {
@@ -5504,8 +5504,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/01_[2027-01-01]_MLOps Zoomcamp 1.1 - Introduction.mp4"
   },
   {
@@ -5522,8 +5522,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/02_[2027-01-01]_MLOps Zoomcamp 1.2 - Configuring Environment with GitHub Codespaces.mp4"
   },
   {
@@ -5540,8 +5540,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/03_[2027-01-01]_MLOps Zoomcamp 1.2 - Environment preparation.mp4"
   },
   {
@@ -5558,8 +5558,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/04_[2027-01-01]_MLOps Zoomcamp 1.3 - (Optional) Training a ride duration prediction model.mp4"
   },
   {
@@ -5576,8 +5576,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/05_[2027-01-01]_MLOps Zoomcamp 1.3 - Reading Parquet files instead of CSV.mp4"
   },
   {
@@ -5594,8 +5594,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/06_[2027-01-01]_MLOps Zoomcamp 1.4 - Course overview.mp4"
   },
   {
@@ -5612,8 +5612,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/07_[2027-01-01]_MLOps Zoomcamp 1.5 - MLOps maturity model.mp4"
   },
   {
@@ -5630,8 +5630,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/08_[2027-01-01]_MLOps Zoomcamp 2.1 - Experiment tracking intro.mp4"
   },
   {
@@ -5648,8 +5648,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/09_[2027-01-01]_MLOps Zoomcamp 2.2 - Getting started with MLflow.mp4"
   },
   {
@@ -5666,8 +5666,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/10_[2027-01-01]_MLOps Zoomcamp 2.3 - Experiment tracking with MLflow.mp4"
   },
   {
@@ -5684,8 +5684,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/11_[2027-01-01]_MLOps Zoomcamp 2.4 - Model management.mp4"
   },
   {
@@ -5702,8 +5702,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-01-31",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/12_[2027-01-01]_MLOps Zoomcamp 2.5 - Model registry.mp4"
   },
   {
@@ -5720,8 +5720,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-01-31",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/13_[2027-01-01]_MLOps Zoomcamp 2.6 - MLflow in practice.mp4"
   },
   {
@@ -5738,8 +5738,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/14_[2027-01-01]_MLOps Zoomcamp 2.7 - MLflow： benefits, limitations and alternatives.mp4"
   },
   {
@@ -5756,8 +5756,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/15_[2027-01-01]_MLOps Zoomcamp 3.1 - Machine Learning Pipelines.mp4"
   },
   {
@@ -5774,8 +5774,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/16_[2027-01-01]_MLOps Zoomcamp 3.2 - Turning the Notebook into a Python Script.mp4"
   },
   {
@@ -5792,8 +5792,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/17_[2027-01-01]_MLOps Zoomcamp 4.1 - Three ways of deploying a model.mp4"
   },
   {
@@ -5810,8 +5810,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/18_[2027-01-01]_MLOps Zoomcamp 4.2 - Web-services： Deploying models with Flask and Docker.mp4"
   },
   {
@@ -5828,8 +5828,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/19_[2027-01-01]_MLOps Zoomcamp 4.3 - Web-services： Getting the models from the model registry (MLflow).mp4"
   },
   {
@@ -5846,8 +5846,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/20_[2027-01-01]_MLOps Zoomcamp 4.4 - (Optional) Streaming： Deploying models with Kinesis and Lambda.mp4"
   },
   {
@@ -5864,8 +5864,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/21_[2027-01-01]_MLOps Zoomcamp 4.5 - Batch： Preparing a scoring script.mp4"
   },
   {
@@ -5882,8 +5882,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/22_[2027-01-01]_MLOps Zoomcamp 5.1 - Intro to ML monitoring.mp4"
   },
   {
@@ -5900,8 +5900,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/23_[2027-01-01]_MLOps Zoomcamp 5.2 - Environment setup.mp4"
   },
   {
@@ -5918,8 +5918,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/24_[2027-01-01]_MLOps Zoomcamp 5.3 - Prepare reference and model.mp4"
   },
   {
@@ -5936,8 +5936,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/25_[2027-01-01]_MLOps Zoomcamp 5.4 - Evidently metrics calculation.mp4"
   },
   {
@@ -5954,8 +5954,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/26_[2027-01-01]_MLOps Zoomcamp  5.5 - Evidently Monitoring Dashboard.mp4"
   },
   {
@@ -5972,8 +5972,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/27_[2027-01-01]_MLOps Zoomcamp 5.6 - Dummy monitoring.mp4"
   },
   {
@@ -5990,8 +5990,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/28_[2027-01-01]_MLOps Zoomcamp 5.7 - Data quality monitoring.mp4"
   },
   {
@@ -6008,8 +6008,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/29_[2027-01-01]_MLOps Zoomcamp 5.8 - Save Grafana Dashboard.mp4"
   },
   {
@@ -6026,8 +6026,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-01",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-01",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/30_[2027-01-01]_MLOps Zoomcamp 5.9 - Debugging with test suites and reports.mp4"
   },
   {
@@ -6044,8 +6044,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-01",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-01",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/31_[2027-01-01_to_2027-01-02]_MLOps Zoomcamp 6.1 - Testing Python code with pytest.mp4"
   },
   {
@@ -6062,8 +6062,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/32_[2027-01-02]_MLOps Zoomcamp 6.2 - Integration tests with docker-compose.mp4"
   },
   {
@@ -6080,8 +6080,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/33_[2027-01-02]_MLOps Zoomcamp 6.3 - Testing cloud services with LocalStack.mp4"
   },
   {
@@ -6098,8 +6098,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/34_[2027-01-02]_MLOps Zoomcamp 6.4 - Code quality： linting and formatting.mp4"
   },
   {
@@ -6116,8 +6116,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/35_[2027-01-02]_MLOps Zoomcamp 6.5 - Git pre-commit hooks.mp4"
   },
   {
@@ -6134,8 +6134,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/36_[2027-01-02]_MLOps Zoomcamp 6.6 - Makefiles and make.mp4"
   },
   {
@@ -6152,8 +6152,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/37_[2027-01-02]_MLOps Zoomcamp 6b.1 - Terraform： Introduction.mp4"
   },
   {
@@ -6170,8 +6170,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/38_[2027-01-02]_MLOps Zoomcamp 6b.2 - Terraform： Modules and outputs variables.mp4"
   },
   {
@@ -6188,8 +6188,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/39_[2027-01-02]_MLOps Zoomcamp 6b.3 - Terraform： Build an e2e workflow for ride predictions.mp4"
   },
   {
@@ -6206,8 +6206,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/40_[2027-01-02]_MLOps Zoomcamp 6b.4 - Terraform： Demo and closing notes.mp4"
   },
   {
@@ -6224,8 +6224,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/41_[2027-01-02]_MLOps Zoomcamp 6b.5 - CI⧸CD： Introduction.mp4"
   },
   {
@@ -6242,8 +6242,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/42_[2027-01-02]_MLOps Zoomcamp 6b.6 - CI⧸CD： Continuous integration workflow.mp4"
   },
   {
@@ -6260,8 +6260,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-02",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/43_[2027-01-02]_MLOps Zoomcamp 6b.7 - CI⧸CD： Continuous deployment.mp4"
   },
   {
@@ -6278,8 +6278,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-02",
+    "dateEnd": "2027-02-03",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/44_[2027-01-02]_Airflow 101： Essential Tips For Beginners.mp4"
   },
   {
@@ -6296,8 +6296,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-02",
+    "dateStart": "2027-02-03",
+    "dateEnd": "2027-02-03",
     "relPath": "Machine-Learning Roadmap/08_MLOps_Pipelines_and_Monitoring/45_[2027-01-02]_AI Evaluations Clearly Explained in 50 Minutes (Real Example) _ Hamel Husain_1080p.mp4"
   },
   {
@@ -6314,8 +6314,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-02",
-    "dateEnd": "2027-01-04",
+    "dateStart": "2027-02-03",
+    "dateEnd": "2027-02-05",
     "relPath": "Machine-Learning Roadmap/09_Cloud_Deployment/01_[2027-01-02_to_2027-01-04]_vidssave.com AWS Certified Cloud Practitioner Certification Course 2026 (CLF-C02) - Pass the Exam! 360P.mp4"
   },
   {
@@ -6332,8 +6332,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-04",
-    "dateEnd": "2027-01-04",
+    "dateStart": "2027-02-05",
+    "dateEnd": "2027-02-05",
     "relPath": "Machine-Learning Roadmap/09_Cloud_Deployment/02_[2027-01-04]_Getting started with Notebooks for machine learning.mp4"
   },
   {
@@ -6350,8 +6350,8 @@ export const GENERATED_VIDEOS = [
     "cov": 0,
     "file": "ok",
     "st": "incomplete",
-    "dateStart": "2027-01-04",
-    "dateEnd": "2027-01-04",
+    "dateStart": "2027-02-05",
+    "dateEnd": "2027-02-05",
     "relPath": "Machine-Learning Roadmap/09_Cloud_Deployment/03_[2027-01-04]_How to get predictions from an ML model.mp4"
   }
 ];
