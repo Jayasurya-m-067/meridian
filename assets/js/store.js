@@ -51,7 +51,6 @@ const state = {
   notes: null,
   settings: { threshold: 90, switches: {} },
   clips: {},
-  removedSchedule: {}, // { [YYYY-MM-DD]: [videoId, ...] }
 };
 
 let saveTimer = null;
@@ -84,37 +83,26 @@ function addDaysISO(iso, delta) {
   return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 }
 
-function packTrackSchedule(videos, sessionLabel, dailyCapSec = 6 * 3600) {
-  let dayIdx = 0;
-  let dayUsed = 0;
-  for (const v of videos) {
-    const dur = Math.max(60, v.durSec || 1800);
-    if (dayUsed > 0 && dayUsed + Math.min(dur, dailyCapSec) > dailyCapSec * 1.15) {
-      dayIdx += 1;
-      dayUsed = 0;
+function shiftScheduleToStartDate() {
+  let earliest = null;
+  for (const v of QUEUE) {
+    if (v.dateStart && (!earliest || v.dateStart < earliest)) {
+      earliest = v.dateStart;
     }
-    const startIso = addDaysISO(START_DATE, dayIdx);
-    const spanDays = Math.max(1, Math.ceil((dayUsed + dur) / dailyCapSec));
-    const endIso = addDaysISO(START_DATE, dayIdx + spanDays - 1);
-    v.dateStart = startIso;
-    v.dateEnd = endIso;
-    v.session = sessionLabel;
-
-    const total = dayUsed + dur;
-    dayIdx += Math.floor(total / dailyCapSec);
-    dayUsed = total % dailyCapSec;
+  }
+  if (!earliest || earliest >= START_DATE) return;
+  const [y1, m1, d1] = earliest.split('-').map(Number);
+  const [y2, m2, d2] = START_DATE.split('-').map(Number);
+  const diffDays = Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+  if (diffDays <= 0) return;
+  for (const v of QUEUE) {
+    if (v.dateStart) v.dateStart = addDaysISO(v.dateStart, diffDays);
+    if (v.dateEnd) v.dateEnd = addDaysISO(v.dateEnd, diffDays);
   }
 }
 
-function assignBalancedSchedule() {
-  const da = QUEUE.filter((v) => v.track === 'DA');
-  const ml = QUEUE.filter((v) => v.track === 'ML');
-  packTrackSchedule(da, 'Morning', 6 * 3600);
-  packTrackSchedule(ml, 'Evening', 6 * 3600);
-}
-
 function hydrateVideos() {
-  assignBalancedSchedule();
+  shiftScheduleToStartDate();
   const thresh = getCompletionThreshold();
   for (const v of QUEUE) {
     const saved = v.relPath ? state.progress[v.relPath] : null;
@@ -181,7 +169,6 @@ export async function initStore() {
       if (Array.isArray(parsed.notes)) state.notes = parsed.notes;
       if (parsed.settings) state.settings = parsed.settings;
       if (parsed.clips) state.clips = parsed.clips;
-      if (parsed.removedSchedule) state.removedSchedule = parsed.removedSchedule;
     }
   } catch (e) { /* ignore */ }
 
@@ -198,7 +185,6 @@ export async function initStore() {
       if (Array.isArray(srv.notes) && srv.notes.length) state.notes = srv.notes;
       if (srv.settings && Object.keys(srv.settings).length) state.settings = srv.settings;
       if (srv.clips && Object.keys(srv.clips).length) state.clips = srv.clips;
-      if (srv.removedSchedule && Object.keys(srv.removedSchedule).length) state.removedSchedule = srv.removedSchedule;
       persistLocal();
     }
   } catch (e) { /* static mode */ }
@@ -227,22 +213,6 @@ export function addTaskToDate(dateStr, task) {
 }
 
 export function saveTasks() {
-  scheduleServerSave();
-}
-
-export function isVideoRemovedOnDate(dateStr, videoId) {
-  const list = state.removedSchedule?.[dateStr];
-  return Array.isArray(list) && list.includes(videoId);
-}
-
-export function removeVideosFromDate(dateStr, videoIds) {
-  if (!state.removedSchedule) state.removedSchedule = {};
-  if (!state.removedSchedule[dateStr]) state.removedSchedule[dateStr] = [];
-  for (const id of videoIds) {
-    if (!state.removedSchedule[dateStr].includes(id)) {
-      state.removedSchedule[dateStr].push(id);
-    }
-  }
   scheduleServerSave();
 }
 

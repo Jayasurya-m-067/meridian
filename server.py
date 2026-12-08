@@ -15,25 +15,6 @@ MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", DEFAULT_MEDIA_ROOT)).resolve()
 STATE_FILE = APP_ROOT / "study-data.json"
 GENERATED_JS = APP_ROOT / "assets" / "js" / "videos.generated.js"
 
-# --- Meridian modules (drop-in) -------------------------------------------
-import sys as _sys
-_MODS = APP_ROOT / "modules"
-for _m in ("vault", "ask"):
-    _p = str(_MODS / _m)
-    if _p not in _sys.path:
-        _sys.path.insert(0, _p)
-try:
-    import vault_api
-except Exception as _e:  # noqa: BLE001
-    vault_api = None
-    print(f"[vault] module not loaded: {_e}")
-try:
-    import ask_api
-except Exception as _e:  # noqa: BLE001
-    ask_api = None
-    print(f"[ask] module not loaded: {_e}")
-# --------------------------------------------------------------------------
-
 
 def load_state() -> dict:
     if STATE_FILE.exists():
@@ -68,10 +49,6 @@ class StudyHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
-        if vault_api and vault_api.handle(self, parsed):
-            return
-        if ask_api and ask_api.handle(self, parsed):
-            return
         if parsed.path == "/api/state":
             self._send_json(200, load_state())
             return
@@ -82,10 +59,6 @@ class StudyHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
-        if vault_api and vault_api.handle(self, parsed):
-            return
-        if ask_api and ask_api.handle(self, parsed):
-            return
         if parsed.path == "/api/state":
             length = int(self.headers.get("Content-Length", "0") or "0")
             raw = self.rfile.read(length) if length > 0 else b"{}"
@@ -95,7 +68,7 @@ class StudyHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(400, {"error": "Invalid JSON"})
                 return
             state = load_state()
-            for k in ("progress", "tasks", "dailyLog", "focusLog", "focusSessions", "revision", "notes", "settings", "clips", "removedSchedule"):
+            for k in ("progress", "tasks", "dailyLog", "focusLog", "focusSessions", "revision", "notes", "settings", "clips"):
                 if k in incoming and isinstance(incoming[k], (dict, list)):
                     state[k] = incoming[k]
             save_state(state)

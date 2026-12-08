@@ -1,5 +1,5 @@
 /* ============================================================
-   calendar.js — month grid + daily assigned videos & tasks
+   calendar.js — month grid + scheduled videos per date
    ============================================================ */
 
 import { QUEUE } from '../data.js';
@@ -21,7 +21,7 @@ const [initY, initM, initD] = initToday.split('-').map(Number);
 
 const state = {
   year: initY,
-  month: initM - 1,
+  month: initM - 1, // 0-indexed
   sel: initD,
 };
 
@@ -37,19 +37,6 @@ function videosForDate(dateStr) {
   return QUEUE.filter((v) => v.dateStart && dateStr >= v.dateStart && dateStr <= (v.dateEnd || v.dateStart));
 }
 
-function monthLabel(y, m) {
-  return new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-}
-
-function monthScheduledCount(y, m) {
-  const days = new Date(y, m + 1, 0).getDate();
-  const seen = new Set();
-  for (let d = 1; d <= days; d++) {
-    for (const v of videosForDate(isoFor(y, m, d))) seen.add(v.id);
-  }
-  return seen.size;
-}
-
 function isoWeekInfo(dateStr) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
@@ -58,22 +45,39 @@ function isoWeekInfo(dateStr) {
   target.setDate(target.getDate() - dayNr + 3);
   const firstThu = target.valueOf();
   target.setMonth(0, 1);
-  if (target.getDay() !== 4) target.setMonth(0, 1 + ((4 - target.getDay()) + 7) % 7);
+  if (target.getDay() !== 4) {
+    target.setMonth(0, 1 + ((4 - target.getDay()) + 7) % 7);
+  }
   const week = 1 + Math.ceil((firstThu - target) / 604800000);
   const weekday = dt.toLocaleDateString('en-US', { weekday: 'long' });
   return `${weekday} · week ${week}`;
+}
+
+function monthLabel(y, m) {
+  return new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
+function monthScheduledCount(y, m) {
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const seen = new Set();
+  for (let d = 1; d <= daysInMonth; d++) {
+    for (const v of videosForDate(isoFor(y, m, d))) seen.add(v.id);
+  }
+  return seen.size;
 }
 
 function computeDayLedger(dateStr) {
   const vids = videosForDate(dateStr);
   const tasks = getTasksForDate(dateStr);
   const doneVids = vids.filter((v) => v.st === 'done').length;
-  const remVids = vids.length - doneVids;
+  const pendingVids = vids.length - doneVids;
   const doneTasks = tasks.filter((t) => t.done).length;
+  const studiedHMS = fmtHMS(getDailyWatchedSec(dateStr));
+
   return [
-    { k: 'Studied', v: fmtHMS(getDailyWatchedSec(dateStr)), mono: true, d: dateStr },
+    { k: 'Studied', v: studiedHMS, mono: true, d: dateStr },
     { k: 'Videos due', v: String(vids.length), d: `${doneVids} completed` },
-    { k: 'Remaining', v: String(remVids), d: 'to finish on date', alert: remVids > 0 && dateStr < initToday },
+    { k: 'Remaining', v: String(pendingVids), d: 'to finish on date', alert: pendingVids > 0 && dateStr < initToday },
     { k: 'Tasks', v: String(tasks.length), d: `${doneTasks} done` },
     { k: 'Indexed', v: String(QUEUE.length), u: 'videos', d: 'both tracks' },
   ];
@@ -86,14 +90,20 @@ function gridHTML() {
   const prevTail = prevDays - firstDow + 1;
 
   const cells = [];
-  for (let i = 0; i < firstDow; i++) cells.push({ n: prevTail + i, dim: true });
-  for (let d = 1; d <= days; d++) cells.push({ n: d, dim: false });
-  while (cells.length % 7 !== 0) cells.push({ n: cells.length - days - firstDow + 1, dim: true });
+  for (let i = 0; i < firstDow; i++) {
+    cells.push({ n: prevTail + i, dim: true });
+  }
+  for (let d = 1; d <= days; d++) {
+    cells.push({ n: d, dim: false });
+  }
+  while (cells.length % 7 !== 0) {
+    cells.push({ n: cells.length - days - firstDow + 1, dim: true });
+  }
 
   const mName = new Date(state.year, state.month, 1).toLocaleDateString('en-US', { month: 'long' });
 
   return cells.map((cell) => {
-    const ev = [];
+    let ev = [];
     let iso = '';
     if (!cell.dim) {
       iso = isoFor(state.year, state.month, cell.n);
@@ -118,7 +128,7 @@ function gridHTML() {
         ` : ''}
       </div>
     `;
-  }).join('');
+  });
 }
 
 function dayHTML() {
@@ -137,9 +147,9 @@ function dayHTML() {
     ${!vids.length && !tasks.length
       ? empty(
           'calendar',
-          `No videos scheduled for ${dateStr}`,
-          'Assign a video or custom task using Add task.',
-          html`<button class="btn btn-ghost btn-sm" type="button" data-add-cal>${icon('plus', 13)}<span>Add task</span></button>`
+          'No videos assigned on this date',
+          'Videos with matching date tags or tasks added to this day will appear here.',
+          html`<button class="btn btn-ghost btn-sm" type="button" data-add-cal>${icon('plus', 13)}<span>Assign a video</span></button>`
         )
       : html`
         <div class="rows">
@@ -151,9 +161,9 @@ function dayHTML() {
                 <div class="m"><span>${v.folder} · ${v.dur} · ${v.cov.toFixed(0)}% watched</span></div>
               </div>
               <div class="r" style="display:flex;align-items:center;gap:var(--s2)">
-                <button class="btn btn-quiet btn-sm" type="button" data-cal-done="${v.id}">
-                  ${v.st === 'done' ? 'Undo' : 'Complete'}
-                </button>
+                ${v.st !== 'done' ? html`
+                  <button class="btn btn-quiet btn-sm" type="button" data-cal-done="${v.id}" title="Mark video complete">Complete</button>
+                ` : ''}
                 ${pill(v.st)}
               </div>
             </div>
@@ -216,7 +226,7 @@ export function render(root) {
       </div>
 
       <section style="margin-top:var(--s6)">
-        ${sechead('Activity', 'Everything logged on the selected day')}
+        ${sechead('Activity', 'Videos and tasks assigned to the selected day')}
         <div id="dayBody">${raw(dayHTML())}</div>
       </section>
     </div>
@@ -267,9 +277,8 @@ export function render(root) {
     e.stopPropagation();
     const vid = QUEUE.find((v) => String(v.id) === b.dataset.calDone);
     if (!vid) return;
-    const isDone = vid.st === 'done';
-    saveVideoProgress(vid, isDone ? 0 : (vid.durSec || 1), 0);
-    toast(isDone ? `Reset <b>${vid.t}</b>` : `Completed <b>${vid.t}</b>`, 'Calendar');
+    saveVideoProgress(vid, vid.durSec || 1, 0);
+    toast(`Completed <b>${vid.t}</b>`, 'Calendar');
     paintDay();
   });
 
@@ -292,22 +301,62 @@ export function render(root) {
   on(root, 'click', '[data-add-cal]', () => {
     const ds = selectedISO();
     dialog({
-      title: 'Add task',
+      title: 'Assign video or task',
       sub: `Scheduled for ${ds}`,
       body: String(html`
         <div class="formrow">
-          <label for="calTitle">Task</label>
-          <input id="calTitle" placeholder="Add task for ${ds}..." autofocus>
+          <label for="calFilter">Filter videos</label>
+          <input id="calFilter" placeholder="Type to filter ${QUEUE.length} videos…">
+        </div>
+        <div class="formrow">
+          <label for="calVid">Video from M:\\projecto1</label>
+          <select id="calVid">
+            <option value="">— Custom task only —</option>
+            ${html`${QUEUE.slice(0, 150).map((v) => html`<option value="${v.id}">[${v.track}] ${v.n} · ${v.t} (${v.dur})</option>`)}`}
+          </select>
+        </div>
+        <div class="formrow">
+          <label for="calTitle">Task title</label>
+          <input id="calTitle" placeholder="e.g. Complete lesson">
         </div>
       `),
-      confirm: 'Save',
+      confirm: 'Assign to date',
       onConfirm: (s) => {
-        const title = qs('#calTitle', s).value.trim();
-        if (!title) return;
-        addTaskToDate(ds, { title, meta: 'Calendar', dur: '30 min', durMin: 30 });
+        const vidId = Number(qs('#calVid', s).value || 0);
+        const vid = vidId ? QUEUE.find((v) => v.id === vidId) : null;
+        const title = qs('#calTitle', s).value.trim() || (vid ? vid.t : 'Study session');
+        const mins = vid ? Math.max(15, Math.min(120, Math.round((vid.durSec || 1800) / 60))) : 30;
+        addTaskToDate(ds, {
+          title,
+          meta: vid ? `${vid.track} · ${vid.folder}` : 'Calendar',
+          dur: `${mins} min`,
+          durMin: mins,
+          videoId: vid ? vid.id : undefined,
+          relPath: vid ? vid.relPath : undefined,
+        });
         paintDay();
-        toast(`Added <b>${title}</b>`, 'Calendar');
+        toast(`Assigned <b>${title}</b> to ${ds}`, 'Calendar');
       },
+    });
+
+    requestAnimationFrame(() => {
+      const f = qs('#calFilter');
+      const sel = qs('#calVid');
+      const tit = qs('#calTitle');
+      if (f && sel) {
+        f.addEventListener('input', () => {
+          const q = f.value.trim().toLowerCase();
+          const m = q ? QUEUE.filter((v) => `${v.track} ${v.folder} ${v.t}`.toLowerCase().includes(q)) : QUEUE;
+          sel.innerHTML = `<option value="">— Custom task only (${m.length} shown) —</option>` +
+            m.slice(0, 150).map((v) => `<option value="${v.id}">[${v.track}] ${v.n} · ${v.t} (${v.dur})</option>`).join('');
+        });
+      }
+      if (sel && tit) {
+        sel.addEventListener('change', () => {
+          const vid = QUEUE.find((v) => v.id === Number(sel.value));
+          if (vid && !tit.value.trim()) tit.value = vid.t;
+        });
+      }
     });
   });
 }
