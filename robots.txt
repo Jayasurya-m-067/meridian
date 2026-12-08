@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meridianac.meridianhub.workers.dev/sitemap.xml
