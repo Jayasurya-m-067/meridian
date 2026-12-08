@@ -16,7 +16,7 @@ import {
   openVideoPlayer,
 } from '../store.js';
 
-let selectedDate = todayISO() < START_DATE ? START_DATE : todayISO();
+let selectedDate = todayISO();
 const seededDates = new Set();
 
 function ensureScheduledTasks(dateStr) {
@@ -241,7 +241,7 @@ export function render(root) {
         <h2 id="planDateHeading" style="min-width:225px">${formatDayHeading(selectedDate)}</h2>
         <div class="seg" role="group" aria-label="Date navigation">
           <button type="button" aria-label="Previous day" data-prev>${icon('chevleft', 12)}</button>
-          <button type="button" data-today id="planTodayBtn" style="width:86px;justify-content:center">${centerDateLabel(selectedDate)}</button>
+          <button type="button" data-today id="planTodayBtn" style="min-width:82px;text-align:center">${centerDateLabel(selectedDate)}</button>
           <button type="button" aria-label="Next day" data-next>${icon('chevron', 12)}</button>
         </div>
         <span id="planWeekInfo" style="margin-left:auto;font-size:var(--t-sm);color:var(--muted)">
