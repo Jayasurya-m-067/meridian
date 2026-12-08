@@ -1,0 +1,6 @@
+# --- Meridian modules ---
+.env
+vault/
+!vault/.gitkeep
+__pycache__/
+*.pyc

@@ -1,0 +1,197 @@
+/* ============================================================
+   board.css — Module 3: kanban + sortable table over lessons
+   ============================================================ */
+
+.board-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: var(--s4);
+  flex-wrap: wrap;
+}
+
+/* ---------- board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .board { grid-template-columns: 1fr; }
+}
+
+.bcol {
+  background: var(--surface-2);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+}
+
+.bcol-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--hair);
+}
+.bch-l {
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tr-label);
+  color: var(--muted);
+  font-weight: 550;
+}
+.bch-n {
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  color: var(--faint);
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-full);
+  padding: 0 6px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.bcol-body {
+  padding: var(--s2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-height: 80px;
+  max-height: calc(100vh - 340px);
+  overflow-y: auto;
+  transition: background var(--dur-fast) var(--ease);
+}
+.bcol-body.over {
+  background: var(--accent-soft);
+  outline: 1px dashed var(--accent);
+  outline-offset: -3px;
+  border-radius: var(--r-xs);
+}
+
+.bcol-empty {
+  font-size: var(--t-xs);
+  color: var(--faint);
+  text-align: center;
+  padding: var(--s4) var(--s2);
+  font-style: italic;
+}
+
+/* ---------- card ---------- */
+.bcard {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-sm);
+  padding: var(--s2) var(--s3) var(--s3);
+  cursor: grab;
+  transition: border-color var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+}
+.bcard:hover {
+  border-color: var(--hair-strong);
+  box-shadow: var(--shadow-1);
+}
+.bcard:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.bcard.dragging {
+  opacity: .45;
+  cursor: grabbing;
+  transform: rotate(1deg);
+}
+
+.bc-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.bc-n {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--faint);
+}
+.bc-track {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  color: var(--muted);
+  background: var(--surface-3);
+  border-radius: var(--r-xs);
+  padding: 0 4px;
+}
+.bc-top .pill { margin-left: auto; font-size: var(--t-micro); padding: 0 5px; }
+
+.bc-t {
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0 0 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bc-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-micro);
+  color: var(--faint);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bc-meta .mono { font-family: var(--f-mono); color: var(--muted); }
+.bc-dot { opacity: .5; }
+
+.bc-bar {
+  height: 2px;
+  background: var(--hair);
+  border-radius: 1px;
+  margin-top: var(--s2);
+  overflow: hidden;
+}
+.bc-bar i {
+  display: block;
+  height: 100%;
+  background: var(--pos);
+  border-radius: 1px;
+}
+
+/* ---------- table ---------- */
+.board-tbl .th-sort {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.board-tbl .th-sort:hover { color: var(--ink); }
+.board-tbl .th-sort:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 2px; }
+.board-tbl th.num .th-sort { justify-content: flex-end; width: 100%; }
+
+.board-tbl tbody tr { cursor: pointer; }
+.board-tbl tbody tr:hover { background: var(--surface-3); }
+.board-tbl td.muted { color: var(--muted); font-size: var(--t-sm); }
+.board-tbl .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }

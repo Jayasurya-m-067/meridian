@@ -561,18 +561,7 @@
   font-size: 8px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
-  display: flex;
-  align-items: center;
-  gap: 3px;
 }
-.cal .dy .load .tbox {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  display: inline-block;
-}
-.cal .dy .load .tbox.da { background: var(--pos); }
-.cal .dy .load .tbox.ml { background: var(--accent); }
 
 .cal-legend {
   display: flex;
@@ -588,8 +577,6 @@
 .cal-legend .k i.studied { background: var(--pos); }
 .cal-legend .k i.task { background: var(--warn); }
 .cal-legend .k i.rev { background: var(--info); }
-.cal-legend .k i.da { background: var(--pos); }
-.cal-legend .k i.ml { background: var(--accent); }
 
 /* Day detail list */
 .day-head {

@@ -1,5 +1,5 @@
 /* ============================================================
-   calendar.js — month grid, 6h Morning DA + 6h Evening ML, recycle-bin delete
+   calendar.js — month grid + scheduled videos per date
    ============================================================ */
 
 import { QUEUE } from '../data.js';
@@ -14,8 +14,6 @@ import {
   getDailyWatchedSec,
   saveVideoProgress,
   openVideoPlayer,
-  isVideoRemovedOnDate,
-  removeVideosFromDate,
 } from '../store.js';
 
 const initToday = todayISO();
@@ -25,8 +23,6 @@ const state = {
   year: initY,
   month: initM - 1, // 0-indexed
   sel: initD,
-  delMode: false,
-  selectedKeys: new Set(), // 'v:<id>' or 't:<idx>'
 };
 
 function isoFor(y, m, d) {
@@ -38,12 +34,7 @@ function selectedISO() {
 }
 
 function videosForDate(dateStr) {
-  return QUEUE.filter((v) =>
-    v.dateStart &&
-    dateStr >= v.dateStart &&
-    dateStr <= (v.dateEnd || v.dateStart) &&
-    !isVideoRemovedOnDate(dateStr, v.id)
-  );
+  return QUEUE.filter((v) => v.dateStart && dateStr >= v.dateStart && dateStr <= (v.dateEnd || v.dateStart));
 }
 
 function isoWeekInfo(dateStr) {
@@ -77,19 +68,18 @@ function monthScheduledCount(y, m) {
 
 function computeDayLedger(dateStr) {
   const vids = videosForDate(dateStr);
-  const daCount = vids.filter((v) => v.track === 'DA').length;
-  const mlCount = vids.filter((v) => v.track === 'ML').length;
   const tasks = getTasksForDate(dateStr);
   const doneVids = vids.filter((v) => v.st === 'done').length;
   const pendingVids = vids.length - doneVids;
+  const doneTasks = tasks.filter((t) => t.done).length;
   const studiedHMS = fmtHMS(getDailyWatchedSec(dateStr));
 
   return [
     { k: 'Studied', v: studiedHMS, mono: true, d: dateStr },
-    { k: 'Morning · DA', v: String(daCount), d: daCount ? '6h block' : 'completed / none' },
-    { k: 'Evening · ML', v: String(mlCount), d: mlCount ? '6h block' : 'none' },
-    { k: 'Remaining', v: String(pendingVids), d: `${doneVids} done`, alert: pendingVids > 0 && dateStr < initToday },
-    { k: 'Custom tasks', v: String(tasks.length), d: `${tasks.filter((t) => t.done).length} done` },
+    { k: 'Videos due', v: String(vids.length), d: `${doneVids} completed` },
+    { k: 'Remaining', v: String(pendingVids), d: 'to finish on date', alert: pendingVids > 0 && dateStr < initToday },
+    { k: 'Tasks', v: String(tasks.length), d: `${doneTasks} done` },
+    { k: 'Indexed', v: String(QUEUE.length), u: 'videos', d: 'both tracks' },
   ];
 }
 
@@ -113,45 +103,24 @@ function gridHTML() {
   const mName = new Date(state.year, state.month, 1).toLocaleDateString('en-US', { month: 'long' });
 
   return cells.map((cell) => {
-    const ev = [];
+    let ev = [];
     let iso = '';
-    let hasDA = false;
-    let hasML = false;
-    let tip = '';
-
     if (!cell.dim) {
       iso = isoFor(state.year, state.month, cell.n);
       const vids = videosForDate(iso);
       const tasks = getTasksForDate(iso);
-      const daVids = vids.filter((v) => v.track === 'DA');
-      const mlVids = vids.filter((v) => v.track === 'ML');
-      hasDA = daVids.length > 0;
-      hasML = mlVids.length > 0;
-
       const hasDone = vids.some((v) => v.st === 'done' || v.st === 'progress') || tasks.some((t) => t.done);
       const hasDue = vids.some((v) => v.st !== 'done') || tasks.some((t) => !t.done);
       if (hasDone) ev.push({ type: 'studied' });
       if (hasDue) ev.push({ type: 'task' });
-
-      const parts = [];
-      if (hasDA) parts.push(`Morning DA: ${daVids.length} lesson${daVids.length > 1 ? 's' : ''}`);
-      if (hasML) parts.push(`Evening ML: ${mlVids.length} lesson${mlVids.length > 1 ? 's' : ''}`);
-      if (tasks.length) parts.push(`Tasks: ${tasks.length}`);
-      tip = parts.join(' · ') || 'No lessons scheduled';
     }
     const isToday = !cell.dim && iso === initToday;
     const isSel = !cell.dim && cell.n === state.sel;
     return html`
       <div class="dy${cell.dim ? ' dim' : ''}${isToday ? ' today' : ''}${isSel ? ' sel' : ''}"
-           ${cell.dim ? '' : raw(`data-day="${cell.n}" role="button" tabindex="0" title="${tip}"`)}
-           aria-label="${cell.dim ? '' : `${mName} ${cell.n} — ${tip}`}">
+           ${cell.dim ? '' : raw(`data-day="${cell.n}" role="button" tabindex="0"`)}
+           aria-label="${cell.dim ? '' : `${mName} ${cell.n}`}">
         <span class="n">${cell.n}</span>
-        ${(hasDA || hasML) ? html`
-          <span class="load" aria-hidden="true">
-            ${hasDA ? html`<i class="tbox da" title="Morning: DA"></i>` : ''}
-            ${hasML ? html`<i class="tbox ml" title="Evening: ML"></i>` : ''}
-          </span>
-        ` : ''}
         ${ev.length ? html`
           <div class="ev">
             ${ev.map((e) => html`<i class="${e.type}"></i>`)}
@@ -168,82 +137,50 @@ function dayHTML() {
   const dayTitle = new Date(y, m - 1, d).toLocaleDateString('en-US', { day: 'numeric', month: 'long' });
   const vids = videosForDate(dateStr);
   const tasks = getTasksForDate(dateStr);
-  const selCount = state.selectedKeys.size;
 
   return String(html`
     <div class="day-head">
       <h3>${dayTitle}</h3>
       <span class="wk">${isoWeekInfo(dateStr)}</span>
-      <span style="margin-left:auto;display:flex;align-items:center;gap:var(--s2)">
-        ${state.delMode && selCount > 0 ? html`
-          <button class="btn btn-primary btn-sm" type="button" data-confirm-del>
-            ${icon('trash', 12)}<span>Delete (${selCount})</span>
-          </button>
-        ` : ''}
-        <button class="btn ${state.delMode ? 'btn-primary' : 'btn-ghost'} btn-sm" type="button"
-                data-cal-trash title="${state.delMode ? 'Cancel delete selection' : 'Select tasks to delete'}"
-                aria-label="Recycle bin delete mode">
-          ${icon('trash', 13)}
-        </button>
-        ${btn('Add task', { rank: 'ghost', sm: true, icon: 'plus', data: 'data-add-cal' })}
-      </span>
+      <span style="margin-left:auto">${btn('Add task', { rank: 'ghost', sm: true, icon: 'plus', data: 'data-add-cal' })}</span>
     </div>
     ${!vids.length && !tasks.length
       ? empty(
           'calendar',
           'No videos assigned on this date',
-          'Add a lesson or task to this date using Add task.',
+          'Videos with matching date tags or tasks added to this day will appear here.',
           html`<button class="btn btn-ghost btn-sm" type="button" data-add-cal>${icon('plus', 13)}<span>Assign a video</span></button>`
         )
       : html`
         <div class="rows">
-          ${vids.map((v) => {
-            const key = `v:${v.id}`;
-            const checked = state.selectedKeys.has(key);
-            const sess = v.session || (v.track === 'DA' ? 'Morning' : 'Evening');
-            return html`
-              <div class="row" data-cal-vid="${v.id}" role="button" tabindex="0">
-                ${state.delMode ? html`
-                  <input type="checkbox" data-sel-key="${key}" ${checked ? raw('checked') : ''}
-                         aria-label="Select ${v.t} for deletion" style="margin-right:4px;cursor:pointer">
-                ` : ''}
-                <span class="idx" style="width:74px;text-align:left;font-size:var(--t-micro);letter-spacing:.04em;text-transform:uppercase">
-                  ${sess} · ${v.track}
-                </span>
-                <div class="body">
-                  <div class="t">${v.n} · ${v.t}</div>
-                  <div class="m"><span>${v.folder} · ${v.dur} · ${v.cov.toFixed(0)}% watched</span></div>
-                </div>
-                <div class="r" style="display:flex;align-items:center;gap:var(--s2)">
-                  ${v.st !== 'done' ? html`
-                    <button class="btn btn-quiet btn-sm" type="button" data-cal-done="${v.id}" title="Mark video complete">Complete</button>
-                  ` : ''}
-                  ${pill(v.st)}
-                </div>
+          ${vids.map((v) => html`
+            <div class="row" data-cal-vid="${v.id}" role="button" tabindex="0">
+              <span class="idx" style="width:52px;text-align:left;font-size:var(--t-micro);letter-spacing:.04em;text-transform:uppercase">${v.track}</span>
+              <div class="body">
+                <div class="t">${v.n} · ${v.t}</div>
+                <div class="m"><span>${v.folder} · ${v.dur} · ${v.cov.toFixed(0)}% watched</span></div>
               </div>
-            `;
-          })}
-          ${tasks.map((t, i) => {
-            const key = `t:${i}`;
-            const checked = state.selectedKeys.has(key);
-            return html`
-              <div class="row" data-cal-task="${i}">
-                ${state.delMode ? html`
-                  <input type="checkbox" data-sel-key="${key}" ${checked ? raw('checked') : ''}
-                         aria-label="Select ${t.title} for deletion" style="margin-right:4px;cursor:pointer">
+              <div class="r" style="display:flex;align-items:center;gap:var(--s2)">
+                ${v.st !== 'done' ? html`
+                  <button class="btn btn-quiet btn-sm" type="button" data-cal-done="${v.id}" title="Mark video complete">Complete</button>
                 ` : ''}
-                <span class="idx" style="width:74px;text-align:left;font-size:var(--t-micro);letter-spacing:.04em;text-transform:uppercase">Task</span>
-                <div class="body">
-                  <div class="t">${t.title}</div>
-                  <div class="m"><span>${t.meta} · ${t.dur}</span></div>
-                </div>
-                <div class="r" style="display:flex;align-items:center;gap:var(--s2)">
-                  <button class="btn btn-quiet btn-sm" type="button" data-cal-toggle="${i}">${t.done ? 'Undo' : 'Done'}</button>
-                  ${pill(t.done ? 'done' : 'scheduled')}
-                </div>
+                ${pill(v.st)}
               </div>
-            `;
-          })}
+            </div>
+          `)}
+          ${tasks.map((t, i) => html`
+            <div class="row" data-cal-task="${i}">
+              <span class="idx" style="width:52px;text-align:left;font-size:var(--t-micro);letter-spacing:.04em;text-transform:uppercase">Task</span>
+              <div class="body">
+                <div class="t">${t.title}</div>
+                <div class="m"><span>${t.meta} · ${t.dur}</span></div>
+              </div>
+              <div class="r" style="display:flex;align-items:center;gap:var(--s2)">
+                <button class="btn btn-quiet btn-sm" type="button" data-cal-toggle="${i}">${t.done ? 'Undo' : 'Done'}</button>
+                ${pill(t.done ? 'done' : 'scheduled')}
+              </div>
+            </div>
+          `)}
         </div>
       `}
   `);
@@ -257,23 +194,17 @@ export function render(root) {
     <div class="page">
       ${pagehead(
         'Calendar',
-        'Morning DA (6h/day) & Evening ML (6h/day) — click any date to inspect, play, or manage.',
-        html`
-          <button class="btn btn-ghost btn-icon" type="button" data-cal-trash
-                  title="Delete tasks (recycle bin)" aria-label="Recycle bin delete mode">
-            ${icon('trash', 14)}
-          </button>
-          ${btn('Add task', { rank: 'primary', icon: 'plus', data: 'data-add-cal' })}
-        `
+        'Videos assigned by date — play or complete them directly from the day.',
+        html`${btn('Add task', { rank: 'primary', icon: 'plus', data: 'data-add-cal' })}`
       )}
 
       <div id="calLedger">${ledger(computeDayLedger(dateStr))}</div>
 
       <div class="monthbar">
-        <h2 id="calMonthLabel" style="min-width:190px">${monthLabel(state.year, state.month)}</h2>
+        <h2 id="calMonthLabel">${monthLabel(state.year, state.month)}</h2>
         <div class="seg" role="group" aria-label="Month navigation">
           <button type="button" aria-label="Previous month" data-prev-month>${icon('chevleft', 12)}</button>
-          <button type="button" data-today style="width:72px;justify-content:center">Today</button>
+          <button type="button" data-today>Today</button>
           <button type="button" aria-label="Next month" data-next-month>${icon('chevron', 12)}</button>
         </div>
         <span id="calMonthMeta" style="margin-left:auto;font-size:var(--t-sm);color:var(--muted)">
@@ -290,14 +221,12 @@ export function render(root) {
 
       <div class="cal-legend">
         <span class="k"><i class="today"></i>Today</span>
-        <span class="k"><i class="da"></i>Morning · DA (6h)</span>
-        <span class="k"><i class="ml"></i>Evening · ML (6h)</span>
         <span class="k"><i class="studied"></i>Completed / in progress</span>
-        <span class="k"><i class="task"></i>Pending / due</span>
+        <span class="k"><i class="task"></i>Assigned / due</span>
       </div>
 
       <section style="margin-top:var(--s6)">
-        ${sechead('Activity', 'Morning DA & Evening ML sessions on the selected day')}
+        ${sechead('Activity', 'Videos and tasks assigned to the selected day')}
         <div id="dayBody">${raw(dayHTML())}</div>
       </section>
     </div>
@@ -317,42 +246,8 @@ export function render(root) {
     calLedger.innerHTML = String(ledger(computeDayLedger(selectedISO())));
   }
 
-  function askConfirmDelete() {
-    const count = state.selectedKeys.size;
-    if (!count) return toast('Select at least one task to delete', 'Calendar');
-    dialog({
-      title: 'Delete selected tasks',
-      sub: `${count} item${count === 1 ? '' : 's'} selected on ${selectedISO()}`,
-      body: `<p style="font-size:var(--t-body);color:var(--ink-2)">Are you sure you need to delete these certain tasks?</p>`,
-      confirm: 'Delete',
-      onConfirm: () => {
-        const ds = selectedISO();
-        const vidIds = [];
-        const taskIdxs = [];
-        for (const key of state.selectedKeys) {
-          if (key.startsWith('v:')) vidIds.push(Number(key.slice(2)));
-          if (key.startsWith('t:')) taskIdxs.push(Number(key.slice(2)));
-        }
-        if (vidIds.length) removeVideosFromDate(ds, vidIds);
-        if (taskIdxs.length) {
-          const tasks = getTasksForDate(ds);
-          taskIdxs.sort((a, b) => b - a).forEach((idx) => {
-            if (idx >= 0 && idx < tasks.length) tasks.splice(idx, 1);
-          });
-          saveTasks();
-        }
-        state.selectedKeys.clear();
-        state.delMode = false;
-        paintDay();
-        toast(`Deleted ${count} task${count === 1 ? '' : 's'}`, 'Calendar');
-      },
-    });
-  }
-
   on(root, 'click', '[data-day]', (e, d) => {
     state.sel = Number(d.dataset.day);
-    state.delMode = false;
-    state.selectedKeys.clear();
     paintDay();
   });
 
@@ -360,8 +255,6 @@ export function render(root) {
     state.month -= 1;
     if (state.month < 0) { state.month = 11; state.year -= 1; }
     state.sel = 1;
-    state.delMode = false;
-    state.selectedKeys.clear();
     paintDay();
   });
 
@@ -369,8 +262,6 @@ export function render(root) {
     state.month += 1;
     if (state.month > 11) { state.month = 0; state.year += 1; }
     state.sel = 1;
-    state.delMode = false;
-    state.selectedKeys.clear();
     paintDay();
   });
 
@@ -378,29 +269,8 @@ export function render(root) {
     state.year = initY;
     state.month = initM - 1;
     state.sel = initD;
-    state.delMode = false;
-    state.selectedKeys.clear();
     paintDay();
     toast('Jumped to today', 'Calendar');
-  });
-
-  on(root, 'click', '[data-cal-trash]', () => {
-    if (state.delMode && state.selectedKeys.size > 0) {
-      askConfirmDelete();
-      return;
-    }
-    state.delMode = !state.delMode;
-    state.selectedKeys.clear();
-    paintDay();
-  });
-
-  on(root, 'click', '[data-confirm-del]', askConfirmDelete);
-
-  on(root, 'change', '[data-sel-key]', (e, chk) => {
-    const k = chk.dataset.selKey;
-    if (chk.checked) state.selectedKeys.add(k);
-    else state.selectedKeys.delete(k);
-    paintDay();
   });
 
   on(root, 'click', '[data-cal-done]', (e, b) => {
@@ -413,14 +283,7 @@ export function render(root) {
   });
 
   on(root, 'click', '[data-cal-vid]', (e, row) => {
-    if (e.target.closest('[data-cal-done]') || e.target.closest('[data-sel-key]')) return;
-    if (state.delMode) {
-      const k = `v:${row.dataset.calVid}`;
-      if (state.selectedKeys.has(k)) state.selectedKeys.delete(k);
-      else state.selectedKeys.add(k);
-      paintDay();
-      return;
-    }
+    if (e.target.closest('[data-cal-done]')) return;
     const vid = QUEUE.find((v) => String(v.id) === row.dataset.calVid);
     if (!vid) return;
     openVideoPlayer(vid, { onProgress: paintDay });

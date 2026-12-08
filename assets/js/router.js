@@ -11,12 +11,16 @@ const ROUTES = {
   roadmaps:  { mod: () => import('./screens/roadmaps.js'),  crumb: ['Roadmaps'],   title: 'Roadmaps' },
   planner:   { mod: () => import('./screens/planner.js'),   crumb: ['Planner'],    title: 'Planner' },
   focus:     { mod: () => import('./screens/focus.js'),     crumb: ['Focus center'], title: 'Focus center' },
-  notes:     { mod: () => import('./screens/notes.js'),     crumb: ['Notes'],      title: 'Notes' },
+  notes:     { mod: () => import('./modules/vault/notes-vault.js'), crumb: ['Notes'], title: 'Notes' },
   revision:  { mod: () => import('./screens/revision.js'),  crumb: ['Revision'],   title: 'Revision' },
   analytics: { mod: () => import('./screens/analytics.js'), crumb: ['Analytics'],  title: 'Analytics' },
   calendar:  { mod: () => import('./screens/calendar.js'),  crumb: ['Calendar'],   title: 'Calendar' },
   reports:   { mod: () => import('./screens/reports.js'),   crumb: ['Reports'],    title: 'Reports' },
   settings:  { mod: () => import('./screens/settings.js'),  crumb: ['Settings'],   title: 'Settings' },
+
+  /* --- Meridian modules --- */
+  board:     { mod: () => import('./modules/board/board.js'),    crumb: ['Board'], title: 'Board' },
+  ask:       { mod: () => import('./modules/ask/ask-screen.js'), crumb: ['Ask'],   title: 'Ask' },
 };
 
 const DEFAULT = 'overview';
