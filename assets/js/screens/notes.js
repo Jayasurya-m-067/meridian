@@ -110,46 +110,351 @@ function bodyHTML(n) {
   `);
 }
 
-function graphHTML() {
+function buildGraphData() {
   const notes = getNotes();
-  const W = 680, H = 420, cx = W / 2, cy = H / 2, R = 155;
-  const shown = notes.slice(0, 20);
-  const pos = shown.map((n, i) => {
-    const a = (i / Math.max(shown.length, 1)) * Math.PI * 2 - Math.PI / 2;
-    return { n, x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R };
+  const nodes = notes.map((n, i) => {
+    const angle = (i / Math.max(notes.length, 1)) * Math.PI * 2;
+    const rad = 110 + (i % 3) * 45;
+    return {
+      id: n.id,
+      title: n.title,
+      track: n.track || '',
+      x: Math.cos(angle) * rad,
+      y: Math.sin(angle) * rad,
+      vx: 0,
+      vy: 0,
+      deg: 0,
+    };
   });
 
   const edges = [];
-  for (let i = 0; i < pos.length; i++) {
-    const a = pos[i];
-    const txt = (a.n.body || []).map((b) => (typeof b === 'string' ? b : b.callout || '')).join(' ').toLowerCase();
-    for (let j = i + 1; j < pos.length; j++) {
-      const b = pos[j];
-      const linked = txt.includes(`[[${b.n.title.toLowerCase()}]]`) ||
-        (a.n.track && b.n.track && a.n.track.split(' · ')[0] === b.n.track.split(' · ')[0] && Math.abs(i - j) <= 2);
-      if (linked) edges.push([a, b]);
+  const edgeSet = new Set();
+  for (let i = 0; i < notes.length; i++) {
+    const a = notes[i];
+    const txt = (a.body || []).map((b) => (typeof b === 'string' ? b : b.callout || b.quote || '')).join(' ').toLowerCase();
+    for (let j = i + 1; j < notes.length; j++) {
+      const b = notes[j];
+      const txtB = (b.body || []).map((x) => (typeof x === 'string' ? x : x.callout || x.quote || '')).join(' ').toLowerCase();
+      const explicit = txt.includes(`[[${b.title.toLowerCase()}]]`) || txtB.includes(`[[${a.title.toLowerCase()}]]`);
+      const sameTag = (a.tags || []).some((t) => t !== 'syllabus' && (b.tags || []).includes(t));
+      const sameTrack = a.track && b.track && a.track.split(' · ')[0] === b.track.split(' · ')[0] && Math.abs(i - j) <= 2;
+      if (explicit || sameTag || sameTrack) {
+        const key = `${i}-${j}`;
+        if (!edgeSet.has(key)) {
+          edgeSet.add(key);
+          edges.push({ a: i, b: j, strong: explicit });
+          nodes[i].deg += 1;
+          nodes[j].deg += 1;
+        }
+      }
+    }
+  }
+  return { nodes, edges };
+}
+
+let graphAnimId = null;
+
+function graphHTML() {
+  const { nodes, edges } = buildGraphData();
+  return String(html`
+    <div class="hd">
+      <div class="meta"><span>Knowledge graph</span><span>·</span><span>${nodes.length} notes · ${edges.length} links</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap">
+        <h2>Note graph</h2>
+        <div style="display:flex;align-items:center;gap:var(--s2)">
+          <div class="field" style="height:28px;width:160px">
+            <input type="search" id="gSearch" placeholder="Highlight node…" aria-label="Filter graph nodes" style="font-size:var(--t-xs)">
+          </div>
+          <div class="seg" role="group" aria-label="Graph zoom">
+            <button type="button" id="gZoomOut" aria-label="Zoom out">−</button>
+            <button type="button" id="gZoomReset">Fit</button>
+            <button type="button" id="gZoomIn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--s4);margin-top:6px;font-size:var(--t-xs);color:var(--muted)">
+        <span style="display:inline-flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:var(--pos);display:inline-block"></i>ML</span>
+        <span style="display:inline-flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:var(--info);display:inline-block"></i>DA</span>
+        <span style="display:inline-flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block"></i>Selected</span>
+        <span style="margin-left:auto" id="gHoverInfo">Drag nodes · scroll to zoom · click to open</span>
+      </div>
+    </div>
+    <canvas id="notesGraphCanvas" style="width:100%;height:460px;display:block;border:1px solid var(--hair);border-radius:var(--r-sm);background:var(--surface);cursor:grab"></canvas>
+  `);
+}
+
+function mountObsidianGraph(canvas, onOpenNote) {
+  if (!canvas) return;
+  if (graphAnimId) cancelAnimationFrame(graphAnimId);
+
+  const { nodes, edges } = buildGraphData();
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth || 680;
+  const H = canvas.clientHeight || 460;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+
+  const cam = { x: W / 2, y: H / 2, zoom: 1 };
+  let hoverIdx = -1;
+  let dragIdx = -1;
+  let panning = false;
+  let moved = 0;
+  let lastPtr = { x: 0, y: 0 };
+  let filterQ = '';
+  let energy = 1.0;
+
+  const css = getComputedStyle(document.documentElement);
+  const colAccent = css.getPropertyValue('--accent').trim() || '#C2410C';
+  const colPos = css.getPropertyValue('--pos').trim() || '#4A6B52';
+  const colInfo = css.getPropertyValue('--info').trim() || '#5A6B7B';
+  const colInk = css.getPropertyValue('--ink').trim() || '#17181A';
+  const colMuted = css.getPropertyValue('--muted').trim() || '#5C5D5F';
+  const colHair = css.getPropertyValue('--hair-strong').trim() || '#D2CDC1';
+  const colPaper = css.getPropertyValue('--paper').trim() || '#F6F4EF';
+  const colSurf = css.getPropertyValue('--surface').trim() || '#FBFAF7';
+  const hoverInfo = qs('#gHoverInfo');
+
+  function nodeColor(n, isSel, isHover) {
+    if (isSel || isHover) return colAccent;
+    if ((n.track || '').startsWith('DA')) return colInfo;
+    return colPos;
+  }
+
+  function screenToWorld(sx, sy) {
+    return { x: (sx - cam.x) / cam.zoom, y: (sy - cam.y) / cam.zoom };
+  }
+
+  function findNodeAt(sx, sy) {
+    const w = screenToWorld(sx, sy);
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const r = 7 + Math.min(nodes[i].deg, 6) * 0.9;
+      const dx = w.x - nodes[i].x;
+      const dy = w.y - nodes[i].y;
+      if (dx * dx + dy * dy <= (r + 6) * (r + 6)) return i;
+    }
+    return -1;
+  }
+
+  function neighborsOf(idx) {
+    const s = new Set([idx]);
+    for (const e of edges) {
+      if (e.a === idx) s.add(e.b);
+      if (e.b === idx) s.add(e.a);
+    }
+    return s;
+  }
+
+  function stepPhysics() {
+    if (energy < 0.01 && dragIdx < 0) return;
+    energy = dragIdx >= 0 ? 0.6 : Math.max(0.008, energy * 0.985);
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[j].x - nodes[i].x;
+        const dy = nodes[j].y - nodes[i].y;
+        const d2 = dx * dx + dy * dy + 1;
+        if (d2 > 95000) continue;
+        const f = (1600 / d2) * Math.min(1, energy + 0.25);
+        const dist = Math.sqrt(d2);
+        const fx = (dx / dist) * f;
+        const fy = (dy / dist) * f;
+        nodes[i].vx -= fx; nodes[i].vy -= fy;
+        nodes[j].vx += fx; nodes[j].vy += fy;
+      }
+    }
+    for (const e of edges) {
+      const a = nodes[e.a], b = nodes[e.b];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const target = e.strong ? 78 : 112;
+      const k = e.strong ? 0.045 : 0.018;
+      const f = (dist - target) * k;
+      const fx = (dx / dist) * f;
+      const fy = (dy / dist) * f;
+      a.vx += fx; a.vy += fy;
+      b.vx -= fx; b.vy -= fy;
+    }
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (i === dragIdx) { n.vx = 0; n.vy = 0; continue; }
+      n.vx = (n.vx - n.x * 0.006) * 0.82;
+      n.vy = (n.vy - n.y * 0.006) * 0.82;
+      n.x += n.vx;
+      n.y += n.vy;
     }
   }
 
-  return String(html`
-    <div class="hd">
-      <div class="meta"><span>Knowledge graph</span><span>·</span><span>${shown.length} notes · ${edges.length} links</span></div>
-      <h2>Note connections</h2>
-    </div>
-    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;border:1px solid var(--hair);border-radius:var(--r-sm);background:var(--surface)">
-      ${raw(edges.map(([a, b]) => `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--hair-strong)" stroke-width="1.2" />`).join(''))}
-      ${raw(pos.map(({ n, x, y }) => {
-        const isSel = n.id === state.sel;
-        const short = n.title.length > 20 ? n.title.slice(0, 19) + '…' : n.title;
-        return `
-          <g data-graph-node="${n.id}" style="cursor:pointer">
-            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isSel ? 9 : 6}" fill="${isSel ? 'var(--accent)' : 'var(--pos)'}" stroke="var(--paper)" stroke-width="2"/>
-            <text x="${x.toFixed(1)}" y="${(y + 18).toFixed(1)}" text-anchor="middle" fill="var(--ink-2)" font-size="10" font-family="var(--f-ui)">${short.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>
-          </g>
-        `;
-      }).join(''))}
-    </svg>
-  `);
+  function drawPillLabel(text, x, y, bold, isActive) {
+    const fs = (isActive ? 11.5 : 10.5) / Math.sqrt(cam.zoom);
+    ctx.font = `${bold ? 600 : 450} ${fs}px Inter, sans-serif`;
+    const padX = 5 / Math.sqrt(cam.zoom);
+    const padY = 2.5 / Math.sqrt(cam.zoom);
+    const w = ctx.measureText(text).width + padX * 2;
+    const h = fs + padY * 2;
+    ctx.fillStyle = colPaper;
+    ctx.globalAlpha = isActive ? 0.96 : 0.84;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x - w / 2, y - padY, w, h, 4 / Math.sqrt(cam.zoom));
+    else ctx.rect(x - w / 2, y - padY, w, h);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = isActive ? colInk : colMuted;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(text, x, y);
+  }
+
+  function draw() {
+    stepPhysics();
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+    ctx.translate(cam.x, cam.y);
+    ctx.scale(cam.zoom, cam.zoom);
+
+    const activeSet = hoverIdx >= 0 ? neighborsOf(hoverIdx) : null;
+
+    for (const e of edges) {
+      const a = nodes[e.a], b = nodes[e.b];
+      const isHi = hoverIdx >= 0 && (e.a === hoverIdx || e.b === hoverIdx);
+      const matchFilter = !filterQ || a.title.toLowerCase().includes(filterQ) || b.title.toLowerCase().includes(filterQ);
+      ctx.globalAlpha = !matchFilter ? 0.07 : hoverIdx >= 0 ? (isHi ? 0.92 : 0.1) : (e.strong ? 0.6 : 0.28);
+      ctx.strokeStyle = isHi ? colAccent : colHair;
+      ctx.lineWidth = (isHi ? 1.8 : e.strong ? 1.3 : 0.9) / cam.zoom;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+
+    const labelsToDraw = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const isSel = n.id === state.sel;
+      const isHover = i === hoverIdx;
+      const isNeighbor = activeSet ? activeSet.has(i) : true;
+      const matches = !filterQ || n.title.toLowerCase().includes(filterQ);
+      const r = (5.5 + Math.min(n.deg, 6) * 0.85) / Math.sqrt(cam.zoom);
+      const fill = nodeColor(n, isSel, isHover);
+
+      ctx.globalAlpha = !matches ? 0.14 : (isNeighbor ? 1 : 0.18);
+
+      if (isSel || isHover) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + 5 / Math.sqrt(cam.zoom), 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.globalAlpha = 0.22;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = colSurf;
+      ctx.lineWidth = 1.8 / cam.zoom;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      if (isHover || isSel || (activeSet && isNeighbor) || (filterQ && matches) || cam.zoom >= 1.2) {
+        const label = n.title.length > 28 ? n.title.slice(0, 27) + '…' : n.title;
+        labelsToDraw.push({ label, x: n.x, y: n.y + r + 4 / Math.sqrt(cam.zoom), bold: isHover || isSel, active: isHover || isSel });
+      }
+    }
+
+    for (const lb of labelsToDraw) {
+      drawPillLabel(lb.label, lb.x, lb.y, lb.bold, lb.active);
+    }
+
+    ctx.restore();
+    if (document.body.contains(canvas)) {
+      graphAnimId = requestAnimationFrame(draw);
+    }
+  }
+
+  function fitGraph() {
+    if (!nodes.length) return;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of nodes) {
+      minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+      minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+    }
+    const gw = Math.max(80, maxX - minX + 90);
+    const gh = Math.max(80, maxY - minY + 90);
+    cam.zoom = Math.max(0.45, Math.min(1.6, Math.min(W / gw, H / gh)));
+    cam.x = W / 2 - ((minX + maxX) / 2) * cam.zoom;
+    cam.y = H / 2 - ((minY + maxY) / 2) * cam.zoom;
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    moved = 0;
+    lastPtr = { x: sx, y: sy };
+    const hit = findNodeAt(sx, sy);
+    if (hit >= 0) { dragIdx = hit; canvas.style.cursor = 'grabbing'; }
+    else { panning = true; canvas.style.cursor = 'grabbing'; }
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    const dx = sx - lastPtr.x, dy = sy - lastPtr.y;
+    moved += Math.hypot(dx, dy);
+    lastPtr = { x: sx, y: sy };
+
+    if (dragIdx >= 0) {
+      const w = screenToWorld(sx, sy);
+      nodes[dragIdx].x = w.x;
+      nodes[dragIdx].y = w.y;
+    } else if (panning) {
+      cam.x += dx;
+      cam.y += dy;
+    } else {
+      hoverIdx = findNodeAt(sx, sy);
+      canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'grab';
+      if (hoverInfo) {
+        hoverInfo.textContent = hoverIdx >= 0
+          ? `${nodes[hoverIdx].title} · ${nodes[hoverIdx].deg} links`
+          : 'Drag nodes · scroll to zoom · click to open';
+      }
+    }
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    if (dragIdx >= 0 && moved < 5) {
+      onOpenNote(nodes[dragIdx].id);
+    }
+    dragIdx = -1;
+    panning = false;
+    canvas.style.cursor = findNodeAt(sx, sy) >= 0 ? 'pointer' : 'grab';
+  });
+
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    const factor = e.deltaY < 0 ? 1.12 : 0.89;
+    const nextZoom = Math.max(0.4, Math.min(2.8, cam.zoom * factor));
+    cam.x = sx - (sx - cam.x) * (nextZoom / cam.zoom);
+    cam.y = sy - (sy - cam.y) * (nextZoom / cam.zoom);
+    cam.zoom = nextZoom;
+  }, { passive: false });
+
+  const zin = qs('#gZoomIn');
+  const zout = qs('#gZoomOut');
+  const zrst = qs('#gZoomReset');
+  const gSearch = qs('#gSearch');
+  if (zin) zin.addEventListener('click', () => { cam.zoom = Math.min(2.8, cam.zoom * 1.2); });
+  if (zout) zout.addEventListener('click', () => { cam.zoom = Math.max(0.4, cam.zoom * 0.82); });
+  if (zrst) zrst.addEventListener('click', fitGraph);
+  if (gSearch) gSearch.addEventListener('input', () => { filterQ = gSearch.value.trim().toLowerCase(); });
+
+  graphAnimId = requestAnimationFrame(draw);
 }
 
 export function render(root) {
@@ -186,16 +491,17 @@ export function render(root) {
     const notes = getNotes();
     list.innerHTML = listHTML();
     read.innerHTML = state.graph ? graphHTML() : bodyHTML(notes.find((n) => n.id === state.sel));
+    if (state.graph) {
+      mountObsidianGraph(qs('#notesGraphCanvas'), (id) => {
+        state.sel = id;
+        state.graph = false;
+        paint();
+      });
+    }
   }
 
   on(root, 'click', '[data-toggle-graph]', () => {
     state.graph = !state.graph;
-    paint();
-  });
-
-  on(root, 'click', '[data-graph-node]', (e, g) => {
-    state.sel = Number(g.dataset.graphNode);
-    state.graph = false;
     paint();
   });
 

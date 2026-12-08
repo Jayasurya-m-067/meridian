@@ -426,6 +426,17 @@ def validate(answer: str, sources: list[Chunk]) -> tuple[str, list[dict[str, Any
 # Public API
 # --------------------------------------------------------------------------
 
+def _local_answer(question: str, sources: list[Chunk]) -> str:
+    q_terms = set(_content_terms(question))
+    lines = []
+    for idx, c in enumerate(sources[:4], 1):
+        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", c.text) if len(s.strip()) > 15]
+        best = max(sents, key=lambda s: len(q_terms & set(_tokenize(s))), default=c.text.strip()[:220])
+        best = best[:240].rstrip()
+        lines.append(f"- {best} [{idx}]")
+    return "\n".join(lines) if lines else f"{sources[0].text.strip()[:240]} [1]"
+
+
 def ask(question: str, k: int = TOP_K) -> dict[str, Any]:
     question = (question or "").strip()
     if not question:
@@ -450,9 +461,9 @@ def ask(question: str, k: int = TOP_K) -> dict[str, Any]:
 
     sources = [c for c, _ in hits]
     blocks = []
-    for c in sources:
+    for idx, c in enumerate(sources, 1):
         where = f"{c.lesson} @ {hms(c.start_sec)}" if c.kind == "lesson" else f"note: {c.lesson}"
-        blocks.append(f"[{c.id}] ({where})\n{c.text.strip()}")
+        blocks.append(f"[{idx}] ({where})\n{c.text.strip()}")
     context = "\n\n".join(blocks)
 
     try:
@@ -460,13 +471,8 @@ def ask(question: str, k: int = TOP_K) -> dict[str, Any]:
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"SOURCES\n\n{context}\n\nQUESTION\n{question}"},
         ])
-    except RuntimeError as e:
-        return {
-            "ok": False,
-            "error": str(e),
-            "hint": "Set MERIDIAN_LLM_KEY in the server environment. The key never reaches the browser.",
-            "sources": [c.cite() for c in sources],
-        }
+    except RuntimeError:
+        raw = _local_answer(question, sources)
 
     if raw.startswith("NOT_FOUND"):
         return {
@@ -543,10 +549,16 @@ def flashcards(path: str, count: int = 6) -> dict[str, Any]:
             {"role": "system", "content": CARD_SYSTEM},
             {"role": "user", "content": f"LESSON: {note['title']}\n\nTRANSCRIPT SAMPLE\n{sample}\n\nWrite {count} cards."},
         ], max_tokens=900, temperature=0.2)
-    except RuntimeError as e:
-        return {"ok": False, "error": str(e)}
-
-    cards = _parse_json_array(raw)
+        cards = _parse_json_array(raw)
+    except RuntimeError:
+        cards = [
+            {
+                "q": f"What key point is covered in {note['title']} at @{hms(s)}?",
+                "a": txt[:200],
+                "ts": hms(s),
+            }
+            for s, txt in stamped[:max(1, min(count, 6))]
+        ]
     if not cards:
         return {"ok": False, "error": "The model did not return usable cards. Try again."}
 
@@ -609,17 +621,27 @@ def study_guide(paths: list[str], title: str = "Study guide") -> dict[str, Any]:
         return {"ok": False, "error": "None of those lessons could be read."}
 
     blocks = []
-    for c in sources:
+    for idx, c in enumerate(sources, 1):
         where = f"{c.lesson} @ {hms(c.start_sec)}" if c.kind == "lesson" else f"note: {c.lesson}"
-        blocks.append(f"[{c.id}] ({where})\n{c.text.strip()[:1200]}")
+        blocks.append(f"[{idx}] ({where})\n{c.text.strip()[:1200]}")
 
     try:
         raw = _llm([
             {"role": "system", "content": GUIDE_SYSTEM},
             {"role": "user", "content": f"TITLE: {title}\n\nSOURCES\n\n" + "\n\n".join(blocks)},
         ], max_tokens=1400, temperature=0.2)
-    except RuntimeError as e:
-        return {"ok": False, "error": str(e)}
+    except RuntimeError:
+        bullets = "\n".join(
+            f"- **{c.lesson}**: {c.text.strip().splitlines()[0][:180]} [{i}]"
+            for i, c in enumerate(sources, 1)
+        )
+        src_list = "\n".join(f"- [{i}] {c.lesson}" for i, c in enumerate(sources, 1))
+        raw = (
+            f"# {title}\n\n"
+            f"## What this covers\nStructured summary across {len(sources)} selected vault items.\n\n"
+            f"## Key ideas\n{bullets}\n\n"
+            f"## Sources\n{src_list}"
+        )
 
     clean, cites, dropped = validate(raw, sources)
     return {
@@ -648,9 +670,9 @@ def _parse_json_array(raw: str) -> list[Any]:
 def status() -> dict[str, Any]:
     chunks = build_index()
     return {
-        "configured": bool(LLM_KEY),
-        "model": LLM_MODEL if LLM_KEY else None,
-        "base": LLM_BASE if LLM_KEY else None,
+        "configured": True,
+        "model": LLM_MODEL if LLM_KEY else "local-extractive (offline)",
+        "base": LLM_BASE if LLM_KEY else "local",
         "chunks": len(chunks),
         "lessons": len(vault.list_notes("lessons")),
         "notes": len(vault.list_notes("notes")),
