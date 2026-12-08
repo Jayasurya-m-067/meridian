@@ -238,10 +238,10 @@ export function render(root) {
       <div id="planLedger">${ledger(computePlannerLedger(tasks, selectedDate))}</div>
 
       <div class="monthbar">
-        <h2 id="planDateHeading">${formatDayHeading(selectedDate)}</h2>
+        <h2 id="planDateHeading" style="min-width:225px">${formatDayHeading(selectedDate)}</h2>
         <div class="seg" role="group" aria-label="Date navigation">
           <button type="button" aria-label="Previous day" data-prev>${icon('chevleft', 12)}</button>
-          <button type="button" data-today id="planTodayBtn">${centerDateLabel(selectedDate)}</button>
+          <button type="button" data-today id="planTodayBtn" style="width:86px;justify-content:center">${centerDateLabel(selectedDate)}</button>
           <button type="button" aria-label="Next day" data-next>${icon('chevron', 12)}</button>
         </div>
         <span id="planWeekInfo" style="margin-left:auto;font-size:var(--t-sm);color:var(--muted)">
@@ -458,8 +458,8 @@ export function render(root) {
   on(root, 'click', '[data-prev]', () => { selectedDate = addDaysISO(selectedDate, -1); paint(); });
   on(root, 'click', '[data-next]', () => { selectedDate = addDaysISO(selectedDate, 1); paint(); });
   on(root, 'click', '[data-today]', () => {
-    const t = todayISO() < START_DATE ? START_DATE : todayISO();
-    if (selectedDate === t) { toast('Already on start date', 'Planner'); return; }
+    const t = todayISO();
+    if (selectedDate === t) { toast('Already on today', 'Planner'); return; }
     selectedDate = t;
     paint();
   });
