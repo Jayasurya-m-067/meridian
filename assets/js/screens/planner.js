@@ -63,6 +63,14 @@ function formatDayHeading(iso) {
   });
 }
 
+function centerDateLabel(iso) {
+  const t = todayISO();
+  if (iso === t) return 'Today';
+  if (iso === addDaysISO(t, 1)) return 'Tomorrow';
+  if (iso === addDaysISO(t, -1)) return 'Yesterday';
+  return parseISO(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
 function isoWeekInfo(iso) {
   const dt = parseISO(iso);
   const target = new Date(dt.valueOf());
@@ -233,7 +241,7 @@ export function render(root) {
         <h2 id="planDateHeading">${formatDayHeading(selectedDate)}</h2>
         <div class="seg" role="group" aria-label="Date navigation">
           <button type="button" aria-label="Previous day" data-prev>${icon('chevleft', 12)}</button>
-          <button type="button" data-today>Today</button>
+          <button type="button" data-today id="planTodayBtn">${centerDateLabel(selectedDate)}</button>
           <button type="button" aria-label="Next day" data-next>${icon('chevron', 12)}</button>
         </div>
         <span id="planWeekInfo" style="margin-left:auto;font-size:var(--t-sm);color:var(--muted)">
@@ -290,6 +298,7 @@ export function render(root) {
   const capBar = qs('#capBar');
   const dateHeading = qs('#planDateHeading');
   const weekInfo = qs('#planWeekInfo');
+  const todayBtn = qs('#planTodayBtn');
   const suggList = qs('#suggList');
 
   function paint() {
@@ -297,6 +306,7 @@ export function render(root) {
     const curSugg = getSuggestions(selectedDate);
     if (dateHeading) dateHeading.textContent = formatDayHeading(selectedDate);
     if (weekInfo) weekInfo.textContent = isoWeekInfo(selectedDate);
+    if (todayBtn) todayBtn.textContent = centerDateLabel(selectedDate);
     if (suggList) {
       suggList.innerHTML = String(html`
         ${curSugg.map((s, i) => html`
