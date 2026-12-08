@@ -15,6 +15,16 @@ MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", DEFAULT_MEDIA_ROOT)).resolve()
 STATE_FILE = APP_ROOT / "study-data.json"
 GENERATED_JS = APP_ROOT / "assets" / "js" / "videos.generated.js"
 
+# Load .env into os.environ if present (no external dependencies)
+_ENV_FILE = APP_ROOT / ".env"
+if _ENV_FILE.is_file():
+    for _line in _ENV_FILE.read_text(encoding="utf-8").splitlines():
+        _line = _line.strip()
+        if not _line or _line.startswith("#") or "=" not in _line:
+            continue
+        _k, _v = _line.split("=", 1)
+        os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
 # --- Meridian modules (drop-in) -------------------------------------------
 _MODS = APP_ROOT / "modules"
 for _m in ("vault", "ask"):
