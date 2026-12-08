@@ -1,0 +1,6 @@
+study-data.json
+study-data.tmp
+backups/
+__pycache__/
+*.pyc
+.DS_Store

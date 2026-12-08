@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Meridian — Editorial Instrument</title>
+<meta name="description" content="Meridian: a local-first study instrument, not a dashboard.">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;550;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/chrome.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/screens.css">
+
+<script>
+  /* Set theme before first paint — no flash of the wrong palette. */
+  (function () {
+    try {
+      var t = localStorage.getItem('sm-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) { /* private mode: stay on light */ }
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#view">Skip to content</a>
+
+<div class="app">
+  <aside class="rail" id="rail" aria-label="Sidebar"></aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<noscript>
+  <div style="padding:40px;font-family:system-ui">
+    <h1>Study Monitor</h1>
+    <p>This interface needs JavaScript. The screens are rendered client-side from
+       <code>assets/js/screens/</code>.</p>
+  </div>
+</noscript>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

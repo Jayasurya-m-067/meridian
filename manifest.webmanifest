@@ -1,0 +1,16 @@
+{
+  "name": "Meridian — Study Instrument",
+  "short_name": "Meridian",
+  "description": "Local-first study planner, video syllabus tracker, FSRS revision, and focus timer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#17181A",
+  "icons": [
+    {
+      "src": "./study_monitor.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

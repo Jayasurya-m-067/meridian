@@ -1,0 +1,210 @@
+/* ============================================================
+   STUDY MONITOR — "EDITORIAL INSTRUMENT"
+   tokens.css — Layer 1: raw primitives + Layer 2: semantic aliases
+   ------------------------------------------------------------
+   Contract: no component may reference a raw primitive directly.
+   Components use --surface / --ink / --accent ... only.
+   Swap the [data-theme] block and every component follows.
+   ============================================================ */
+
+/* ---------- LAYER 1 · RAW PRIMITIVES ---------- */
+:root {
+  /* Warm neutral ramp — paper, not blue-black.
+     A printed journal under a desk lamp, not a terminal. */
+  --n-0:   #FFFFFF;
+  --n-25:  #FBFAF7;
+  --n-50:  #F6F4EF;
+  --n-75:  #F1EEE7;
+  --n-100: #E9E5DA;
+  --n-150: #E3DFD6;
+  --n-200: #D2CDC1;
+  --n-300: #B8B2A4;
+  --n-400: #9A948A;
+  --n-450: #6B6A64;
+  --n-500: #7C7B75;
+  --n-600: #5C5D5F;
+  --n-700: #4A4B4E;
+  --n-800: #2C2D2F;
+  --n-850: #212220;
+  --n-900: #171715;
+  --n-950: #0F0F0E;
+
+  /* Ember — the single accent. Action + focus only. */
+  --e-50:  #FDF4EE;
+  --e-100: #FBEDE4;
+  --e-200: #F5D3BF;
+  --e-300: #E9A87F;
+  --e-400: #DA7A45;
+  --e-500: #C2410C;
+  --e-600: #A3340A;
+  --e-700: #872A08;
+  --e-800: #6B2107;
+
+  /* Sage — progress, growth, completion. Never an action. */
+  --s-50:  #EDF3ED;
+  --s-100: #E8EEE7;
+  --s-200: #CBDCC9;
+  --s-300: #A8C2A6;
+  --s-400: #7FA98A;
+  --s-500: #4A6B52;
+  --s-600: #3B5742;
+  --s-700: #2E4433;
+
+  /* Signal colours — status only, never decoration. */
+  --slate-400: #8FA3B5;
+  --slate-500: #5A6B7B;
+  --slate-100: #E6EBEF;
+  --amber-400: #D9A441;
+  --amber-500: #8A5F10;
+  --amber-100: #FBF1DC;
+  --red-400:   #E07A6B;
+  --red-500:   #A32B1E;
+  --red-100:   #FAE9E6;
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --f-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --f-ui:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --f-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type scale — fixed steps, no in-between values in components. */
+  --t-hero:  40px;
+  --t-h1:    34px;
+  --t-h2:    22px;
+  --t-h3:    17px;
+  --t-lg:    15px;
+  --t-body:  13.5px;
+  --t-ui:    12.5px;
+  --t-sm:    11.5px;
+  --t-xs:    10.5px;
+  --t-micro: 9.5px;
+
+  --lh-tight: 1.05;
+  --lh-snug:  1.25;
+  --lh-body:  1.6;
+
+  --tr-display: -0.02em;
+  --tr-tight:   -0.01em;
+  --tr-label:    0.11em;
+
+  /* ---------- SPACE — 4pt grid ---------- */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  /* ---------- RADIUS ---------- */
+  --r-xs: 4px; --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px; --r-full: 999px;
+
+  /* ---------- MOTION ---------- */
+  --ease:      cubic-bezier(.2, .7, .3, 1);
+  --ease-out:  cubic-bezier(.16, 1, .3, 1);
+  --dur-fast:  120ms;
+  --dur-base:  200ms;
+  --dur-slow:  380ms;
+
+  /* ---------- LAYOUT ---------- */
+  --rail:     224px;
+  --rail-mini: 60px;
+  --topbar:   54px;
+  --measure:  1160px;
+  --row-h:    44px;
+}
+
+/* ============================================================
+   LAYER 2 · SEMANTIC TOKENS — LIGHT
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --paper:      var(--n-50);
+  --surface:    var(--n-0);
+  --surface-2:  var(--n-25);
+  --surface-3:  var(--n-75);
+
+  /* Text tiers verified against --paper #F6F4EF:
+     ink 15.9:1 · ink-2 7.9:1 · muted 6.0:1 · faint 4.5:1 (AA floor) */
+  --ink:        var(--n-900);
+  --ink-2:      var(--n-700);
+  --muted:      var(--n-600);
+  --faint:      var(--n-450);
+
+  --hair:       var(--n-150);
+  --hair-strong: var(--n-200);
+
+  --accent:        var(--e-500);
+  --accent-hover:  var(--e-600);
+  --accent-ink:    #FFFFFF;
+  --accent-soft:   var(--e-100);
+
+  --pos:        var(--s-500);
+  --pos-soft:   var(--s-100);
+  --warn:       var(--amber-500);
+  --warn-soft:  var(--amber-100);
+  --neg:        var(--red-500);
+  --neg-soft:   var(--red-100);
+  --info:       var(--slate-500);
+  --info-soft:  var(--slate-100);
+
+  /* Heatmap ramp — 5 discrete steps, each visibly distinct.
+     Adjacent steps are 1.2–1.9:1 apart so the grid reads as data,
+     not as a texture. Step 0 is a real empty cell, not invisible. */
+  --heat-0: #E9E5DA;
+  --heat-1: #C2D9C1;
+  --heat-2: #93BC94;
+  --heat-3: #639E68;
+  --heat-4: #3F6B47;
+
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+
+  --shadow-1: 0 1px 2px rgba(23, 24, 26, .05);
+  --shadow-2: 0 2px 8px rgba(23, 24, 26, .06), 0 1px 2px rgba(23, 24, 26, .04);
+  --shadow-3: 0 12px 32px rgba(23, 24, 26, .10), 0 2px 8px rgba(23, 24, 26, .06);
+}
+
+/* ============================================================
+   LAYER 2 · SEMANTIC TOKENS — DARK
+   Not an inversion: paper becomes felt-grey at night.
+   ============================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper:      var(--n-950);
+  --surface:    var(--n-900);
+  --surface-2:  var(--n-850);
+  --surface-3:  #242420;
+
+  /* Verified against --paper #0F0F0E:
+     ink 16.4:1 · ink-2 10.6:1 · muted 5.4:1 · faint 4.7:1 */
+  --ink:        #F2F0E9;
+  --ink-2:      #C3C1B8;
+  --muted:      #9A988F;
+  --faint:      #8E8C84;
+
+  --hair:       #2A2A26;
+  --hair-strong: #3A3A34;
+
+  --accent:        #E8622A;
+  --accent-hover:  #F07A45;
+  --accent-ink:    #1A0D06;
+  --accent-soft:   #2A1A12;
+
+  --pos:        #7FA98A;
+  --pos-soft:   #1A231C;
+  --warn:       #D9A441;
+  --warn-soft:  #2A2113;
+  --neg:        #E07A6B;
+  --neg-soft:   #2A1714;
+  --info:       #8FA3B5;
+  --info-soft:  #1B2228;
+
+  --heat-0: #242420;
+  --heat-1: #2E4030;
+  --heat-2: #41603F;
+  --heat-3: #5C8560;
+  --heat-4: #7FA98A;
+
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, .45);
+  --shadow-3: 0 14px 40px rgba(0, 0, 0, .55);
+}

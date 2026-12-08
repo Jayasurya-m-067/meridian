@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en" data-doc-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Monitor — Redesign Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DOCUMENT SHELL TOKENS
+   ============================================================ */
+:root{
+  --paper:#F6F4EF;
+  --surface:#FFFFFF;
+  --surface-2:#FBFAF7;
+  --ink:#17181A;
+  --ink-2:#4A4B4E;
+  --muted:#7C7B75;
+  --hair:#E3DFD6;
+  --hair-strong:#D2CDC1;
+  --ember:#C2410C;
+  --ember-soft:#FBEDE4;
+  --sage:#4A6B52;
+  --sage-soft:#E8EEE7;
+  --slate:#5A6B7B;
+  --amber:#9A6B12;
+  --amber-soft:#FBF1DC;
+  --red:#A32B1E;
+  --red-soft:#FAE9E6;
+
+  --f-display:'Instrument Serif', ui-serif, Georgia, serif;
+  --f-ui:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono:'JetBrains Mono', ui-monospace, monospace;
+
+  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:20px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --dur-fast:120ms; --dur-base:200ms; --dur-slow:380ms;
+}
+html[data-doc-theme="dark"]{
+  --paper:#0F0F0E;
+  --surface:#171715;
+  --surface-2:#1D1D1A;
+  --ink:#F2F0E9;
+  --ink-2:#C3C1B8;
+  --muted:#8A887F;
+  --hair:#2A2A26;
+  --hair-strong:#3A3A34;
+  --ember:#E8622A;
+  --ember-soft:#2A1A12;
+  --sage:#7FA98A;
+  --sage-soft:#1A231C;
+  --slate:#8FA3B5;
+  --amber:#D9A441;
+  --amber-soft:#2A2113;
+  --red:#E07A6B;
+  --red-soft:#2A1714;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-ui);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  transition:background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+::selection{background:var(--ember);color:#fff}
+
+/* ============================================================
+   DOC CHROME
+   ============================================================ */
+.docbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;gap:var(--sp-4);
+  height:56px;padding:0 var(--sp-5);
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--hair);
+}
+.docbar .mark{
+  display:flex;align-items:center;gap:9px;
+  font-family:var(--f-display);font-size:17px;letter-spacing:-.01em;
+}
+.docbar .mark i{
+  width:20px;height:20px;border-radius:5px;background:var(--ember);
+  display:grid;place-items:center;color:#fff;font-style:normal;
+  font-family:var(--f-display);font-size:13px;line-height:1;
+}
+.docbar nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.docbar nav a{
+  font-size:12.5px;color:var(--muted);text-decoration:none;
+  padding:6px 10px;border-radius:var(--r-sm);
+  transition:color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.docbar nav a:hover{color:var(--ink);background:var(--surface-2)}
+.themebtn{
+  display:grid;place-items:center;width:32px;height:32px;
+  border:1px solid var(--hair);border-radius:var(--r-sm);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;
+  transition:all var(--dur-fast) var(--ease);
+}
+.themebtn:hover{border-color:var(--hair-strong);color:var(--ink)}
+.themebtn svg{width:15px;height:15px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--sp-5)}
+section{padding:var(--sp-9) 0;border-bottom:1px solid var(--hair)}
+section:last-of-type{border-bottom:none}
+
+.eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ember);margin-bottom:var(--sp-4);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--hair);max-width:80px}
+
+h1{
+  font-family:var(--f-display);font-weight:400;
+  font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.02em;
+  margin-bottom:var(--sp-5);
+}
+h1 em{font-style:italic;color:var(--ember)}
+h2{
+  font-family:var(--f-display);font-weight:400;
+  font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.015em;
+  margin-bottom:var(--sp-4);
+}
+h3{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:var(--sp-2)}
+.lede{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:66ch}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:var(--sp-9) 0 var(--sp-8);border-bottom:1px solid var(--hair)}
+.hero .meta{
+  display:flex;gap:var(--sp-5);flex-wrap:wrap;margin-top:var(--sp-6);
+  padding-top:var(--sp-5);border-top:1px solid var(--hair);
+}
+.hero .meta div{min-width:120px}
+.hero .meta dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hero .meta dd{font-size:14px;font-weight:500}
+
+.verdict{
+  margin-top:var(--sp-6);padding:var(--sp-5);
+  background:var(--surface);border:1px solid var(--hair);
+  border-left:3px solid var(--ember);border-radius:0 var(--r-md) var(--r-md) 0;
+}
+.verdict p{font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ============================================================
+   FINDINGS
+   ============================================================ */
+.findings{display:grid;gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;margin-top:var(--sp-6)}
+.finding{
+  background:var(--surface);padding:var(--sp-5);
+  display:grid;grid-template-columns:44px 1fr;gap:var(--sp-4);
+  transition:background var(--dur-fast) var(--ease);
+}
+.finding:hover{background:var(--surface-2)}
+.finding .num{
+  font-family:var(--f-mono);font-size:11px;color:var(--muted);
+  padding-top:3px;letter-spacing:.04em;
+}
+.finding h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.finding p{font-size:14px;line-height:1.65;color:var(--ink-2);max-width:78ch}
+.finding p + p{margin-top:8px}
+.finding .fix{color:var(--ink);font-size:14px;line-height:1.65;margin-top:10px;padding-left:14px;border-left:2px solid var(--sage)}
+.finding .fix b{font-weight:600;color:var(--sage);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+.pill{
+  font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 7px;border-radius:100px;white-space:nowrap;
+}
+.p0{background:var(--red-soft);color:var(--red)}
+.p1{background:var(--amber-soft);color:var(--amber)}
+.p2{background:var(--sage-soft);color:var(--sage)}
+
+/* ============================================================
+   PRINCIPLES
+   ============================================================ */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5);margin-top:var(--sp-6)}
+.principle{padding-top:var(--sp-4);border-top:2px solid var(--ink)}
+.principle .k{font-family:var(--f-mono);font-size:11px;color:var(--ember);margin-bottom:10px;letter-spacing:.06em}
+.principle h3{font-family:var(--f-display);font-size:22px;font-weight:400;margin-bottom:8px;letter-spacing:-.01em}
+.principle p{font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+.tokgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--sp-6);margin-top:var(--sp-6)}
+.tokblock h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:var(--sp-3);padding-bottom:8px;border-bottom:1px solid var(--hair)}
+
+.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sw{border:1px solid var(--hair);border-radius:var(--r-sm);overflow:hidden;background:var(--surface)}
+.sw .chip{height:44px}
+.sw .lbl{padding:6px 8px;font-size:10.5px;line-height:1.35}
+.sw .lbl b{display:block;font-weight:600;font-size:11px;color:var(--ink)}
+.sw .lbl span{font-family:var(--f-mono);font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+
+.typerow{display:flex;align-items:baseline;gap:var(--sp-4);padding:10px 0;border-bottom:1px solid var(--hair)}
+.typerow:last-child{border-bottom:none}
+.typerow .spec{font-family:var(--f-mono);font-size:10px;color:var(--muted);width:96px;flex-shrink:0;letter-spacing:.02em}
+.typerow .demo{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+.scalerow{display:flex;align-items:center;gap:var(--sp-3);padding:7px 0;font-size:12px;color:var(--ink-2)}
+.scalerow .bar{height:8px;background:var(--ember);border-radius:2px;opacity:.85}
+.scalerow .n{font-family:var(--f-mono);font-size:10px;color:var(--muted);width:44px}
+
+/* ============================================================
+   BEFORE / AFTER
+   ============================================================ */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-5)}
+.ba .col{border:1px solid var(--hair);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.ba .col > .cap{
+  padding:8px 12px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:600;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;
+}
+.ba .col.old > .cap{color:var(--red);background:var(--red-soft)}
+.ba .col.new > .cap{color:var(--sage);background:var(--sage-soft)}
+.ba .body{padding:var(--sp-4)}
+
+/* old-style recreations */
+.oldui{background:#13161f;border-radius:8px;padding:14px;font-family:var(--f-ui)}
+.oldui .tile{background:#1b1f2d;border:1px solid #2d3345;border-radius:8px;padding:12px;margin-bottom:8px}
+.oldui .tile .k{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+.oldui .tile .v{font-size:22px;font-weight:700;color:#fff;line-height:1.1}
+.oldui .tile .s{font-size:9.5px;color:#64748b;margin-top:3px}
+.oldui .btn{display:inline-block;background:#fde047;color:#13161f;font-size:10px;font-weight:700;padding:6px 12px;border-radius:6px;margin-top:4px}
+.oldui .nav{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.oldui .nav span{font-size:10px;color:#94a3b8;padding:4px 6px;border-radius:4px}
+.oldui .nav span.on{background:#fde047;color:#13161f;font-weight:600}
+.oldui .grp{font-size:8px;letter-spacing:.12em;color:#475569;margin:8px 0 3px;text-transform:uppercase}
+
+/* ============================================================
+   MOCKUP FRAMES
+   ============================================================ */
+.mockwrap{margin-top:var(--sp-6)}
+.mockhead{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-3);flex-wrap:wrap}
+.mockhead h3{font-family:var(--f-display);font-size:24px;font-weight:400;margin:0}
+.mockhead .note{font-size:12.5px;color:var(--muted);max-width:52ch;line-height:1.5}
+
+.frame{
+  border:1px solid var(--hair-strong);border-radius:var(--r-lg);
+  overflow:hidden;background:var(--surface);
+  box-shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 40px -12px rgba(0,0,0,.14);
+}
+.frame .chrome{
+  height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;
+  background:var(--surface-2);border-bottom:1px solid var(--hair);
+}
+.frame .chrome i{width:9px;height:9px;border-radius:50%;background:var(--hair-strong);display:block}
+.frame .chrome .url{
+  margin-left:10px;font-family:var(--f-mono);font-size:10px;color:var(--muted);
+  background:var(--paper);border:1px solid var(--hair);border-radius:100px;padding:2px 10px;
+}
+
+/* ============================================================
+   APP MOCKUP — scoped design system
+   ============================================================ */
+.app{
+  --a-paper:#F6F4EF; --a-surface:#FFFFFF; --a-surface2:#FBFAF7; --a-surface3:#F1EEE7;
+  --a-ink:#17181A; --a-ink2:#4A4B4E; --a-muted:#7C7B75;
+  --a-hair:#E3DFD6; --a-hair2:#D2CDC1;
+  --a-ember:#C2410C; --a-ember-soft:#FBEDE4;
+  --a-sage:#4A6B52; --a-sage-soft:#E8EEE7;
+  --a-slate:#5A6B7B; --a-amber:#9A6B12; --a-amber-soft:#FBF1DC;
+  --a-red:#A32B1E; --a-red-soft:#FAE9E6;
+  display:flex;height:660px;background:var(--a-paper);color:var(--a-ink);
+  font-family:var(--f-ui);font-size:13px;line-height:1.5;overflow:hidden;
+  transition:background var(--dur-base) var(--ease);
+}
+.app[data-theme="dark"]{
+  --a-paper:#0F0F0E; --a-surface:#171715; --a-surface2:#1D1D1A; --a-surface3:#232320;
+  --a-ink:#F2F0E9; --a-ink2:#C3C1B8; --a-muted:#8A887F;
+  --a-hair:#2A2A26; --a-hair2:#3A3A34;
+  --a-ember:#E8622A; --a-ember-soft:#2A1A12;
+  --a-sage:#7FA98A; --a-sage-soft:#1A231C;
+  --a-slate:#8FA3B5; --a-amber:#D9A441; --a-amber-soft:#2A2113;
+  --a-red:#E07A6B; --a-red-soft:#2A1714;
+}
+
+/* sidebar */
+.app .sb{
+  width:216px;flex-shrink:0;background:var(--a-surface);
+  border-right:1px solid var(--a-hair);
+  display:flex;flex-direction:column;padding:14px 10px 10px;
+}
+.app .brand{display:flex;align-items:center;gap:9px;padding:0 6px 16px}
+.app .brand .lg{
+  width:24px;height:24px;border-radius:6px;background:var(--a-ember);
+  display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-size:15px;line-height:1;flex-shrink:0;
+}
+.app .brand .nm{font-family:var(--f-display);font-size:15px;letter-spacing:-.01em;line-height:1.1}
+.app .brand .nm small{display:block;font-family:var(--f-ui);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--a-muted);margin-top:2px;font-weight:500}
+
+.app .navgrp{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--a-muted);font-weight:600;padding:12px 8px 5px}
+.app .navi{
+  display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px;
+  color:var(--a-ink2);font-size:12.5px;font-weight:450;cursor:pointer;
+  position:relative;transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.app .navi:hover{background:var(--a-surface2);color:var(--a-ink)}
+.app .navi.on{background:var(--a-ember-soft);color:var(--a-ember);font-weight:600}
+.app .navi.on::before{
+  content:'';position:absolute;left:-10px;top:50%;transform:translateY(-50%);
+  width:2px;height:16px;background:var(--a-ember);border-radius:0 2px 2px 0;
+}
+.app .navi svg{width:14px;height:14px;flex-shrink:0;opacity:.75}
+.app .navi.on svg{opacity:1}
+.app .navi .cnt{
+  margin-left:auto;font-family:var(--f-mono);font-size:9.5px;color:var(--a-muted);
+  background:var(--a-surface3);padding:1px 5px;border-radius:4px;
+}
+.app .sb .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--a-hair)}
+.app .user{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.app .user:hover{background:var(--a-surface2)}
+.app .user .av{
+  width:24px;height:24px;border-radius:50%;background:var(--a-sage-soft);color:var(--a-sage);
+  display:grid;place-items:center;font-size:10px;font-weight:600;flex-shrink:0;
+}
+.app .user .un{font-size:11.5px;font-weight:500;line-height:1.2}
+.app .user .ue{font-size:9.5px;color:var(--a-muted)}
+
+/* main */
+.app .main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.app .top{
+  height:52px;flex-shrink:0;display:flex;align-items:center;gap:12px;
+  padding:0 22px;border-bottom:1px solid var(--a-hair);background:var(--a-paper);
+}
+.app .top .crumb{font-size:11px;color:var(--a-muted);display:flex;align-items:center;gap:6px}
+.app .top .crumb b{color:var(--a-ink);font-weight:500}
+.app .search{
+  margin-left:auto;display:flex;align-items:center;gap:7px;
+  background:var(--a-surface);border:1px solid var(--a-hair);border-radius:6px;
+  padding:5px 9px;width:190px;color:var(--a-muted);font-size:11.5px;
+}
+.app .search svg{width:12px;height:12px;flex-shrink:0}
+.app .search kbd{
+  margin-left:auto;font-family:var(--f-mono);font-size:9px;background:var(--a-surface3);
+  border-radius:3px;padding:1px 4px;color:var(--a-muted);
+}
+.app .chip{
+  display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500;
+  padding:4px 9px;border-radius:100px;border:1px solid var(--a-hair);
+  background:var(--a-surface);color:var(--a-ink2);white-space:nowrap;
+}
+.app .chip .dot{width:5px;height:5px;border-radius:50%;background:var(--a-muted)}
+.app .chip.live{background:var(--a-sage-soft);border-color:transparent;color:var(--a-sage)}
+.app .chip.live .dot{background:var(--a-sage);box-shadow:0 0 0 3px color-mix(in srgb,var(--a-sage) 18%,transparent)}
+.app .iconbtn{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:6px;
+  border:1px solid var(--a-hair);background:var(--a-surface);color:var(--a-ink2);cursor:pointer;
+}
+.app .iconbtn svg{width:13px;height:13px}
+
+.app .body{flex:1;overflow-y:auto;padding:22px 22px 28px}
+.app .body::-webkit-scrollbar{width:8px}
+.app .body::-webkit-scrollbar-thumb{background:var(--a-hair2);border-radius:4px;border:2px solid var(--a-paper)}
+
+/* page head */
+.app .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.app .ph h1{
+  font-family:var(--f-display);font-size:30px;font-weight:400;line-height:1.05;
+  letter-spacing:-.02em;margin:0 0 3px;
+}
+.app .ph p{font-size:11.5px;color:var(--a-muted);margin:0;line-height:1.4}
+.app .ph .acts{display:flex;gap:7px;flex-shrink:0}
+
+.app .btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;
+  padding:6px 12px;border-radius:6px;border:1px solid var(--a-hair);
+  background:var(--a-surface);color:var(--a-ink);cursor:pointer;white-space:nowrap;
+  transition:all var(--dur-fast) var(--ease);
+}
+.app .btn:hover{border-color:var(--a-hair2);background:var(--a-surface2)}
+.app .btn.pri{background:var(--a-ember);border-color:var(--a-ember);color:#fff;font-weight:600}
+.app .btn.pri:hover{filter:brightness(1.08)}
+.app .btn.ghost{background:transparent;border-color:transparent;color:var(--a-ink2)}
+.app .btn.ghost:hover{background:var(--a-surface2);color:var(--a-ink)}
+.app .btn svg{width:12px;height:12px}
+
+/* LEDGER STRIP — signature element */
+.app .ledger{
+  display:flex;align-items:stretch;border-top:1px solid var(--a-hair2);
+  border-bottom:1px solid var(--a-hair);margin-bottom:22px;
+}
+.app .ledger .cell{
+  flex:1;padding:14px 18px 15px;border-right:1px solid var(--a-hair);
+  min-width:0;position:relative;
+}
+.app .ledger .cell:first-child{padding-left:0}
+.app .ledger .cell:last-child{border-right:none}
+.app .ledger .k{
+  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--a-muted);
+  font-weight:600;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.app .ledger .v{
+  font-family:var(--f-display);font-size:26px;line-height:1;letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:4px;
+}
+.app .ledger .v u{text-decoration:none;font-family:var(--f-ui);font-size:11px;color:var(--a-muted);font-weight:400;letter-spacing:0}
+.app .ledger .v.mono{font-family:var(--f-mono);font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.app .ledger .s{font-size:10px;color:var(--a-muted);margin-top:4px;display:flex;align-items:center;gap:4px}
+.app .ledger .s .up{color:var(--a-sage);font-weight:600}
+.app .ledger .cell.hero .v{font-size:34px;color:var(--a-ember)}
+
+/* panels */
+.app .panel{
+  background:var(--a-surface);border:1px solid var(--a-hair);border-radius:10px;
+  padding:16px 18px;
+}
+.app .panel.flat{background:transparent;border:none;padding:0}
+.app .phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.app .phead h2{font-size:12.5px;font-weight:600;letter-spacing:-.005em;margin:0}
+.app .phead .sub{font-size:10.5px;color:var(--a-muted);margin-top:2px}
+.app .phead a{font-size:10.5px;color:var(--a-ember);text-decoration:none;font-weight:500;white-space:nowrap}
+
+.app .grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.app .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* continue card */
+.app .cont{
+  display:flex;gap:16px;align-items:center;background:var(--a-surface);
+  border:1px solid var(--a-hair);border-radius:10px;padding:14px 18px;margin-bottom:14px;
+  position:relative;overflow:hidden;
+}
+.app .cont::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--a-ember)}
+.app .cont .thumb{
+  width:96px;height:56px;border-radius:6px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--a-surface3),var(--a-hair));
+  display:grid;place-items:center;color:var(--a-muted);position:relative;overflow:hidden;
+}
+.app .cont .thumb svg{width:18px;height:18px;opacity:.5}
+.app .cont .thumb .pct{
+  position:absolute;bottom:0;left:0;height:2px;background:var(--a-ember);width:31%;
+}
+.app .cont .info{flex:1;min-width:0}
+.app .cont .info .tag{
+  font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--a-ember);
+  font-weight:600;margin-bottom:3px;
+}
+.app .cont .info h3{
+  font-family:var(--f-display);font-size:17px;font-weight:400;letter-spacing:-.01em;
+  margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.app .cont .info .m{font-size:10.5px;color:var(--a-muted);display:flex;gap:8px;align-items:center}
+.app .cont .info .m .sep{width:2px;height:2px;border-radius:50%;background:var(--a-hair2)}
+.app .cont .info .m b{color:var(--a-ink2);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* progress rows */
+.app .prow{padding:9px 0;border-bottom:1px solid var(--a-hair)}
+.app .prow:last-child{border-bottom:none;padding-bottom:0}
+.app .prow:first-child{padding-top:0}
+.app .prow .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.app .prow .t .n{font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .prow .t .n span{color:var(--a-muted);font-weight:400;font-size:10px;margin-left:5px}
+.app .prow .t .p{font-family:var(--f-mono);font-size:10.5px;color:var(--a-ink2);font-variant-numeric:tabular-nums;flex-shrink:0}
+.app .track{height:3px;background:var(--a-surface3);border-radius:2px;overflow:hidden}
+.app .track i{display:block;height:100%;border-radius:2px;background:var(--a-sage)}
+.app .track i.em{background:var(--a-ember)}
+.app .prow .f{font-size:9.5px;color:var(--a-muted);margin-top:5px;font-variant-numeric:tabular-nums}
+
+/* chart */
+.app .chart{display:flex;align-items:flex-end;gap:10px;height:104px;padding-top:6px;position:relative}
+.app .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%;position:relative}
+.app .chart .col .b1{background:var(--a-ember);border-radius:2px 2px 0 0;opacity:.9}
+.app .chart .col .b2{background:var(--a-sage);border-radius:0 0 2px 2px;opacity:.55}
+.app .chart .col .b1.zero,.app .chart .col .b2.zero{background:var(--a-hair);opacity:1;height:2px!important}
+.app .chart .col .lb{
+  position:absolute;bottom:-16px;left:0;right:0;text-align:center;
+  font-size:8.5px;color:var(--a-muted);font-family:var(--f-mono);
+}
+.app .legend{display:flex;gap:12px;margin-top:22px;font-size:9.5px;color:var(--a-muted)}
+.app .legend span{display:flex;align-items:center;gap:5px}
+.app .legend i{width:7px;height:7px;border-radius:2px;display:block}
+
+/* table */
+.app .tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.app .tbl thead th{
+  text-align:left;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--a-muted);font-weight:600;padding:0 10px 8px;border-bottom:1px solid var(--a-hair2);
+  white-space:nowrap;
+}
+.app .tbl thead th:first-child{padding-left:0}
+.app .tbl tbody td{
+  padding:9px 10px;border-bottom:1px solid var(--a-hair);vertical-align:middle;
+  color:var(--a-ink2);
+}
+.app .tbl tbody td:first-child{padding-left:0}
+.app .tbl tbody tr:last-child td{border-bottom:none}
+.app .tbl tbody tr{transition:background var(--dur-fast) var(--ease)}
+.app .tbl tbody tr:hover{background:var(--a-surface2)}
+.app .tbl .ttl{color:var(--a-ink);font-weight:500;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app .tbl .num{font-family:var(--f-mono);font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.app .tbl .rm{font-size:10px;color:var(--a-muted);white-space:nowrap}
+.app .badge{
+  display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;
+  padding:2px 7px;border-radius:100px;white-space:nowrap;
+}
+.app .badge.ok{background:var(--a-sage-soft);color:var(--a-sage)}
+.app .badge.prog{background:var(--a-ember-soft);color:var(--a-ember)}
+.app .badge.idle{background:var(--a-surface3);color:var(--a-muted)}
+.app .badge.warn{background:var(--a-amber-soft);color:var(--a-amber)}
+.app .badge i{width:4px;height:4px;border-radius:50%;background:currentColor;display:block}
+
+/* mini bar in table */
+.app .minitrack{width:52px;height:3px;background:var(--a-surface3);border-radius:2px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}
+.app .minitrack i{display:block;height:100%;background:var(--a-sage)}
+
+/* focus timer */
+.app .timer{
+  display:flex;align-items:center;gap:26px;background:var(--a-surface);
+  border:1px solid var(--a-hair);border-radius:10px;padding:20px 22px;
+}
+.app .ring{position:relative;width:104px;height:104px;flex-shrink:0}
+.app .ring svg{transform:rotate(-90deg);width:104px;height:104px}
+.app .ring .ctr{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.app .ring .ctr .tm{font-family:var(--f-mono);font-size:19px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.app .ring .ctr .st{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--a-ember);font-weight:600;margin-top:2px}
+.app .timer .meta{flex:1;min-width:0}
+.app .timer .meta h3{font-family:var(--f-display);font-size:20px;font-weight:400;margin:0 0 3px;letter-spacing:-.01em}
+.app .timer .meta p{font-size:10.5px;color:var(--a-muted);margin:0 0 12px;line-height:1.5}
+.app .timer .meta .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.app .timer .stats{display:flex;gap:20px;padding-left:22px;border-left:1px solid var(--a-hair);flex-shrink:0}
+.app .timer .stats div .k{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--a-muted);margin-bottom:3px}
+.app .timer .stats div .v{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+
+/* heatmap */
+.app .heat{display:flex;gap:3px;margin-top:4px}
+.app .heat .wk{display:flex;flex-direction:column;gap:3px}
+.app .heat .d{width:11px;height:11px;border-radius:2px;background:var(--a-surface3)}
+.app .heat .d.l1{background:color-mix(in srgb,var(--a-sage) 25%,var(--a-surface3))}
+.app .heat .d.l2{background:color-mix(in srgb,var(--a-sage) 50%,var(--a-surface3))}
+.app .heat .d.l3{background:color-mix(in srgb,var(--a-sage) 75%,var(--a-surface3))}
+.app .heat .d.l4{background:var(--a-sage)}
+
+/* empty state */
+.app .empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:34px 20px;text-align:center;border:1px dashed var(--a-hair2);border-radius:10px;
+  background:var(--a-surface2);
+}
+.app .empty .ic{
+  width:34px;height:34px;border-radius:8px;background:var(--a-surface);
+  border:1px solid var(--a-hair);display:grid;place-items:center;color:var(--a-muted);margin-bottom:10px;
+}
+.app .empty .ic svg{width:15px;height:15px}
+.app .empty h4{font-size:12px;font-weight:600;margin:0 0 3px}
+.app .empty p{font-size:10.5px;color:var(--a-muted);margin:0 0 12px;max-width:34ch;line-height:1.5}
+
+/* settings rows */
+.app .srow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--a-hair)}
+.app .srow:last-child{border-bottom:none}
+.app .srow .lbl{flex:1;min-width:0}
+.app .srow .lbl .n{font-size:11.5px;font-weight:500;margin-bottom:2px}
+.app .srow .lbl .d{font-size:10px;color:var(--a-muted);line-height:1.45}
+.app .srow .ctl{flex-shrink:0;display:flex;align-items:center;gap:7px}
+.app .inp{
+  display:flex;align-items:center;gap:7px;background:var(--a-surface2);
+  border:1px solid var(--a-hair);border-radius:6px;padding:5px 9px;
+  font-size:10.5px;color:var(--a-muted);width:230px;
+}
+.app .inp svg{width:11px;height:11px;flex-shrink:0}
+.app .toggle{
+  width:30px;height:17px;border-radius:100px;background:var(--a-hair2);position:relative;flex-shrink:0;cursor:pointer;
+  transition:background var(--dur-base) var(--ease);
+}
+.app .toggle::after{
+  content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;
+  background:#fff;transition:transform var(--dur-base) var(--ease);box-shadow:0 1px 2px rgba(0,0,0,.2);
+}
+.app .toggle.on{background:var(--a-ember)}
+.app .toggle.on::after{transform:translateX(13px)}
+
+/* calendar */
+.app .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--a-hair);border:1px solid var(--a-hair);border-radius:8px;overflow:hidden}
+.app .cal .hd{background:var(--a-surface2);padding:6px;text-align:center;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--a-muted);font-weight:600}
+.app .cal .dy{background:var(--a-surface);min-height:52px;padding:5px 6px;position:relative}
+.app .cal .dy .n{font-family:var(--f-mono);font-size:10px;color:var(--a-ink2)}
+.app .cal .dy.out .n{color:var(--a-hair2)}
+.app .cal .dy.today{background:var(--a-ember-soft)}
+.app .cal .dy.today .n{color:var(--a-ember);font-weight:600}
+.app .cal .dy .pips{display:flex;gap:2px;margin-top:5px}
+.app .cal .dy .pips i{width:4px;height:4px;border-radius:50%;display:block}
+.app .cal .dy .pips i.s{background:var(--a-sage)}
+.app .cal .dy .pips i.t{background:var(--a-amber)}
+
+/* toast */
+.app .toast{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:9px;background:var(--a-ink);color:var(--a-paper);
+  padding:8px 14px;border-radius:100px;font-size:11px;font-weight:500;
+  box-shadow:0 8px 24px -6px rgba(0,0,0,.35);white-space:nowrap;
+}
+.app .toast svg{width:12px;height:12px;color:var(--a-sage)}
+
+/* responsive */
+@media(max-width:900px){
+  .ba{grid-template-columns:1fr}
+  .app{height:auto;min-height:600px}
+  .app .sb{display:none}
+  .app .ledger{flex-wrap:wrap}
+  .app .ledger .cell{flex:1 1 45%;border-bottom:1px solid var(--a-hair)}
+  .app .grid2,.app .grid3{grid-template-columns:1fr}
+  .app .timer{flex-direction:column;align-items:flex-start}
+  .app .timer .stats{padding-left:0;border-left:none;border-top:1px solid var(--a-hair);padding-top:12px;width:100%}
+  .docbar nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="docbar">
+  <div class="mark"><i>S</i> Study Monitor</div>
+  <nav>
+    <a href="#diagnosis">Diagnosis</a>
+    <a href="#direction">Direction</a>
+    <a href="#tokens">Tokens</a>
+    <a href="#mockups">Mockups</a>
+    <a href="#rollout">Rollout</a>
+  </nav>
+  <button class="themebtn" id="themeToggle" aria-label="Toggle document theme">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Design critique &amp; redesign direction</div>
+    <h1>It works.<br>But it reads like a <em>monitoring tool</em>,<br>not a place to learn.</h1>
+    <p class="lede">
+      Eleven screens, one consistent problem: the interface is built to <em>report</em> on studying rather than to
+      <em>support</em> it. Neon yellow on near-black navy, five identical stat boxes, and a 12-item sidebar give it the
+      visual signature of a 2019 admin panel. The information architecture is actually good — the craft is what's dated.
+    </p>
+
+    <div class="verdict">
+      <p>
+        <strong>The one-line diagnosis:</strong> you have a <strong>dashboard aesthetic</strong> applied to a
+        <strong>learning product</strong>. Dashboards optimise for scanning many numbers at once; learning tools should
+        optimise for one clear next action. Every screen currently opens with a wall of zeros and a grid of boxes —
+        so the user's first impression is "nothing is happening here," even when they've studied for three hours.
+      </p>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Screens reviewed</dt><dd>11</dd></div>
+      <div><dt>Critical issues</dt><dd>6 × P0</dd></div>
+      <div><dt>Direction</dt><dd>Editorial Instrument</dd></div>
+      <div><dt>Signature element</dt><dd>The Ledger strip</dd></div>
+      <div><dt>Effort</dt><dd>~3 sprints</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ================= DIAGNOSIS ================= -->
+<section id="diagnosis">
+  <div class="wrap">
+    <div class="eyebrow">01 — Diagnosis</div>
+    <h2>What makes it look old and boring</h2>
+    <p class="lede" style="margin-bottom:var(--sp-5)">
+      Eight findings, ordered by how much they cost you. The first three are the reason the product feels dated;
+      the rest are the reason it feels flat.
+    </p>
+
+    <div class="findings">
+
+      <div class="finding">
+        <div class="num">01</div>
+        <div>
+          <h3>Neon yellow on navy is a 2019 "cyber dashboard" cliché <span class="pill p0">P0</span></h3>
+          <p>
+            <code>#FDE047</code> / <code>#EAFF00</code> on <code>#13161F</code> is the single loudest signal that this
+            is a hobby project. It's the palette of crypto trackers and gaming overlays. Worse, it's used for
+            <em>everything</em> — primary buttons, active nav, focus status, chart series — so the accent carries no
+            meaning. When everything is highlighted, nothing is.
+          </p>
+          <p>
+            It also vibrates. Pure yellow at full saturation against a blue-black ground creates chromatic fringing
+            that is genuinely tiring over a 3-hour study session — the exact duration your product is designed for.
+          </p>
+          <div class="fix"><b>Fix</b>One accent, used sparingly, on a warm neutral ground. Move to a burnt-orange
+            "ember" (<code>#C2410C</code>) for action and a muted sage for progress. Warm neutrals read as considered
+            and calm; cool blue-blacks read as technical and cold.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="num">02</div>
+        <div>
+          <h3>Everything is a box, so nothing has hierarchy <span class="pill p0">P0</span></h3>
+          <p>
+            Overview has 4 metric tiles + 2 chart cards + 3 buttons + a list. Analytics has 6 tiles + 2 panels + a
+            heatmap. Every one is the same rounded rectangle with the same 1px border and the same padding. The eye has
+            no entry point — it scans, finds no anchor, and gives up.
+          </p>
+          <p>
+            This is the "card soup" failure mode: cards are a container, not a hierarchy. When you box everything,
+            the boxes stop meaning anything.
+          </p>
+          <div class="fix"><b>Fix</b>Delete most boxes. Replace the metric grid with a single <strong>Ledger strip</strong>
+            — one hairline row of inline stats, no borders, no fills, with one hero number at 34px. Reserve real
+            bordered panels for the two things that deserve containment.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="num">03</div>
+        <div>
+          <h3>One typeface, no display voice, no numeral discipline <span class="pill p0">P0</span></h3>
+          <p>
+            Every screen is Inter at 11–30px. Page titles are the same weight and family as card titles, so
+            "Overview" and "Videos Completed" compete. Numbers are set in proportional figures, so columns of
+            durations don't align and the eye can't compare them.
+          </p>
+          <div class="fix"><b>Fix</b>Three roles: <strong>Instrument Serif</strong> for page titles and hero numerals
+            (gives the product a voice and an editorial, "study journal" character), <strong>Inter</strong> for UI at
+            11.5–13px, <strong>JetBrains Mono</strong> with <code>tabular-nums</code> for every duration, percentage
+            and date. This one change does more for perceived quality than any other.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="num">04</div>
+        <div>
+          <h3>The sidebar is a 12-item flat list with three shouting group labels <span class="pill p1">P1</span></h3>
+          <p>
+            WORKSPACE / STUDY &amp; RECALL / INSIGHTS in 8px uppercase, then 12 items at identical weight, then
+            "Settings" and "v2.0.0" crammed into the footer. Nothing tells you where you are except a yellow pill.
+            The version string is the last thing in the visual hierarchy — it should not be in the nav at all.
+          </p>
+          <div class="fix"><b>Fix</b>Quieter group labels (9px, muted, more air above than below), a 2px ember bar
+            on the active item instead of a filled pill, live counts as mono badges, and a real user block at the
+            bottom. Move the version into Settings → About.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="num">05</div>
+        <div>
+          <h3>Every screen opens on zeros <span class="pill p1">P1</span></h3>
+          <p>
+            Study Planner: 0 min / 00:00:00 / 0 / 0 / 0. Revision: 0 / 0 / 0 / 0 / 0.0%. Analytics: 0 day streak,
+            0.00h, 0 sessions. A new user's first impression is five identical empty boxes and a generic document
+            icon — the product looks broken before it looks empty.
+          </p>
+          <div class="fix"><b>Fix</b>Empty states are a design surface, not a fallback. One line of copy that tells
+            the user what to do, one primary action, and a smaller footprint (34px icon, not a 200px void). Where a
+            metric is genuinely zero, show the <em>next</em> meaningful thing instead — "No sessions yet · start a
+            25-min block".</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="num">06</div>
+        <div>
+          <h3>Tables are dense, truncated, and give no row affordance <span class="pill p1">P1</span></h3>
+          <p>
+            Study Queue truncates almost every video title to "01 · vidssave.com Le…". Calendar repeats
+            "Video Schedule" in every row of a column. Rows have no hover state, no selection state, and the
+            "Delete" button sits next to "Mark Complete" in the same visual weight.
+          </p>
+          <div class="fix"><b>Fix</b>44px rows, hairline separators only (no zebra), hover tint, a real title column
+            that gets the width it needs, status as a dot-badge, and destructive actions moved into a row overflow
+            menu. Kill the repeated category column — it's a filter, not data.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="num">07</div>
+        <div>
+          <h3>Chrome that repeats itself and floats <span class="pill p2">P2</span></h3>
+          <p>
+            "Settings" appears as the page title <em>and</em> the H1. "Paused: 36:00" in the header duplicates the
+            timer. "Switch to Light" is a full button competing with real actions. The global search sits unanchored
+            in the top-right of every screen, including Reports, where it does nothing.
+          </p>
+          <div class="fix"><b>Fix</b>One title per screen. Status becomes a chip, not a sentence. Theme moves into a
+            user menu. Search becomes a ⌘K pill that is visually part of the header, not floating in it.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="num">08</div>
+        <div>
+          <h3>No motion, no depth, no state feedback <span class="pill p2">P2</span></h3>
+          <p>
+            Flat borders everywhere, no hover transitions, no focus rings, no skeleton states. The success toast
+            covers the bottom-right of the table and never auto-dismisses. The heatmap is cropped at the fold.
+          </p>
+          <div class="fix"><b>Fix</b>Three duration tokens (120/200/380ms) on one easing curve, hover tints on every
+            interactive surface, a 2px ember focus ring, and toasts that are bottom-centre, auto-dismissing, and
+            never overlap content.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIRECTION ================= -->
+<section id="direction">
+  <div class="wrap">
+    <div class="eyebrow">02 — Direction</div>
+    <h2>Editorial Instrument</h2>
+    <p class="lede">
+      The metaphor: your learning is a <strong>body of work</strong>, and this app is the <strong>instrument</strong>
+      you measure it with. That gives us two references that pull in opposite, useful directions — a printed study
+      journal (warm paper, serif, generous margins, quiet) and a precision measuring device (hairlines, tabular
+      numerals, exact alignment, no decoration). The tension between them is what makes it feel designed rather than
+      generated.
+    </p>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="k">01</div>
+        <h3>One next action per screen</h3>
+        <p>Every screen answers "what do I do now?" in the top third. Numbers support that answer; they don't lead.
+          The hero of Overview is the video you were watching, not a grid of zeros.</p>
+      </div>
+      <div class="principle">
+        <div class="k">02</div>
+        <h3>Hairlines, not boxes</h3>
+        <p>Structure comes from 1px rules and whitespace, not from filled containers. A border should mean
+          "this is a distinct object," so we use very few of them.</p>
+      </div>
+      <div class="principle">
+        <div class="k">03</div>
+        <h3>Warm, not cold</h3>
+        <p>Paper <code>#F6F4EF</code> and ink <code>#17181A</code> instead of blue-black. Warm neutrals lower
+          arousal — the right emotional register for a 3-hour focus session.</p>
+      </div>
+      <div class="principle">
+        <div class="k">04</div>
+        <h3>Numbers are typography</h3>
+        <p>Serif for the one number that matters, mono tabular for everything that gets compared. Never
+          proportional figures in a column.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:var(--sp-7)">
+      <h3 style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--sp-4)">The signature element — the Ledger strip</h3>
+      <p class="lede" style="font-size:15px;margin-bottom:var(--sp-4)">
+        Every screen opens with the same object: a single hairline-bounded row of inline stats, no boxes, no fills,
+        separated by vertical rules, with one hero figure set in serif at 34px. It replaces the 4–6 card grid on
+        Overview, Analytics, Planner, Revision and Focus. It is the thing people will remember the product by —
+        the way Linear is remembered for its command palette and Arc for its sidebar.
+      </p>
+      <div class="ba">
+        <div class="col old">
+          <div class="cap"><span>Before — 4 boxes, 4 borders, 4 fills</span><span>P0</span></div>
+          <div class="body">
+            <div class="oldui">
+              <div class="tile"><div class="k">Videos Completed</div><div class="v">0 / 353</div><div class="s">0.0% completed</div></div>
+              <div class="tile"><div class="k">Valid Watched Time</div><div class="v">3.78 / 491.02 h</div><div class="s">353 indexed videos</div></div>
+              <div class="tile" style="margin-bottom:0"><div class="k">Studied Today</div><div class="v">00:00:00</div><div class="s">Date: 2026-12-08</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col new">
+          <div class="cap"><span>After — one strip, one hero number</span><span>Signature</span></div>
+          <div class="body" style="padding:0">
+            <div class="app" data-theme="light" style="height:auto;display:block;background:var(--a-paper);padding:16px 18px">
+              <div class="ledger" style="margin:0">
+                <div class="cell hero">
+                  <div class="k">Watched</div>
+                  <div class="v">3.78<u>h</u></div>
+                  <div class="s"><span class="up">+0.4h</span> this week</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Complete</div>
+                  <div class="v">0<u>/353</u></div>
+                  <div class="s">videos</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Today</div>
+                  <div class="v mono">00:00:00</div>
+                  <div class="s">not started</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOKENS ================= -->
+<section id="tokens">
+  <div class="wrap">
+    <div class="eyebrow">03 — Design tokens</div>
+    <h2>The system, locked</h2>
+    <p class="lede" style="margin-bottom:var(--sp-5)">
+      Everything below is a CSS custom property. Light is the default (it's a study app used in daylight);
+      dark is a first-class variant, not an afterthought.
+    </p>
+
+    <div class="tokgrid">
+
+      <div class="tokblock">
+        <h3>Colour — light</h3>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#F6F4EF"></div><div class="lbl"><b>Paper</b><span>#F6F4EF</span></div></div>
+          <div class="sw"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #E3DFD6"></div><div class="lbl"><b>Surface</b><span>#FFFFFF</span></div></div>
+          <div class="sw"><div class="chip" style="background:#17181A"></div><div class="lbl"><b>Ink</b><span>#17181A</span></div></div>
+          <div class="sw"><div class="chip" style="background:#7C7B75"></div><div class="lbl"><b>Muted</b><span>#7C7B75</span></div></div>
+          <div class="sw"><div class="chip" style="background:#C2410C"></div><div class="lbl"><b>Ember</b><span>#C2410C</span></div></div>
+          <div class="sw"><div class="chip" style="background:#FBEDE4"></div><div class="lbl"><b>Ember soft</b><span>#FBEDE4</span></div></div>
+          <div class="sw"><div class="chip" style="background:#4A6B52"></div><div class="lbl"><b>Sage</b><span>#4A6B52</span></div></div>
+          <div class="sw"><div class="chip" style="background:#E3DFD6"></div><div class="lbl"><b>Hairline</b><span>#E3DFD6</span></div></div>
+        </div>
+      </div>
+
+      <div class="tokblock">
+        <h3>Colour — dark</h3>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:#0F0F0E"></div><div class="lbl"><b>Paper</b><span>#0F0F0E</span></div></div>
+          <div class="sw"><div class="chip" style="background:#171715"></div><div class="lbl"><b>Surface</b><span>#171715</span></div></div>
+          <div class="sw"><div class="chip" style="background:#F2F0E9"></div><div class="lbl"><b>Ink</b><span>#F2F0E9</span></div></div>
+          <div class="sw"><div class="chip" style="background:#8A887F"></div><div class="lbl"><b>Muted</b><span>#8A887F</span></div></div>
+          <div class="sw"><div class="chip" style="background:#E8622A"></div><div class="lbl"><b>Ember</b><span>#E8622A</span></div></div>
+          <div class="sw"><div class="chip" style="background:#2A1A12"></div><div class="lbl"><b>Ember soft</b><span>#2A1A12</span></div></div>
+          <div class="sw"><div class="chip" style="background:#7FA98A"></div><div class="lbl"><b>Sage</b><span>#7FA98A</span></div></div>
+          <div class="sw"><div class="chip" style="background:#2A2A26"></div><div class="lbl"><b>Hairline</b><span>#2A2A26</span></div></div>
+        </div>
+        <p class="small" style="margin-top:10px">
+          Ember lifts to <code>#E8622A</code> in dark to hold 4.6:1 on <code>#171715</code>. Never reuse the light
+          value in dark — it drops below AA.
+        </p>
+      </div>
+
+      <div class="tokblock">
+        <h3>Type roles</h3>
+        <div class="typerow"><div class="spec">Display / 30</div><div class="demo" style="font-family:var(--f-display);font-size:30px;line-height:1.1">Overview</div></div>
+        <div class="typerow"><div class="spec">Display / 34</div><div class="demo" style="font-family:var(--f-display);font-size:34px;line-height:1">3.78</div></div>
+        <div class="typerow"><div class="spec">UI / 13</div><div class="demo" style="font-size:13px">Continue where you left off</div></div>
+        <div class="typerow"><div class="spec">UI / 11.5</div><div class="demo" style="font-size:11.5px;color:var(--ink-2)">Data-Analyst Roadmap · 31% watched</div></div>
+        <div class="typerow"><div class="spec">Label / 9.5</div><div class="demo" style="font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)">Valid watched time</div></div>
+        <div class="typerow"><div class="spec">Mono / 19</div><div class="demo" style="font-family:var(--f-mono);font-size:19px;font-variant-numeric:tabular-nums">03:27:10</div></div>
+        <p class="small" style="margin-top:10px">
+          Instrument Serif · Inter · JetBrains Mono. All three are free and self-hostable.
+        </p>
+      </div>
+
+      <div class="tokblock">
+        <h3>Spacing &amp; radius</h3>
+        <div class="scalerow"><span class="n">4</span><span class="bar" style="width:4px"></span></div>
+        <div class="scalerow"><span class="n">8</span><span class="bar" style="width:8px"></span></div>
+        <div class="scalerow"><span class="n">12</span><span class="bar" style="width:12px"></span></div>
+        <div class="scalerow"><span class="n">16</span><span class="bar" style="width:16px"></span></div>
+        <div class="scalerow"><span class="n">24</span><span class="bar" style="width:24px"></span></div>
+        <div class="scalerow"><span class="n">32</span><span class="bar" style="width:32px"></span></div>
+        <div class="scalerow"><span class="n">48</span><span class="bar" style="width:48px"></span></div>
+        <div class="scalerow"><span class="n">64</span><span class="bar" style="width:64px"></span></div>
+        <p class="small" style="margin-top:12px">
+          Radius: 4 (badge) · 6 (button, input) · 10 (panel) · 14 (frame) · 100 (pill).<br>
+          Motion: 120ms hover · 200ms state · 380ms entrance, all on <code>cubic-bezier(.2,.7,.3,1)</code>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOCKUPS ================= -->
+<section id="mockups">
+  <div class="wrap">
+    <div class="eyebrow">04 — Redesigned screens</div>
+    <h2>Five screens, rebuilt</h2>
+    <p class="lede" style="margin-bottom:var(--sp-6)">
+      Live HTML, not pictures — every element below is real markup you can inspect. Toggle the theme in the top bar
+      to see both variants. The same five patterns (Ledger strip, hairline table, ring timer, quiet sidebar,
+      inline settings row) cover all eleven original screens.
+    </p>
+
+    <!-- ---------- 1. OVERVIEW ---------- -->
+    <div class="mockwrap">
+      <div class="mockhead">
+        <h3>Overview</h3>
+        <p class="note">Was: 4 stat boxes + 2 chart cards + 3 buttons + a list. Now: one next action, one ledger,
+          two panels. The zeros are gone — replaced by the thing you were actually doing.</p>
+      </div>
+      <div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">study-monitor / overview</span></div>
+        <div class="app" data-theme="light">
+          <!-- sidebar -->
+          <aside class="sb">
+            <div class="brand">
+              <div class="lg">S</div>
+              <div class="nm">Study Monitor<small>Focus edition</small></div>
+            </div>
+            <div class="navgrp">Workspace</div>
+            <div class="navi on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Overview
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Study Queue<span class="cnt">353</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 15V9m4 6V6m4 9v-4"/></svg>
+              Roadmaps
+            </div>
+            <div class="navgrp">Study &amp; recall</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Planner
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              Focus Center
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+              Notes<span class="cnt">12</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>
+              Revision<span class="cnt">4</span>
+            </div>
+            <div class="navgrp">Insights</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+              Analytics
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Calendar
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>
+              Reports
+            </div>
+            <div class="foot">
+              <div class="user">
+                <div class="av">RS</div>
+                <div><div class="un">Roxie S.</div><div class="ue">Strict mode</div></div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- main -->
+          <div class="main">
+            <div class="top">
+              <div class="crumb">Workspace <span>/</span> <b>Overview</b></div>
+              <div class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                Search videos, notes
+                <kbd>⌘K</kbd>
+              </div>
+              <div class="chip live"><span class="dot"></span>Focus 36:00</div>
+              <div class="iconbtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="ph">
+                <div>
+                  <h1>Good evening, Roxie</h1>
+                  <p>Tuesday, 8 December · 2 sessions left in your 4-hour block</p>
+                </div>
+                <div class="acts">
+                  <button class="btn">Edit roadmaps</button>
+                  <button class="btn pri">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Resume
+                  </button>
+                </div>
+              </div>
+
+              <!-- LEDGER -->
+              <div class="ledger">
+                <div class="cell hero">
+                  <div class="k">Watched this week</div>
+                  <div class="v">3.78<u>h</u></div>
+                  <div class="s"><span class="up">+0.42h</span> vs last week</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Curriculum</div>
+                  <div class="v">0<u>/353</u></div>
+                  <div class="s">videos complete</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Studied today</div>
+                  <div class="v mono">00:00:00</div>
+                  <div class="s">not started yet</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Sessions</div>
+                  <div class="v">57</div>
+                  <div class="s">tracked playback</div>
+                </div>
+              </div>
+
+              <!-- CONTINUE -->
+              <div class="cont">
+                <div class="thumb">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <div class="pct"></div>
+                </div>
+                <div class="info">
+                  <div class="tag">Continue · 31% watched</div>
+                  <h3>Excel — Full course for Data Analysts</h3>
+                  <div class="m">
+                    <span>Data-Analyst Roadmap</span><span class="sep"></span>
+                    <b>03:27:10</b><span>of 11:08:00</span><span class="sep"></span>
+                    <span>Module 01 · Core fundamentals</span>
+                  </div>
+                </div>
+                <button class="btn pri">Open in queue</button>
+              </div>
+
+              <div class="grid2">
+                <!-- progress -->
+                <div class="panel">
+                  <div class="phead">
+                    <div>
+                      <h2>Curriculum progress</h2>
+                      <div class="sub">Completion across your two tracks</div>
+                    </div>
+                    <a href="#">Details</a>
+                  </div>
+                  <div class="prow">
+                    <div class="t">
+                      <div class="n">Machine Learning <span>196 videos</span></div>
+                      <div class="p">0.0%</div>
+                    </div>
+                    <div class="track"><i class="em" style="width:1%"></i></div>
+                    <div class="f">0 / 196 · 0.33h of 350.85h</div>
+                  </div>
+                  <div class="prow">
+                    <div class="t">
+                      <div class="n">Data Analyst <span>157 videos</span></div>
+                      <div class="p">2.5%</div>
+                    </div>
+                    <div class="track"><i style="width:2.5%"></i></div>
+                    <div class="f">0 / 157 · 3.45h of 140.17h</div>
+                  </div>
+                </div>
+
+                <!-- chart -->
+                <div class="panel">
+                  <div class="phead">
+                    <div>
+                      <h2>Six-week trend</h2>
+                      <div class="sub">Study hours vs focus hours</div>
+                    </div>
+                  </div>
+                  <div class="chart">
+                    <div class="col"><div class="b1 zero" style="height:2px"></div><div class="b2 zero" style="height:2px"></div><div class="lb">02</div></div>
+                    <div class="col"><div class="b1" style="height:14%"></div><div class="b2" style="height:6%"></div><div class="lb">09</div></div>
+                    <div class="col"><div class="b1 zero" style="height:2px"></div><div class="b2 zero" style="height:2px"></div><div class="lb">16</div></div>
+                    <div class="col"><div class="b1" style="height:8%"></div><div class="b2" style="height:3%"></div><div class="lb">23</div></div>
+                    <div class="col"><div class="b1" style="height:22%"></div><div class="b2" style="height:9%"></div><div class="lb">30</div></div>
+                    <div class="col"><div class="b1" style="height:41%"></div><div class="b2" style="height:18%"></div><div class="lb">07</div></div>
+                  </div>
+                  <div class="legend">
+                    <span><i style="background:var(--a-ember)"></i>Study</span>
+                    <span><i style="background:var(--a-sage);opacity:.55"></i>Focus</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- recent -->
+              <div class="panel" style="margin-top:14px">
+                <div class="phead">
+                  <div>
+                    <h2>Recently opened</h2>
+                    <div class="sub">Pick up where you left off</div>
+                  </div>
+                  <a href="#">All 353</a>
+                </div>
+                <table class="tbl">
+                  <thead>
+                    <tr><th>Video</th><th>Roadmap</th><th>Watched</th><th>Coverage</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ttl">01 · Excel — Full course for Data Analysts</td>
+                      <td class="rm">Data Analyst</td>
+                      <td class="num">03:27:10</td>
+                      <td><span class="minitrack"><i style="width:31%"></i></span><span class="num">31%</span></td>
+                      <td><span class="badge prog"><i></i>In progress</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ttl">02 · Git &amp; GitHub crash course</td>
+                      <td class="rm">Machine Learning</td>
+                      <td class="num">00:12:44</td>
+                      <td><span class="minitrack"><i style="width:4%"></i></span><span class="num">4%</span></td>
+                      <td><span class="badge prog"><i></i>In progress</span></td>
+                    </tr>
+                    <tr>
+                      <td class="ttl">03 · SQL basics &amp; project setup</td>
+                      <td class="rm">Data Analyst</td>
+                      <td class="num">—</td>
+                      <td><span class="minitrack"><i style="width:0%"></i></span><span class="num">0%</span></td>
+                      <td><span class="badge idle"><i></i>Not started</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 2. STUDY QUEUE ---------- -->
+    <div class="mockwrap">
+      <div class="mockhead">
+        <h3>Study Queue</h3>
+        <p class="note">Was: 6 action buttons, 3 filter dropdowns, a cramped table with truncated titles and a toast
+          covering the last rows. Now: one toolbar, filters as chips, 44px rows, full titles.</p>
+      </div>
+      <div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">study-monitor / study-queue</span></div>
+        <div class="app" data-theme="dark">
+          <aside class="sb">
+            <div class="brand">
+              <div class="lg">S</div>
+              <div class="nm">Study Monitor<small>Focus edition</small></div>
+            </div>
+            <div class="navgrp">Workspace</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Overview
+            </div>
+            <div class="navi on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Study Queue<span class="cnt">353</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 15V9m4 6V6m4 9v-4"/></svg>
+              Roadmaps
+            </div>
+            <div class="navgrp">Study &amp; recall</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Planner
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              Focus Center
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+              Notes<span class="cnt">12</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>
+              Revision<span class="cnt">4</span>
+            </div>
+            <div class="navgrp">Insights</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+              Analytics
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Calendar
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>
+              Reports
+            </div>
+            <div class="foot">
+              <div class="user">
+                <div class="av">RS</div>
+                <div><div class="un">Roxie S.</div><div class="ue">Strict mode</div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="main">
+            <div class="top">
+              <div class="crumb">Workspace <span>/</span> <b>Study Queue</b></div>
+              <div class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                Search videos, notes
+                <kbd>⌘K</kbd>
+              </div>
+              <div class="chip live"><span class="dot"></span>Focus 36:00</div>
+              <div class="iconbtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="ph">
+                <div>
+                  <h1>Study Queue</h1>
+                  <p>353 videos · 491.02h total · 3.78h watched</p>
+                </div>
+                <div class="acts">
+                  <button class="btn">Scan library</button>
+                  <button class="btn pri">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Resume last
+                  </button>
+                </div>
+              </div>
+
+              <!-- filter chips -->
+              <div style="display:flex;gap:7px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+                <div class="chip" style="background:var(--a-ember-soft);border-color:transparent;color:var(--a-ember);font-weight:600">All 353</div>
+                <div class="chip">In progress 2</div>
+                <div class="chip">Not started 351</div>
+                <div class="chip">Complete 0</div>
+                <div style="width:1px;height:16px;background:var(--a-hair);margin:0 4px"></div>
+                <div class="chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                  All roadmaps
+                </div>
+                <div class="chip">All folders</div>
+                <div style="margin-left:auto;font-size:10.5px;color:var(--a-muted);font-family:var(--f-mono)">353 / 353</div>
+              </div>
+
+              <div class="panel" style="padding:14px 18px">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th style="width:26px"><input type="checkbox" style="accent-color:var(--a-ember)"></th>
+                      <th>Video</th><th>Roadmap</th><th>Duration</th><th>Watched</th><th>Coverage</th><th>Status</th><th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><input type="checkbox" style="accent-color:var(--a-ember)"></td>
+                      <td class="ttl">01 · Excel — Full course for Data Analysts</td>
+                      <td class="rm">Data Analyst</td>
+                      <td class="num">11:08:00</td>
+                      <td class="num">03:27:10</td>
+                      <td><span class="minitrack"><i style="width:31%"></i></span><span class="num">31%</span></td>
+                      <td><span class="badge prog"><i></i>In progress</span></td>
+                      <td style="text-align:right;color:var(--a-muted)">···</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" style="accent-color:var(--a-ember)"></td>
+                      <td class="ttl">02 · Git &amp; GitHub crash course</td>
+                      <td class="rm">Machine Learning</td>
+                      <td class="num">05:12:30</td>
+                      <td class="num">00:12:44</td>
+                      <td><span class="minitrack"><i style="width:4%"></i></span><span class="num">4%</span></td>
+                      <td><span class="badge prog"><i></i>In progress</span></td>
+                      <td style="text-align:right;color:var(--a-muted)">···</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" style="accent-color:var(--a-ember)"></td>
+                      <td class="ttl">03 · SQL basics &amp; project setup</td>
+                      <td class="rm">Data Analyst</td>
+                      <td class="num">02:44:10</td>
+                      <td class="num">—</td>
+                      <td><span class="minitrack"><i style="width:0%"></i></span><span class="num">0%</span></td>
+                      <td><span class="badge idle"><i></i>Not started</span></td>
+                      <td style="text-align:right;color:var(--a-muted)">···</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" style="accent-color:var(--a-ember)"></td>
+                      <td class="ttl">04 · SQL intermediate — joins &amp; subqueries</td>
+                      <td class="rm">Data Analyst</td>
+                      <td class="num">03:18:00</td>
+                      <td class="num">—</td>
+                      <td><span class="minitrack"><i style="width:0%"></i></span><span class="num">0%</span></td>
+                      <td><span class="badge idle"><i></i>Not started</span></td>
+                      <td style="text-align:right;color:var(--a-muted)">···</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" style="accent-color:var(--a-ember)"></td>
+                      <td class="ttl">05 · Window functions, clearly explained</td>
+                      <td class="rm">Data Analyst</td>
+                      <td class="num">01:52:20</td>
+                      <td class="num">—</td>
+                      <td><span class="minitrack"><i style="width:0%"></i></span><span class="num">0%</span></td>
+                      <td><span class="badge idle"><i></i>Not started</span></td>
+                      <td style="text-align:right;color:var(--a-muted)">···</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" style="accent-color:var(--a-ember)"></td>
+                      <td class="ttl">06 · SQL explain plans &amp; query tuning</td>
+                      <td class="rm">Data Analyst</td>
+                      <td class="num">02:06:40</td>
+                      <td class="num">—</td>
+                      <td><span class="minitrack"><i style="width:0%"></i></span><span class="num">0%</span></td>
+                      <td><span class="badge idle"><i></i>Not started</span></td>
+                      <td style="text-align:right;color:var(--a-muted)">···</td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" style="accent-color:var(--a-ember)"></td>
+                      <td class="ttl">07 · Object-oriented Python, part one</td>
+                      <td class="rm">Machine Learning</td>
+                      <td class="num">04:31:00</td>
+                      <td class="num">—</td>
+                      <td><span class="minitrack"><i style="width:0%"></i></span><span class="num">0%</span></td>
+                      <td><span class="badge idle"><i></i>Not started</span></td>
+                      <td style="text-align:right;color:var(--a-muted)">···</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 3. FOCUS CENTER ---------- -->
+    <div class="mockwrap">
+      <div class="mockhead">
+        <h3>Focus Center</h3>
+        <p class="note">Was: 4 square metric cards + a wide timer bar + a table. Now: the timer is the page — a ring,
+          a serif headline, and the block structure made legible.</p>
+      </div>
+      <div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">study-monitor / focus</span></div>
+        <div class="app" data-theme="light">
+          <aside class="sb">
+            <div class="brand">
+              <div class="lg">S</div>
+              <div class="nm">Study Monitor<small>Focus edition</small></div>
+            </div>
+            <div class="navgrp">Workspace</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Overview
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Study Queue<span class="cnt">353</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 15V9m4 6V6m4 9v-4"/></svg>
+              Roadmaps
+            </div>
+            <div class="navgrp">Study &amp; recall</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Planner
+            </div>
+            <div class="navi on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              Focus Center
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+              Notes<span class="cnt">12</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>
+              Revision<span class="cnt">4</span>
+            </div>
+            <div class="navgrp">Insights</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+              Analytics
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Calendar
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>
+              Reports
+            </div>
+            <div class="foot">
+              <div class="user">
+                <div class="av">RS</div>
+                <div><div class="un">Roxie S.</div><div class="ue">Strict mode</div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="main">
+            <div class="top">
+              <div class="crumb">Study &amp; recall <span>/</span> <b>Focus Center</b></div>
+              <div class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                Search videos, notes
+                <kbd>⌘K</kbd>
+              </div>
+              <div class="chip live"><span class="dot"></span>Paused 36:00</div>
+              <div class="iconbtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="ph">
+                <div>
+                  <h1>Focus Center</h1>
+                  <p>Block 3 of 4 · 2 breaks remaining · drift-free timing</p>
+                </div>
+                <div class="acts">
+                  <button class="btn">Preset: 4h / 3 breaks</button>
+                </div>
+              </div>
+
+              <div class="ledger">
+                <div class="cell hero">
+                  <div class="k">Focus today</div>
+                  <div class="v mono">00:36:00</div>
+                  <div class="s">1 block · paused</div>
+                </div>
+                <div class="cell">
+                  <div class="k">This week</div>
+                  <div class="v mono">00:09:00</div>
+                  <div class="s">0 blocks complete</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Block remaining</div>
+                  <div class="v mono">03:51:00</div>
+                  <div class="s">of 4h 27m</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Breaks</div>
+                  <div class="v">0<u>/3</u></div>
+                  <div class="s">taken</div>
+                </div>
+              </div>
+
+              <div class="timer">
+                <div class="ring">
+                  <svg viewBox="0 0 104 104">
+                    <circle cx="52" cy="52" r="46" fill="none" stroke="var(--a-surface3)" stroke-width="5"/>
+                    <circle cx="52" cy="52" r="46" fill="none" stroke="var(--a-ember)" stroke-width="5"
+                            stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="196"/>
+                  </svg>
+                  <div class="ctr">
+                    <div class="tm">36:00</div>
+                    <div class="st">Paused</div>
+                  </div>
+                </div>
+                <div class="meta">
+                  <h3>Deep work block</h3>
+                  <p>Independent of video playback. Timing is monotonic, so pausing the video never drifts the clock.</p>
+                  <div class="row">
+                    <button class="btn pri">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      Resume
+                    </button>
+                    <button class="btn">Reset</button>
+                    <button class="btn ghost">Options</button>
+                  </div>
+                </div>
+                <div class="stats">
+                  <div><div class="k">Started</div><div class="v">02:40</div></div>
+                  <div><div class="k">Ends</div><div class="v">06:31</div></div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-top:14px">
+                <div class="phead">
+                  <div>
+                    <h2>Session history</h2>
+                    <div class="sub">Completed focus and break blocks</div>
+                  </div>
+                  <a href="#">Export</a>
+                </div>
+                <table class="tbl">
+                  <thead>
+                    <tr><th>Started</th><th>Phase</th><th>Duration</th><th>Roadmap</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">Dec 07 · 02:40</td>
+                      <td>Focus</td>
+                      <td class="num">00:09:00</td>
+                      <td class="rm">Data-Analyst Roadmap</td>
+                      <td><span class="badge warn"><i></i>Interrupted</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num">Dec 06 · 21:15</td>
+                      <td>Focus</td>
+                      <td class="num">00:25:00</td>
+                      <td class="rm">Machine-Learning Roadmap</td>
+                      <td><span class="badge ok"><i></i>Complete</span></td>
+                    </tr>
+                    <tr>
+                      <td class="num">Dec 06 · 21:40</td>
+                      <td>Break</td>
+                      <td class="num">00:05:00</td>
+                      <td class="rm">—</td>
+                      <td><span class="badge ok"><i></i>Complete</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 4. ANALYTICS ---------- -->
+    <div class="mockwrap">
+      <div class="mockhead">
+        <h3>Analytics</h3>
+        <p class="note">Was: 6 metric cards + 2 panels + a cropped heatmap. Now: a ledger, one wide chart with a real
+          baseline, and a heatmap that fits.</p>
+      </div>
+      <div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">study-monitor / analytics</span></div>
+        <div class="app" data-theme="dark">
+          <aside class="sb">
+            <div class="brand">
+              <div class="lg">S</div>
+              <div class="nm">Study Monitor<small>Focus edition</small></div>
+            </div>
+            <div class="navgrp">Workspace</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Overview
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Study Queue<span class="cnt">353</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 15V9m4 6V6m4 9v-4"/></svg>
+              Roadmaps
+            </div>
+            <div class="navgrp">Study &amp; recall</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Planner
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              Focus Center
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+              Notes<span class="cnt">12</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>
+              Revision<span class="cnt">4</span>
+            </div>
+            <div class="navgrp">Insights</div>
+            <div class="navi on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+              Analytics
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Calendar
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>
+              Reports
+            </div>
+            <div class="foot">
+              <div class="user">
+                <div class="av">RS</div>
+                <div><div class="un">Roxie S.</div><div class="ue">Strict mode</div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="main">
+            <div class="top">
+              <div class="crumb">Insights <span>/</span> <b>Analytics</b></div>
+              <div class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                Search videos, notes
+                <kbd>⌘K</kbd>
+              </div>
+              <div class="chip live"><span class="dot"></span>Focus 36:00</div>
+              <div class="iconbtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="ph">
+                <div>
+                  <h1>Analytics</h1>
+                  <p>Track coverage and recorded study time · last 84 days</p>
+                </div>
+                <div class="acts">
+                  <button class="btn">Last 12 weeks</button>
+                </div>
+              </div>
+
+              <div class="ledger">
+                <div class="cell hero">
+                  <div class="k">Study streak</div>
+                  <div class="v">0<u>days</u></div>
+                  <div class="s">start one today</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Recorded</div>
+                  <div class="v mono">0.46<u>h</u></div>
+                  <div class="s">this month</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Focus</div>
+                  <div class="v mono">00:09:00</div>
+                  <div class="s">0 blocks this week</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Accuracy</div>
+                  <div class="v">—</div>
+                  <div class="s">no reviews yet</div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="phead">
+                  <div>
+                    <h2>Study vs focus, six weeks</h2>
+                    <div class="sub">Kept separate — focus time is not study time</div>
+                  </div>
+                  <div class="legend" style="margin:0">
+                    <span><i style="background:var(--a-ember)"></i>Study</span>
+                    <span><i style="background:var(--a-sage);opacity:.55"></i>Focus</span>
+                  </div>
+                </div>
+                <div class="chart" style="height:130px">
+                  <div class="col"><div class="b1 zero" style="height:2px"></div><div class="b2 zero" style="height:2px"></div><div class="lb">Nov 02</div></div>
+                  <div class="col"><div class="b1" style="height:16%"></div><div class="b2" style="height:7%"></div><div class="lb">Nov 09</div></div>
+                  <div class="col"><div class="b1 zero" style="height:2px"></div><div class="b2 zero" style="height:2px"></div><div class="lb">Nov 16</div></div>
+                  <div class="col"><div class="b1" style="height:9%"></div><div class="b2" style="height:4%"></div><div class="lb">Nov 23</div></div>
+                  <div class="col"><div class="b1" style="height:26%"></div><div class="b2" style="height:11%"></div><div class="lb">Nov 30</div></div>
+                  <div class="col"><div class="b1" style="height:48%"></div><div class="b2" style="height:21%"></div><div class="lb">Dec 07</div></div>
+                </div>
+                <div class="legend" style="margin-top:26px;padding-top:10px;border-top:1px solid var(--a-hair)">
+                  <span style="font-family:var(--f-mono)">Peak week: 0.46h · Nov 30</span>
+                  <span style="margin-left:auto;font-family:var(--f-mono)">Avg 0.08h / week</span>
+                </div>
+              </div>
+
+              <div class="grid2" style="margin-top:14px">
+                <div class="panel">
+                  <div class="phead">
+                    <div>
+                      <h2>Track coverage</h2>
+                      <div class="sub">Completion and watched hours</div>
+                    </div>
+                  </div>
+                  <div class="prow">
+                    <div class="t"><div class="n">Machine Learning</div><div class="p">0.0%</div></div>
+                    <div class="track"><i class="em" style="width:1%"></i></div>
+                    <div class="f">0 / 196 · 0.33h of 350.85h</div>
+                  </div>
+                  <div class="prow">
+                    <div class="t"><div class="n">Data Analyst</div><div class="p">2.5%</div></div>
+                    <div class="track"><i style="width:2.5%"></i></div>
+                    <div class="f">0 / 157 · 3.45h of 140.17h</div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="phead">
+                    <div>
+                      <h2>Activity</h2>
+                      <div class="sub">Last 84 days</div>
+                    </div>
+                  </div>
+                  <div class="heat">
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d l1"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d l2"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d l1"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d l3"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d l1"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d l2"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                    <div class="wk"><div class="d"></div><div class="d l4"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+                  </div>
+                  <div class="legend" style="margin-top:10px">
+                    <span>Less</span>
+                    <span><i style="background:var(--a-surface3)"></i><i style="background:color-mix(in srgb,var(--a-sage) 25%,var(--a-surface3))"></i><i style="background:color-mix(in srgb,var(--a-sage) 50%,var(--a-surface3))"></i><i style="background:color-mix(in srgb,var(--a-sage) 75%,var(--a-surface3))"></i><i style="background:var(--a-sage)"></i></span>
+                    <span>More</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 5. PLANNER (empty state) ---------- -->
+    <div class="mockwrap">
+      <div class="mockhead">
+        <h3>Planner — the empty state, done properly</h3>
+        <p class="note">Was: five zero cards and a 200px void with a generic document icon. Now: the ledger shows
+          what's true, and the empty state is a small, specific invitation.</p>
+      </div>
+      <div class="frame">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">study-monitor / planner</span></div>
+        <div class="app" data-theme="light">
+          <aside class="sb">
+            <div class="brand">
+              <div class="lg">S</div>
+              <div class="nm">Study Monitor<small>Focus edition</small></div>
+            </div>
+            <div class="navgrp">Workspace</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Overview
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Study Queue<span class="cnt">353</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 15V9m4 6V6m4 9v-4"/></svg>
+              Roadmaps
+            </div>
+            <div class="navgrp">Study &amp; recall</div>
+            <div class="navi on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Planner
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              Focus Center
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+              Notes<span class="cnt">12</span>
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>
+              Revision<span class="cnt">4</span>
+            </div>
+            <div class="navgrp">Insights</div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 5-7 4 5"/></svg>
+              Analytics
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Calendar
+            </div>
+            <div class="navi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>
+              Reports
+            </div>
+            <div class="foot">
+              <div class="user">
+                <div class="av">RS</div>
+                <div><div class="un">Roxie S.</div><div class="ue">Strict mode</div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="main">
+            <div class="top">
+              <div class="crumb">Study &amp; recall <span>/</span> <b>Planner</b></div>
+              <div class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                Search videos, notes
+                <kbd>⌘K</kbd>
+              </div>
+              <div class="chip live"><span class="dot"></span>Focus 36:00</div>
+              <div class="iconbtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="ph">
+                <div>
+                  <h1>Planner</h1>
+                  <p>Tuesday, 8 December 2026</p>
+                </div>
+                <div class="acts">
+                  <button class="btn">Today</button>
+                  <button class="btn pri">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+                    New task
+                  </button>
+                </div>
+              </div>
+
+              <div class="ledger">
+                <div class="cell hero">
+                  <div class="k">Planned</div>
+                  <div class="v">0<u>min</u></div>
+                  <div class="s">nothing scheduled</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Studied</div>
+                  <div class="v mono">00:00:00</div>
+                  <div class="s">non-double-counted</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Pending</div>
+                  <div class="v">0</div>
+                  <div class="s">—</div>
+                </div>
+                <div class="cell">
+                  <div class="k">Overdue</div>
+                  <div class="v">0</div>
+                  <div class="s">—</div>
+                </div>
+              </div>
+
+              <div class="empty">
+                <div class="ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+                </div>
+                <h4>Nothing planned for today</h4>
+                <p>Schedule a block against a roadmap and it will appear here, with the video it belongs to.</p>
+                <button class="btn pri">Plan a 25-minute block</button>
+              </div>
+
+              <div class="panel" style="margin-top:14px">
+                <div class="phead">
+                  <div>
+                    <h2>This week</h2>
+                    <div class="sub">Planned vs completed</div>
+                  </div>
+                </div>
+                <table class="tbl">
+                  <thead><tr><th>Day</th><th>Planned</th><th>Studied</th><th>Tasks</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mon 7 Dec</td><td class="num">—</td><td class="num">00:00:00</td><td class="num">0 / 0</td><td><span class="badge idle"><i></i>Rest</span></td></tr>
+                    <tr><td>Tue 8 Dec</td><td class="num">—</td><td class="num">00:00:00</td><td class="num">0 / 0</td><td><span class="badge idle"><i></i>Today</span></td></tr>
+                    <tr><td>Wed 9 Dec</td><td class="num">—</td><td class="num">—</td><td class="num">0 / 0</td><td><span class="badge idle"><i></i>Upcoming</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ROLLOUT ================= -->
+<section id="rollout">
+  <div class="wrap">
+    <div class="eyebrow">05 — Rollout</div>
+    <h2>How to ship this in three sprints</h2>
+    <p class="lede" style="margin-bottom:var(--sp-5)">
+      Don't redesign eleven screens at once. The token layer does 70% of the visual lift, and it's a one-week change
+      that touches every screen at once.
+    </p>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="num">S1</div>
+        <div>
+          <h3>Tokens &amp; type — the 70% week</h3>
+          <p>Swap the palette (kill the neon yellow), load the three typefaces, add <code>tabular-nums</code> to every
+            numeric class, and set the radius/spacing scale. No layout changes. Every screen instantly stops looking
+            dated. Ship this alone and measure it.</p>
+          <div class="fix"><b>Acceptance</b>Zero <code>#FDE047</code> / <code>#EAFF00</code> in the codebase. All
+            durations and percentages render in mono tabular. Contrast ≥ 4.5:1 on every text token in both themes.</div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="num">S2</div>
+        <div>
+          <h3>Shell &amp; the Ledger strip</h3>
+          <p>Rebuild the sidebar (quiet groups, 2px active bar, counts, user block), the header (⌘K search, status
+            chip, theme in the user menu), and replace the metric-card grid with the Ledger strip on all five screens
+            that use it. This is where the product gains its identity.</p>
+          <div class="fix"><b>Acceptance</b>One H1 per screen. No screen opens with more than one bordered panel
+            above the fold. Sidebar has ≤ 3 group labels and no version string.</div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="num">S3</div>
+        <div>
+          <h3>Tables, empty states, motion</h3>
+          <p>44px rows with hover, full-width title column, dot-badges, row overflow menus for destructive actions.
+            Rewrite all six empty states with specific copy and one action. Add the three motion tokens and the
+            focus ring.</p>
+          <div class="fix"><b>Acceptance</b>No title truncated below 30 characters at 1280px. Every empty state has
+            one primary action. Every interactive element has a visible focus ring and a 120ms hover transition.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:var(--sp-7);padding:var(--sp-5);background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-md)">
+      <h3 style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--sp-4)">Quality gate — check before shipping</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-4);font-size:13.5px;line-height:1.6;color:var(--ink-2)">
+        <div>☐ Contrast ≥ 4.5:1 for all body text, both themes</div>
+        <div>☐ Every number in a column uses tabular figures</div>
+        <div>☐ Focus ring visible on all interactive elements</div>
+        <div>☐ <code>prefers-reduced-motion</code> disables all transitions</div>
+        <div>☐ Empty / loading / error state for every list</div>
+        <div>☐ No destructive action adjacent to a primary action</div>
+        <div>☐ Sidebar collapses cleanly at 1024px</div>
+        <div>☐ Dark mode is a token swap, not a second stylesheet</div>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--hair)">
+      Built as a live HTML reference — inspect any element to lift the exact token values. Typefaces: Instrument Serif,
+      Inter, JetBrains Mono (all SIL Open Font License). The mockups use the same CSS custom properties documented in
+      section 03, so the token file and the screens cannot drift apart.
+    </p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var stored = null;
+  try { stored = localStorage.getItem('sm-doc-theme'); } catch(e){}
+  if (stored) root.setAttribute('data-doc-theme', stored);
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-doc-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-doc-theme', next);
+    try { localStorage.setItem('sm-doc-theme', next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
