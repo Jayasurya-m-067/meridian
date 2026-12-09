@@ -130,7 +130,9 @@
   gap: var(--s2);
   padding: 6px var(--s2);
   border-radius: var(--r-sm);
+  color: inherit;
   cursor: pointer;
+  text-decoration: none;
   transition: background var(--dur-fast) var(--ease);
 }
 .usermenu:hover { background: var(--surface-3); }

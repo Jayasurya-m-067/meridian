@@ -26,6 +26,7 @@ const ROUTES = {
 
 const DEFAULT = 'overview';
 let current = null;
+let routeGeneration = 0;
 
 function parse() {
   const raw = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
@@ -33,6 +34,7 @@ function parse() {
 }
 
 export async function navigate() {
+  const generation = ++routeGeneration;
   const id = parse();
   const route = ROUTES[id];
   const view = qs('#view');
@@ -47,6 +49,7 @@ export async function navigate() {
 
   try {
     const mod = await route.mod();
+    if (generation !== routeGeneration) return;
     const fresh = view.cloneNode(false);
     view.replaceWith(fresh);
     mod.render(fresh);
@@ -64,7 +67,14 @@ export async function navigate() {
 }
 
 export function startRouter() {
+  if (current !== null) return;
   window.addEventListener('hashchange', navigate);
   if (!location.hash) location.replace(`#/${DEFAULT}`);
   navigate();
+}
+
+export function stopRouter() {
+  routeGeneration += 1;
+  window.removeEventListener('hashchange', navigate);
+  current = null;
 }

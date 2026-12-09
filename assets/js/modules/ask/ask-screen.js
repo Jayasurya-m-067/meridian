@@ -153,13 +153,12 @@ export async function render(root) {
   await detectMode();
   state.lessons = await listNotes('lessons');
 
-  let status = { configured: false, chunks: 0, lessons: state.lessons.length };
-  try {
-    const res = await fetch('/api/ask/status');
-    if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
-      status = await res.json();
-    }
-  } catch (e) { /* static host */ }
+  const status = {
+    configured: false,
+    chunks: 0,
+    lessons: state.lessons.length,
+    reason: 'Ask is paused in authenticated workspaces until its backend reads only the signed-in user’s private notes.',
+  };
   state.status = status;
 
   const hasTranscripts = state.lessons.some((l) => /^@\d{1,2}:\d{2}/m.test(l.body || ''));
@@ -180,10 +179,8 @@ export async function render(root) {
 
       ${!status.configured ? html`
         <div class="ask-note warn">
-          <div class="an-h">${icon('gear', 14)}<b>No model key on the server</b></div>
-          <p>Retrieval works and will show you the exact passages, but answers need a key.
-             Set <code>MERIDIAN_LLM_KEY</code> in the server environment — it is read server-side only
-             and never sent to the browser.</p>
+          <div class="an-h">${icon('gear', 14)}<b>Private retrieval is not configured</b></div>
+          <p>${status.reason}</p>
         </div>
       ` : ''}
 
@@ -296,29 +293,9 @@ export async function render(root) {
     state.q = question;
     state.busy = true;
     state.result = null;
-    state.error = null;
+    state.error = status.reason;
+    state.busy = false;
     paint();
-    try {
-      const res = await fetch('/api/ask/query', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question }),
-      });
-      const ct = res.headers.get('content-type') || '';
-      if (!ct.includes('json')) throw new Error('The agent needs the Python server. Static hosting has no model access.');
-      const data = await res.json();
-      if (!data.ok) {
-        state.error = data.error || 'The agent could not answer.';
-        state.errorHint = data.hint || '';
-      } else {
-        state.result = data;
-      }
-    } catch (err) {
-      state.error = err.message;
-    } finally {
-      state.busy = false;
-      paint();
-    }
   }
 
   /* ---- events ---- */
@@ -358,6 +335,11 @@ export async function render(root) {
   });
 
   on(root, 'click', '[data-gen-cards]', async () => {
+    if (!status.configured) {
+      state.cards = { ok: false, error: status.reason };
+      paint();
+      return;
+    }
     const path = [...state.picked][0];
     if (!path) { toast('Pick a lesson first', 'Flashcards'); return; }
     state.busy = true; paint();
@@ -389,6 +371,11 @@ export async function render(root) {
   });
 
   on(root, 'click', '[data-gen-guide]', async () => {
+    if (!status.configured) {
+      state.guide = { ok: false, error: status.reason };
+      paint();
+      return;
+    }
     if (!state.picked.size) { toast('Pick at least one lesson', 'Guide'); return; }
     state.busy = true; paint();
     try {

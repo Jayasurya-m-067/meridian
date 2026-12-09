@@ -5,10 +5,35 @@
 import { QUEUE, ROADMAPS, REVISION, NOTES, START_DATE } from './data.js';
 import { html, pill, qs } from './ui.js';
 import { dialog, toast } from './chrome.js';
+import { getSupabaseClient } from './auth.js';
+import { getSignedVideoUrl } from './video-storage.js';
 
 const LS_KEY = 'sm-state-v1';
 let localDirHandle = null;
 const blobUrlCache = new Map();
+const STATE_KEYS = [
+  'progress', 'tasks', 'dailyLog', 'focusLog', 'focusSessions',
+  'revision', 'notes', 'settings', 'clips',
+];
+let activeUserId = null;
+let persistenceGeneration = 0;
+let cloudReady = false;
+let remoteStateExists = false;
+let saveChain = Promise.resolve();
+
+function defaultState() {
+  return {
+    progress: {},
+    tasks: {},
+    dailyLog: {},
+    focusLog: {},
+    focusSessions: [],
+    revision: { cards: null, history: [], right: 0, total: 0 },
+    notes: [],
+    settings: { threshold: 90, switches: {} },
+    clips: {},
+  };
+}
 
 export async function pickLocalMediaFolder() {
   if (!window.showDirectoryPicker) {
@@ -36,22 +61,15 @@ export async function resolveMediaUrl(relPath) {
       return url;
     } catch (e) { /* fall back to default */ }
   }
+  const signedUrl = await getSignedVideoUrl(relPath);
+  if (signedUrl) return signedUrl;
   const base = (state.settings?.mediaBaseUrl || '').replace(/\/+$/, '');
   const encoded = relPath.split('/').map((p) => encodeURIComponent(p)).join('/');
-  return base ? `${base}/${encoded}` : `/media/${encoded}`;
+  return base ? `${base}/${encoded}` : '';
 }
 
-const state = {
-  progress: {},   // { [relPath]: { watchSec, cov, st, lastWatched } }
-  tasks: {},      // { [YYYY-MM-DD]: [{ id, title, meta, dur, durMin, videoId, relPath, done }] }
-  dailyLog: {},   // { [YYYY-MM-DD]: seconds }
-  focusLog: {},   // { [YYYY-MM-DD]: seconds }
-  focusSessions: [], // [{ start, end, phase, dur, st, track, task, note }]
-  revision: { cards: null, history: [], right: 0, total: 0 },
-  notes: null,
-  settings: { threshold: 90, switches: {} },
-  clips: {},
-};
+const state = defaultState();
+const queueDefaults = QUEUE.map((video) => ({ ...video }));
 
 let saveTimer = null;
 
@@ -73,7 +91,9 @@ export function fmtHMS(sec) {
 
 export function getMediaUrl(relPath) {
   if (!relPath) return '';
-  return '/media/' + relPath.split('/').map((p) => encodeURIComponent(p)).join('/');
+  const base = (state.settings?.mediaBaseUrl || '').replace(/\/+$/, '');
+  const encoded = relPath.split('/').map((p) => encodeURIComponent(p)).join('/');
+  return base ? `${base}/${encoded}` : '';
 }
 
 function addDaysISO(iso, delta) {
@@ -138,58 +158,198 @@ function syncRoadmaps() {
 }
 
 function persistLocal() {
+  if (!activeUserId) return;
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify(state));
-  } catch (e) { /* ignore quota */ }
+    localStorage.setItem(`sm-state-v2:${activeUserId}`, JSON.stringify(state));
+  } catch (err) {
+    window.dispatchEvent(new CustomEvent('meridian:persistence-error', {
+      detail: { message: `Local cache unavailable: ${err.message || err}` },
+    }));
+  }
 }
 
 function scheduleServerSave() {
+  if (!activeUserId || !cloudReady) return;
   persistLocal();
   clearTimeout(saveTimer);
+  const generation = persistenceGeneration;
   saveTimer = setTimeout(() => {
-    fetch('/api/state', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(state),
-    }).catch(() => { /* static mode fallback */ });
+    const snapshot = JSON.parse(JSON.stringify(state));
+    saveChain = saveChain.then(() => saveCloudState(generation, snapshot)).catch((err) => {
+      window.dispatchEvent(new CustomEvent('meridian:persistence-error', {
+        detail: { message: err.message || String(err) },
+      }));
+    });
   }, 300);
 }
 
-export async function initStore() {
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed.progress) state.progress = parsed.progress;
-      if (parsed.tasks) state.tasks = parsed.tasks;
-      if (parsed.dailyLog) state.dailyLog = parsed.dailyLog;
-      if (parsed.focusLog) state.focusLog = parsed.focusLog;
-      if (Array.isArray(parsed.focusSessions)) state.focusSessions = parsed.focusSessions;
-      if (parsed.revision) state.revision = parsed.revision;
-      if (Array.isArray(parsed.notes)) state.notes = parsed.notes;
-      if (parsed.settings) state.settings = parsed.settings;
-      if (parsed.clips) state.clips = parsed.clips;
+async function saveCloudState(generation, snapshot) {
+  if (generation !== persistenceGeneration || !activeUserId || !cloudReady) return;
+  const userId = activeUserId;
+  const client = getSupabaseClient();
+  if (remoteStateExists) {
+    const { data, error } = await client.from('user_state')
+      .update({ state: snapshot, updated_at: new Date().toISOString() })
+      .eq('user_id', userId)
+      .select('user_id')
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error('Cloud workspace row is missing; reload before making further changes.');
+  } else {
+    const { error } = await client.from('user_state').insert({ user_id: userId, state: snapshot });
+    if (error) {
+      if (error.code === '23505') {
+        throw new Error('A cloud workspace was created in another tab. Reload to protect that newer data; no data was overwritten.');
+      }
+      throw error;
     }
-  } catch (e) { /* ignore */ }
+    remoteStateExists = true;
+  }
+}
 
-  try {
-    const res = await fetch('/api/state');
-    if (res.ok) {
-      const srv = await res.json();
-      if (srv.progress && Object.keys(srv.progress).length) state.progress = srv.progress;
-      if (srv.tasks && Object.keys(srv.tasks).length) state.tasks = srv.tasks;
-      if (srv.dailyLog && Object.keys(srv.dailyLog).length) state.dailyLog = srv.dailyLog;
-      if (srv.focusLog && Object.keys(srv.focusLog).length) state.focusLog = srv.focusLog;
-      if (Array.isArray(srv.focusSessions) && srv.focusSessions.length) state.focusSessions = srv.focusSessions;
-      if (srv.revision && (srv.revision.total || srv.revision.cards)) state.revision = srv.revision;
-      if (Array.isArray(srv.notes) && srv.notes.length) state.notes = srv.notes;
-      if (srv.settings && Object.keys(srv.settings).length) state.settings = srv.settings;
-      if (srv.clips && Object.keys(srv.clips).length) state.clips = srv.clips;
-      persistLocal();
+function applySavedState(saved) {
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
+  for (const key of STATE_KEYS) {
+    const value = saved[key];
+    if (key === 'focusSessions' || key === 'notes') {
+      if (Array.isArray(value)) state[key] = value;
+    } else if (value && typeof value === 'object' && !Array.isArray(value)) {
+      state[key] = value;
     }
-  } catch (e) { /* static mode */ }
+  }
+}
 
+function readStoredState(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) {
+    throw new Error(`Could not read browser data from ${key}: ${err.message || err}`);
+  }
+}
+
+function hasMeaningfulState(saved) {
+  if (!saved || typeof saved !== 'object') return false;
+  const hasEntries = (value) => value && typeof value === 'object'
+    && !Array.isArray(value) && Object.keys(value).length > 0;
+  if (['progress', 'tasks', 'dailyLog', 'focusLog', 'clips'].some((key) => hasEntries(saved[key]))) return true;
+  if (['focusSessions', 'notes'].some((key) => Array.isArray(saved[key]) && saved[key].length > 0)) return true;
+  const revision = saved.revision;
+  if (revision && ((Array.isArray(revision.history) && revision.history.length > 0)
+    || (Array.isArray(revision.cards) && revision.cards.length > 0)
+    || Number(revision.total) > 0 || Number(revision.right) > 0)) return true;
+  const settings = saved.settings;
+  return !!(settings && (Number(settings.threshold) && Number(settings.threshold) !== 90
+    || hasEntries(settings.switches) || hasEntries(settings.numbers)
+    || settings.playbackRate || settings.mediaBaseUrl || settings.focusGuard || settings.blockedApps));
+}
+
+function restoreQueueDefaults() {
+  for (let i = 0; i < QUEUE.length; i++) {
+    const video = QUEUE[i];
+    const defaults = queueDefaults[i];
+    for (const key of Object.keys(video)) {
+      if (!(key in defaults)) delete video[key];
+    }
+    Object.assign(video, defaults);
+  }
+}
+
+export async function initStore(user, { confirmLegacyImport = async () => false } = {}) {
+  if (!user?.id) throw new Error('A confirmed Supabase user is required to load workspace state.');
+  const generation = ++persistenceGeneration;
+  const userId = user.id;
+  activeUserId = userId;
+  cloudReady = false;
+  remoteStateExists = false;
+  clearTimeout(saveTimer);
+  Object.assign(state, defaultState());
+  restoreQueueDefaults();
+
+  const client = getSupabaseClient();
+  const { data, error } = await client.from('user_state')
+    .select('state')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) throw error;
+  if (generation !== persistenceGeneration) return { imported: false, stale: true };
+
+  if (data) {
+    applySavedState(data.state);
+    remoteStateExists = true;
+  } else {
+    const accountCache = readStoredState(`sm-state-v2:${userId}`);
+    let restoredAccountCache = false;
+    if (accountCache && hasMeaningfulState(accountCache)) {
+      applySavedState(accountCache);
+      restoredAccountCache = true;
+    } else {
+      const legacy = readStoredState(LS_KEY);
+      if (hasMeaningfulState(legacy)) {
+        const keys = STATE_KEYS.filter((key) => {
+          const value = legacy[key];
+          return Array.isArray(value) ? value.length > 0 : value && typeof value === 'object' && Object.keys(value).length > 0;
+        });
+        if (await confirmLegacyImport({ keys })) {
+          if (generation !== persistenceGeneration) return { imported: false, stale: true };
+          applySavedState(legacy);
+          const { error: insertError } = await client.from('user_state')
+            .insert({ user_id: userId, state: JSON.parse(JSON.stringify(state)) });
+          if (insertError) {
+            if (insertError.code !== '23505') throw insertError;
+            const { data: winner, error: readError } = await client.from('user_state')
+              .select('state')
+              .eq('user_id', userId)
+              .maybeSingle();
+            if (readError) throw readError;
+            if (!winner) throw new Error('Cloud state changed during migration. Reload and retry.');
+            applySavedState(winner.state);
+            remoteStateExists = true;
+          } else {
+            remoteStateExists = true;
+          }
+        }
+      }
+    }
+    if (!remoteStateExists && restoredAccountCache) {
+      const { error: insertError } = await client.from('user_state')
+        .insert({ user_id: userId, state: JSON.parse(JSON.stringify(state)) });
+      if (insertError) {
+        if (insertError.code !== '23505') throw insertError;
+        const { data: winner, error: readError } = await client.from('user_state')
+          .select('state')
+          .eq('user_id', userId)
+          .maybeSingle();
+        if (readError) throw readError;
+        if (!winner) throw new Error('Cloud state changed during local recovery. Reload and retry.');
+        applySavedState(winner.state);
+      }
+      remoteStateExists = true;
+    }
+  }
+  if (generation !== persistenceGeneration) return { imported: false, stale: true };
+
+  persistLocal();
   hydrateVideos();
+  cloudReady = true;
+  return { imported: !data && remoteStateExists, stale: false };
+}
+
+export function deactivateStore() {
+  persistenceGeneration += 1;
+  clearTimeout(saveTimer);
+  activeUserId = null;
+  cloudReady = false;
+  remoteStateExists = false;
+  localDirHandle = null;
+  for (const url of blobUrlCache.values()) URL.revokeObjectURL(url);
+  blobUrlCache.clear();
+  Object.assign(state, defaultState());
+  restoreQueueDefaults();
+}
+
+export function currentUserId() {
+  return activeUserId;
 }
 
 export function getTasksForDate(dateStr) {
@@ -474,9 +634,14 @@ export function openVideoPlayer(video, { onProgress, onAddToPlan, seekSec } = {}
   // Wire video element events after dialog mounts
   requestAnimationFrame(async () => {
     const vidEl = qs('#smPlayer');
-    if (vidEl && (localDirHandle || state.settings?.mediaBaseUrl)) {
-      const resolved = await resolveMediaUrl(video.relPath);
-      if (resolved && vidEl.getAttribute('src') !== resolved) vidEl.src = resolved;
+    if (vidEl) {
+      try {
+        const resolved = await resolveMediaUrl(video.relPath);
+        if (resolved && vidEl.getAttribute('src') !== resolved) vidEl.src = resolved;
+        if (!resolved) toast('Choose a local media folder or upload this video to private storage.', 'Playback');
+      } catch (err) {
+        toast(`Video could not be loaded: ${err.message || err}`, 'Playback');
+      }
     }
     const covBar = qs('#smCovBar');
     const covVal = qs('#smCovVal');
