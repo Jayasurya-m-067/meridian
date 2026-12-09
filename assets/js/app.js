@@ -12,7 +12,6 @@ import {
   renderAuthGate,
   subscribeAuth,
 } from './auth.js';
-import { importLegacyVaultIfRequested } from './modules/vault/vault-client.js';
 
 async function boot() {
   initTheme();
@@ -48,18 +47,8 @@ async function boot() {
         return;
       }
       const confirmedId = user.id;
-      const storeResult = await initStore(user, {
-        confirmLegacyImport: async ({ keys }) => window.confirm(
-          `Import legacy browser data (${keys.join(', ')}) into this new account? ` +
-          'Shared local server data will not be imported. Existing cloud data will never be replaced.'
-        ),
-      });
+      const storeResult = await initStore(user);
       if (storeResult.stale) return;
-      if (view !== document.querySelector('#view')) return;
-      await importLegacyVaultIfRequested(async (count) => window.confirm(
-        `Import ${count} legacy browser vault note(s) into this account? ` +
-        'The shared Python vault is never imported and existing cloud notes are not replaced.'
-      ));
       if (view !== document.querySelector('#view')) return;
       initTheme();
       document.body.classList.remove('auth-gate');

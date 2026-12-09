@@ -122,14 +122,11 @@ export function render(root) {
           </p>
           <div class="setrow">
             <div class="lab">
-              <b>Data location</b>
-              <span>Where the study database and backups live.</span>
+              <b>Workspace sync</b>
+              <span>Changes sync to this verified account. The local server backup endpoint is not used for cloud workspaces.</span>
             </div>
             <div class="ctl">
-              <div class="pathfield" style="max-width:320px">
-                <div class="inp">%APPDATA%\Meridian</div>
-                <button class="btn btn-ghost btn-sm" type="button" data-backup-now>Backup now</button>
-              </div>
+              <span class="badge">Supabase</span>
             </div>
           </div>
         </section>
@@ -268,15 +265,4 @@ export function render(root) {
     }
   });
 
-  on(root, 'click', '[data-backup-now]', async () => {
-    try {
-      const res = await fetch('/api/backup', { method: 'POST' });
-      if (res.ok) {
-        const info = await res.json();
-        toast(`Backup saved to <b>${info.file}</b>`, 'Backup');
-        return;
-      }
-    } catch (e) { /* static */ }
-    toast('Backup requires server.py', 'Backup');
-  });
 }

@@ -1,0 +1,49 @@
+# Meridian deployment and Supabase setup
+
+This repository is not currently configured for a production deployment. Do not deploy until the following project-specific steps are completed and tested. No production service has been changed by this work.
+
+## 1. Configure Supabase Auth
+
+1. Create or select the intended Supabase project.
+2. Enable email/password sign-in and require email confirmation.
+3. Configure an SMTP provider suitable for production delivery.
+4. Set the signup confirmation email template to display the one-time token (`{{ .Token }}`), because Meridian submits that code with `verifyOtp({ type: 'signup' })`.
+5. Set the correct Site URL and allow-list the exact HTTPS application origin used by signup and password recovery.
+6. Test delivery, expired/incorrect OTP handling, resend and password-reset links with owner-controlled test accounts.
+
+Email delivery is not verified by this repository or by the presence of the signup form.
+
+## 2. Apply and inspect the database migration
+
+Apply `supabase/migrations/202612090001_private_workspace.sql` to the intended project using the Supabase CLI or SQL editor. Do not create duplicate tables manually. Confirm:
+
+- `user_state`, `user_vault_notes`, and `user_videos` exist with RLS enabled.
+- Policies restrict records to `auth.uid()` and verified accounts.
+- Bucket `meridian-videos` exists and is private.
+- Storage policies restrict each object to the first path segment matching the authenticated UUID.
+- No other permissive policies on `storage.objects` or these tables override the intended restrictions.
+
+The SQL is version-controlled but has not been applied or verified against a live Supabase instance.
+
+## 3. Add public browser configuration
+
+Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `assets/js/supabase-config.js` to the intended project's URL and public anon/publishable key. These values are visible to browser users and are not secrets. Never put a service-role key, SMTP password, or other privileged credential in this file or any frontend asset.
+
+The repository has no frontend build-time secret injection. Keep the public values scoped to the intended environment and review the diff before committing configuration changes.
+
+## 4. Configure static hosting
+
+- Serve the repository root over HTTPS so `index.html`, `assets/`, and `supabase-config.js` resolve consistently.
+- Configure host response headers/caching for static assets as appropriate; do not cache authenticated Supabase responses in a shared CDN cache.
+- Use the exact host origin in Supabase's Site URL and redirect allow-list.
+- The app uses hash routes, so authentication should return to the same `index.html` origin. Do not expose `server.py` as a public API.
+- `vercel.json` contains limited static-host settings; there is no verified Cloudflare project binding, Wrangler config, deployment workflow, or production host configuration in this repository.
+- The README demo link points to a separate `meridianac` deployment and does not prove that `meridian` is deployed there.
+
+No automatic deployment was performed.
+
+## 5. Verify before production use
+
+Run the full test sequence in `MERIDIAN_TEST_REPORT.md`, including two distinct verified users, cross-account negative checks, storage upload/read/delete, password recovery, and anonymous/unverified RLS checks. Inspect the browser console and responsive layouts. Record the exact project, migration revision, and results.
+
+Until these checks pass, authentication integration, email delivery, database/Storage isolation and production readiness remain **unverified**. The local Python server and its shared state/Vault APIs are development-only and must remain loopback-bound.

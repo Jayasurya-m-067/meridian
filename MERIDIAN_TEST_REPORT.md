@@ -1,0 +1,29 @@
+# Meridian test report
+
+**Scope:** authentication and account-isolation code in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
+
+## Executed checks
+
+| Check | Result | Evidence / limits |
+|---|---|---|
+| `git diff --check` | Passed | No whitespace errors in the tracked working-tree changes checked. |
+| `node --check` on changed JavaScript files | Passed | All 13 JavaScript files changed since baseline parsed successfully with Node v24.14.1. Syntax validation only; it does not execute browser modules or exercise Supabase calls. |
+| Review of Supabase config | Passed for fail-closed placeholder | `assets/js/supabase-config.js` has empty URL/key values; no secret was present. A real auth flow cannot run until configured. |
+| Navigation-to-route comparison | Passed | Board, Vault and Ask IDs are registered in `assets/js/router.js`; source comparison only. |
+| Calendar file change check | Passed | No Calendar screen/style source was modified. No visual browser regression check was performed. |
+
+## Not run
+
+- No repository test suite was available: the baseline has no package manifest or configured test runner.
+- No migration application or PostgreSQL/Supabase SQL execution.
+- No real signup, OTP delivery/verification, resend, password login, recovery email, reset, or logout.
+- No two-account test of first-time empty workspace, returning restore, cross-account reads/writes, cache separation, Vault, or video objects.
+- No RLS/storage policy enforcement test; target-project pre-existing policies are unknown.
+- No private upload, signed URL, delete, large-file playback, or expiry test.
+- No browser/console, keyboard/accessibility, or six-viewport responsive sweep (1440, 1280, 1024, 768, 390, 360 px).
+- No local Python API, media folder, or backup integration test.
+- No Cloudflare/Vercel configuration or deployment smoke test.
+
+## Required test run after external setup
+
+Create two separate owner-controlled test accounts only after configuring the intended Supabase project. Verify: (1) unverified user cannot open state; (2) signup OTP is delivered and correct code unlocks account A; (3) account A saves a unique task, note and video; (4) account B starts with empty personal state and cannot query or fetch A's records/objects even by guessing IDs/paths; (5) B's changes do not affect A; (6) logout/login restores each account; (7) password reset works; and (8) anonymous requests are denied by SQL policies. Record actual project settings and results before claiming production readiness.

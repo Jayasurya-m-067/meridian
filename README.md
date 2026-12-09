@@ -51,10 +51,13 @@ a Windows focus guard. No Flask, no FastAPI, no dependencies at all.
 **Band 03 — Render (browser, vanilla ES modules).** A hash router lazy-imports eleven screen
 modules. `store.js` owns state and persistence. This is the only band that ships to the web.
 
-> **Hosted mode.** Bands 01 and 02 are absent. The same band-03 bundle is served statically
-> from Cloudflare Workers, Vercel or GitHub Pages. `/api/state` and `/media` return 404,
-> `store.js` falls back to `localStorage`, and the app runs read-only against the last synced
-> state. That is exactly what the [live demo](https://meridianac.meridianhub.workers.dev/) is.
+> **Hosted mode.** Bands 01 and 02 are absent. The static app requires a configured Supabase
+> project and the committed database migration; until then it shows the authentication setup
+> screen and does not open a workspace. Authenticated state, Vault notes and uploaded videos
+> use the signed-in user's Supabase account. `/api/state` and `/media` are local-server
+> endpoints, not hosted persistence. See `MERIDIAN_DEPLOYMENT_GUIDE.md` before configuring a
+> host. The live demo link above points to a separate deployment and is not evidence that this
+> repository has been configured or deployed.
 
 ---
 

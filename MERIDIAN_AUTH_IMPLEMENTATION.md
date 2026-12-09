@@ -9,9 +9,9 @@ The app is static ES modules with a loopback Python server and has no existing S
 ## Target data architecture
 
 1. **Identity and verification:** Supabase Auth is the source of identity. New accounts use `signUp({ email, password })`, then `verifyOtp({ email, token, type: 'signup' })`. Existing accounts use `signInWithPassword`. Recovery uses `resetPasswordForEmail` and `updateUser`; logout uses local-scope sign-out. The app checks confirmation server-side and client-side before activating workspace state.
-2. **Workspace state:** persist the existing nine state keys as a single `user_state` row keyed by `auth.uid()`. Enable RLS and authenticated-owner-only `SELECT/INSERT/UPDATE`; deny anon and unverified users. The browser cache is keyed by auth UUID, not shared origin. Serialize writes per account and fence async loads/saves with an account generation so a late response from a previous identity cannot hydrate or overwrite the next one.
-3. **Legacy recovery:** never fetch/import the local Python `/api/state` or `study-data.json` into cloud accounts. On an account with no remote row, offer an explicit import of non-empty browser-local legacy keys only. Preserve the existing cache, write only when the remote row is still absent, and do not write an empty/default payload over remote state. Record the migration outcome per UUID.
-4. **Vault notes:** replace the hosted-mode global `meridian-vault-v1` fallback with rows in an RLS-protected per-user table. Keep Python filesystem mode for local development only and do not use it as an account backend.
+2. **Workspace state:** persist the existing nine state keys as a single `user_state` row keyed by `auth.uid()`. Enable RLS and authenticated-owner-only `SELECT/INSERT/UPDATE`; deny anon and unverified users. The browser cache is keyed by auth UUID, not shared origin. Serialize writes and fence async loads/saves with an account generation so a late response from a previous identity cannot hydrate or overwrite the next one.
+3. **Legacy recovery:** never fetch/import the local Python `/api/state` or `study-data.json` into cloud accounts. Legacy browser keys have no verified owner, so keep them untouched and do not import them into an account. Restore only a cache already keyed by the authenticated UUID, and write only when the remote row is still absent. Do not write an empty/default payload over remote state.
+4. **Vault notes:** replace the global `meridian-vault-v1` fallback with rows in an RLS-protected per-user table. The authenticated browser app uses this cloud adapter in both static and local-server modes; the old Python filesystem API remains unauthenticated local tooling and is not connected to account workspaces.
 5. **Video objects:** provision a private Supabase Storage bucket and metadata table. Store objects beneath the owner's UUID, use RLS ownership policies and short-lived signed read URLs; never persist public URLs or expose a service-role key. Keep local folder and loopback playback available where configured.
 6. **UI:** add a minimal account/auth gate and account/settings actions using the existing type, spacing, colors and responsive layout. Do not redesign Calendar or the application shell.
 7. **Deployment:** keep production deployment manual. Document the required Supabase Auth email template, redirect URLs, RLS/migration, bucket, static host variables/configuration, HTTPS and smoke tests.
@@ -35,7 +35,7 @@ The app is static ES modules with a loopback Python server and has no existing S
 
 - Refactor the existing state store to hydrate/save the authenticated user's UUID row and that UUID's local cache.
 - Fence state-switch/load/save races; avoid fallback reads from `/api/state` in cloud-auth mode.
-- Provide explicit, one-time browser-local migration only when there is no remote row; never migrate the shared server JSON file.
+- Leave unscoped legacy browser values untouched; their owner cannot be established. Never migrate the shared server JSON file.
 - Move the static-host Vault persistence to a user-owned table.
 - Add private upload/list/delete/signed-read support for owned videos and integrate playback without changing existing local media behavior.
 
@@ -59,7 +59,7 @@ The app is static ES modules with a loopback Python server and has no existing S
 - Recovery/reset and local sign-out are explicit and errors are visible.
 - Every cloud row/object/note has a UUID owner; database and storage access are enforced by RLS, not UI filters.
 - Auth account changes cannot expose stale previous-account state or race cloud writes.
-- A non-empty cloud record is never replaced with local defaults. The legacy shared Python state is never imported.
+- A non-empty cloud record is never replaced with local defaults. Neither legacy global browser state nor shared Python state is imported.
 - Browser cache keys are UUID-scoped. Empty state is only created for a genuinely absent account record.
 - Private video bucket objects cannot be read anonymously; ownership path and signed playback are enforced.
 - Existing themes, navigation and calendar typography/layout remain intact.
@@ -76,3 +76,11 @@ The implementation cannot create or configure a Supabase project from this repos
 5. Run the two-account isolation, email delivery, recovery, storage ownership and deployment smoke tests from the guide.
 
 These are explicit production blockers until performed and tested.
+
+## Implementation status
+
+The code now provides the auth gate, email/password signup and login, signup OTP entry/resend, password recovery/reset, local sign-out, UUID-scoped state/cache, account-specific theme/rail preferences, Vault table access, and private video metadata/object operations. The Python state and Vault APIs are not used by the authenticated browser persistence path. Ask requests are disabled in this client until a user-scoped backend exists; the local Python service remains loopback-only.
+
+The legacy `sm-state-v1` and `meridian-vault-v1` browser values are deliberately left in place but not imported: the old data has no authenticated owner mapping, so automatic association would risk assigning another person's data. A verified, owner-aware recovery procedure is not implemented. See the audit, security and test reports for confirmed limitations. Supabase itself is not configured in the committed workspace, so email delivery, database policies, Storage ownership, returning-account restoration and two-account isolation remain unverified.
+
+The approved Calendar design was not edited. No production service was changed or deployed.

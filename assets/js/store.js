@@ -8,7 +8,6 @@ import { dialog, toast } from './chrome.js';
 import { getSupabaseClient } from './auth.js';
 import { getSignedVideoUrl } from './video-storage.js';
 
-const LS_KEY = 'sm-state-v1';
 let localDirHandle = null;
 const blobUrlCache = new Map();
 const STATE_KEYS = [
@@ -255,7 +254,7 @@ function restoreQueueDefaults() {
   }
 }
 
-export async function initStore(user, { confirmLegacyImport = async () => false } = {}) {
+export async function initStore(user) {
   if (!user?.id) throw new Error('A confirmed Supabase user is required to load workspace state.');
   const generation = ++persistenceGeneration;
   const userId = user.id;
@@ -279,39 +278,8 @@ export async function initStore(user, { confirmLegacyImport = async () => false 
     remoteStateExists = true;
   } else {
     const accountCache = readStoredState(`sm-state-v2:${userId}`);
-    let restoredAccountCache = false;
     if (accountCache && hasMeaningfulState(accountCache)) {
       applySavedState(accountCache);
-      restoredAccountCache = true;
-    } else {
-      const legacy = readStoredState(LS_KEY);
-      if (hasMeaningfulState(legacy)) {
-        const keys = STATE_KEYS.filter((key) => {
-          const value = legacy[key];
-          return Array.isArray(value) ? value.length > 0 : value && typeof value === 'object' && Object.keys(value).length > 0;
-        });
-        if (await confirmLegacyImport({ keys })) {
-          if (generation !== persistenceGeneration) return { imported: false, stale: true };
-          applySavedState(legacy);
-          const { error: insertError } = await client.from('user_state')
-            .insert({ user_id: userId, state: JSON.parse(JSON.stringify(state)) });
-          if (insertError) {
-            if (insertError.code !== '23505') throw insertError;
-            const { data: winner, error: readError } = await client.from('user_state')
-              .select('state')
-              .eq('user_id', userId)
-              .maybeSingle();
-            if (readError) throw readError;
-            if (!winner) throw new Error('Cloud state changed during migration. Reload and retry.');
-            applySavedState(winner.state);
-            remoteStateExists = true;
-          } else {
-            remoteStateExists = true;
-          }
-        }
-      }
-    }
-    if (!remoteStateExists && restoredAccountCache) {
       const { error: insertError } = await client.from('user_state')
         .insert({ user_id: userId, state: JSON.parse(JSON.stringify(state)) });
       if (insertError) {
@@ -332,7 +300,7 @@ export async function initStore(user, { confirmLegacyImport = async () => false 
   persistLocal();
   hydrateVideos();
   cloudReady = true;
-  return { imported: !data && remoteStateExists, stale: false };
+  return { imported: false, stale: false };
 }
 
 export function deactivateStore() {

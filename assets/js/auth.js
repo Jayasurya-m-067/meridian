@@ -114,7 +114,7 @@ function drawAuthGate() {
       </form>
       <div class="auth-links">
         <button type="button" data-auth-mode="forgot">Forgot password?</button>
-        <button type="button" data-auth-mode="signup">Create account</button>
+        <button type="button" data-auth-mode="signup">Sign up</button>
       </div>
     `;
   } else if (gateMode === 'signup') {
