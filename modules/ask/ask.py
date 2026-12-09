@@ -220,29 +220,37 @@ def _signature() -> str:
     return "|".join(sorted(parts))
 
 
-def build_index(force: bool = False) -> list[Chunk]:
-    """Chunk the vault. Rebuilt only when a file changes."""
-    sig = _signature()
-    if not force and _CACHE["sig"] == sig:
-        return _CACHE["chunks"]
-
+def _make_index(notes: list[dict[str, Any]]) -> tuple[list[Chunk], dict[str, int], float]:
     chunks: list[Chunk] = []
-    for n in vault.list_notes("lessons"):
-        chunks.extend(_chunk_lesson(n, len(chunks)))
-    for n in vault.list_notes("notes"):
-        chunks.extend(_chunk_note(n, len(chunks)))
+    for note in notes:
+        if note.get("kind") == "lessons":
+            chunks.extend(_chunk_lesson(note, len(chunks)))
+        elif note.get("kind") == "notes":
+            chunks.extend(_chunk_note(note, len(chunks)))
 
     df: dict[str, int] = {}
     for c in chunks:
         c.tokens = _tokenize(c.text)
         for t in set(c.tokens):
             df[t] = df.get(t, 0) + 1
+    avgdl = (sum(len(c.tokens) for c in chunks) / len(chunks)) if chunks else 0.0
+    return chunks, df, avgdl
+
+
+def build_index(force: bool = False) -> list[Chunk]:
+    """Chunk the local vault. Rebuilt only when a file changes."""
+    sig = _signature()
+    if not force and _CACHE["sig"] == sig:
+        return _CACHE["chunks"]
+
+    notes = vault.list_notes("lessons") + vault.list_notes("notes")
+    chunks, df, avgdl = _make_index(notes)
 
     _CACHE.update({
         "sig": sig,
         "chunks": chunks,
         "df": df,
-        "avgdl": (sum(len(c.tokens) for c in chunks) / len(chunks)) if chunks else 0.0,
+        "avgdl": avgdl,
     })
     return chunks
 
@@ -251,16 +259,20 @@ def build_index(force: bool = False) -> list[Chunk]:
 # BM25 retrieval
 # --------------------------------------------------------------------------
 
-def retrieve(query: str, k: int = TOP_K) -> list[tuple[Chunk, float]]:
-    chunks = build_index()
+def _retrieve_from_index(
+    query: str,
+    k: int,
+    chunks: list[Chunk],
+    df: dict[str, int],
+    average_length: float,
+) -> list[tuple[Chunk, float]]:
     if not chunks:
         return []
     q = _tokenize(query)
     if not q:
         return []
 
-    df = _CACHE["df"]
-    avgdl = _CACHE["avgdl"] or 1.0
+    avgdl = average_length or 1.0
     N = len(chunks)
     k1, b = 1.5, 0.75
 
@@ -283,6 +295,11 @@ def retrieve(query: str, k: int = TOP_K) -> list[tuple[Chunk, float]]:
 
     scored.sort(key=lambda x: -x[1])
     return scored[:k]
+
+
+def retrieve(query: str, k: int = TOP_K) -> list[tuple[Chunk, float]]:
+    chunks = build_index()
+    return _retrieve_from_index(query, k, chunks, _CACHE["df"], _CACHE["avgdl"])
 
 
 # Words that carry no topical signal. A query made only of these is not a
@@ -322,7 +339,12 @@ def coverage(query: str, chunk: Chunk) -> float:
     return sum(1 for t in terms if t in have) / len(terms)
 
 
-def is_grounded(query: str, hits: list[tuple[Chunk, float]]) -> tuple[bool, float]:
+def _is_grounded(
+    query: str,
+    hits: list[tuple[Chunk, float]],
+    df: dict[str, int],
+    chunk_count: int,
+) -> tuple[bool, float]:
     """Decide whether the material can answer this at all."""
     if not hits:
         return False, 0.0
@@ -331,14 +353,17 @@ def is_grounded(query: str, hits: list[tuple[Chunk, float]]) -> tuple[bool, floa
         return False, 0.0
     best = max(coverage(query, c) for c, _ in hits)
     # A single distinctive term is enough only if it is rare in the corpus.
-    df = _CACHE["df"]
-    N = max(len(_CACHE["chunks"]), 1)
+    N = max(chunk_count, 1)
     rare_hit = any(
         t in set(hits[0][0].tokens) and df.get(t, 0) / N < 0.02
         for t in terms
     )
     ok = best >= MIN_COVERAGE or (rare_hit and best >= 0.34)
     return ok, best
+
+
+def is_grounded(query: str, hits: list[tuple[Chunk, float]]) -> tuple[bool, float]:
+    return _is_grounded(query, hits, _CACHE["df"], len(_CACHE["chunks"]))
 
 
 # --------------------------------------------------------------------------
@@ -437,13 +462,25 @@ def _local_answer(question: str, sources: list[Chunk]) -> str:
     return "\n".join(lines) if lines else f"{sources[0].text.strip()[:240]} [1]"
 
 
-def ask(question: str, k: int = TOP_K) -> dict[str, Any]:
+def ask(
+    question: str,
+    k: int = TOP_K,
+    notes: list[dict[str, Any]] | None = None,
+    use_llm: bool = True,
+) -> dict[str, Any]:
     question = (question or "").strip()
     if not question:
         return {"ok": False, "error": "Ask a question first."}
 
-    hits = retrieve(question, k)
-    grounded, cov = is_grounded(question, hits)
+    if notes is None:
+        hits = retrieve(question, k)
+        df = _CACHE["df"]
+        chunk_count = len(_CACHE["chunks"])
+    else:
+        chunks, df, average_length = _make_index(notes)
+        hits = _retrieve_from_index(question, k, chunks, df, average_length)
+        chunk_count = len(chunks)
+    grounded, cov = _is_grounded(question, hits, df, chunk_count)
     if not grounded:
         return {
             "ok": True,
@@ -466,12 +503,15 @@ def ask(question: str, k: int = TOP_K) -> dict[str, Any]:
         blocks.append(f"[{idx}] ({where})\n{c.text.strip()}")
     context = "\n\n".join(blocks)
 
-    try:
-        raw = _llm([
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": f"SOURCES\n\n{context}\n\nQUESTION\n{question}"},
-        ])
-    except RuntimeError:
+    if use_llm:
+        try:
+            raw = _llm([
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": f"SOURCES\n\n{context}\n\nQUESTION\n{question}"},
+            ])
+        except RuntimeError:
+            raw = _local_answer(question, sources)
+    else:
         raw = _local_answer(question, sources)
 
     if raw.startswith("NOT_FOUND"):
@@ -525,8 +565,14 @@ Rules:
 - No cloze syntax, no markdown, no commentary outside the JSON."""
 
 
-def flashcards(path: str, count: int = 6) -> dict[str, Any]:
-    note = vault.read_note(path)
+def flashcards(
+    path: str,
+    count: int = 6,
+    note: dict[str, Any] | None = None,
+    use_llm: bool = True,
+) -> dict[str, Any]:
+    if note is None:
+        note = vault.read_note(path)
     if not note:
         return {"ok": False, "error": "Lesson not found"}
 
@@ -544,13 +590,18 @@ def flashcards(path: str, count: int = 6) -> dict[str, Any]:
     step = max(1, len(stamped) // 24)
     sample = "\n".join(f"@{hms(s)} {t}" for s, t in stamped[::step][:24])
 
-    try:
-        raw = _llm([
-            {"role": "system", "content": CARD_SYSTEM},
-            {"role": "user", "content": f"LESSON: {note['title']}\n\nTRANSCRIPT SAMPLE\n{sample}\n\nWrite {count} cards."},
-        ], max_tokens=900, temperature=0.2)
-        cards = _parse_json_array(raw)
-    except RuntimeError:
+    if use_llm:
+        try:
+            raw = _llm([
+                {"role": "system", "content": CARD_SYSTEM},
+                {"role": "user", "content": f"LESSON: {note['title']}\n\nTRANSCRIPT SAMPLE\n{sample}\n\nWrite {count} cards."},
+            ], max_tokens=900, temperature=0.2)
+            cards = _parse_json_array(raw)
+        except RuntimeError:
+            cards = []
+    else:
+        cards = []
+    if not cards:
         cards = [
             {
                 "q": f"What key point is covered in {note['title']} at @{hms(s)}?",
@@ -576,6 +627,7 @@ def flashcards(path: str, count: int = 6) -> dict[str, Any]:
         out.append({
             "q": q, "a": a,
             "ts": ts if ts in real else "",
+            "ts_sec": _sec(ts) if ts in real else 0,
             "ts_valid": ts in real,
             "lesson": note["title"],
             "path": path,
@@ -603,13 +655,19 @@ Rules:
 - No preamble, no closing remarks."""
 
 
-def study_guide(paths: list[str], title: str = "Study guide") -> dict[str, Any]:
+def study_guide(
+    paths: list[str],
+    title: str = "Study guide",
+    notes: list[dict[str, Any]] | None = None,
+    use_llm: bool = True,
+) -> dict[str, Any]:
     if not paths:
         return {"ok": False, "error": "Select at least one lesson."}
 
+    notes_by_path = {note.get("path"): note for note in notes or []} if notes is not None else {}
     sources: list[Chunk] = []
     for p in paths[:12]:
-        note = vault.read_note(p)
+        note = notes_by_path.get(p) if notes is not None else vault.read_note(p)
         if not note:
             continue
         chunks = _chunk_lesson(note, len(sources))
@@ -625,12 +683,17 @@ def study_guide(paths: list[str], title: str = "Study guide") -> dict[str, Any]:
         where = f"{c.lesson} @ {hms(c.start_sec)}" if c.kind == "lesson" else f"note: {c.lesson}"
         blocks.append(f"[{idx}] ({where})\n{c.text.strip()[:1200]}")
 
-    try:
-        raw = _llm([
-            {"role": "system", "content": GUIDE_SYSTEM},
-            {"role": "user", "content": f"TITLE: {title}\n\nSOURCES\n\n" + "\n\n".join(blocks)},
-        ], max_tokens=1400, temperature=0.2)
-    except RuntimeError:
+    if use_llm:
+        try:
+            raw = _llm([
+                {"role": "system", "content": GUIDE_SYSTEM},
+                {"role": "user", "content": f"TITLE: {title}\n\nSOURCES\n\n" + "\n\n".join(blocks)},
+            ], max_tokens=1400, temperature=0.2)
+        except RuntimeError:
+            raw = ""
+    else:
+        raw = ""
+    if not raw:
         bullets = "\n".join(
             f"- **{c.lesson}**: {c.text.strip().splitlines()[0][:180]} [{i}]"
             for i, c in enumerate(sources, 1)
@@ -667,14 +730,22 @@ def _parse_json_array(raw: str) -> list[Any]:
         return []
 
 
-def status() -> dict[str, Any]:
-    chunks = build_index()
+def status(notes: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    if notes is None:
+        chunks = build_index()
+        lesson_count = len(vault.list_notes("lessons"))
+        note_count = len(vault.list_notes("notes"))
+    else:
+        chunks, _, _ = _make_index(notes)
+        lesson_count = sum(note.get("kind") == "lessons" for note in notes)
+        note_count = sum(note.get("kind") == "notes" for note in notes)
     return {
         "configured": True,
         "model": LLM_MODEL if LLM_KEY else "local-extractive (offline)",
+        "ai_configured": bool(LLM_KEY),
         "base": LLM_BASE if LLM_KEY else "local",
         "chunks": len(chunks),
-        "lessons": len(vault.list_notes("lessons")),
-        "notes": len(vault.list_notes("notes")),
+        "lessons": lesson_count,
+        "notes": note_count,
         "min_coverage": MIN_COVERAGE,
     }

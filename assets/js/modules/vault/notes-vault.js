@@ -19,7 +19,7 @@ import { toast, dialog } from '../../chrome.js';
 import { renderMarkdown, stripMarkdown } from './markdown.js';
 import {
   listNotes, readNote, saveNote, deleteNote, ensureDaily, appendDaily,
-  exportVaultZip, vaultStats, currentMode, detectMode,
+  exportVaultZip, vaultStats, detectMode,
 } from './vault-client.js';
 
 const state = {
@@ -72,7 +72,7 @@ function readerHTML() {
     return String(empty(
       'note',
       'No note open',
-      'Notes are plain .md files in vault/notes. Pick one on the left, or start a new one — it lands on disk immediately.',
+      'Your private Markdown notes are stored in this account. Pick one on the left, or start a new one.',
       html`<button class="btn btn-primary btn-sm" type="button" data-new>New note</button>`
     ));
   }
@@ -144,7 +144,7 @@ export async function render(root) {
     <div class="page">
       ${pagehead(
         'Notes',
-        'Plain Markdown files in a vault folder. [[Wikilinks]] between notes and lessons, backlinks computed live, exportable as a zip.',
+        'Private Markdown notes in your account. [[Wikilinks]] between notes and lessons, backlinks computed live, exportable as a zip.',
         html`
           <button class="btn btn-ghost" type="button" data-daily>${icon('calendar', 14)}<span>Today</span></button>
           <button class="btn btn-ghost" type="button" data-export>${icon('download', 14)}<span>Export .zip</span></button>
@@ -163,7 +163,7 @@ export async function render(root) {
           <input type="search" id="vaultSearch" placeholder="Search titles, tags and body…" aria-label="Search notes">
         </div>
         <span class="vault-mode" title="Where notes are stored">
-          ${currentMode() === 'server' ? 'vault/ on disk' : 'browser storage'}
+          Private cloud vault
         </span>
       </div>
 
@@ -317,7 +317,7 @@ export async function render(root) {
   on(root, 'click', '[data-new]', () => {
     dialog({
       title: 'New note',
-      sub: 'Saved as a .md file in vault/notes. Use [[Title]] to link, @MM:SS for timestamps.',
+      sub: 'Saved in your private account vault. Use [[Title]] to link, @MM:SS for timestamps.',
       body: String(html`
         <div class="formrow"><label for="vTitle">Title</label>
           <input id="vTitle" placeholder="What did you learn?" autofocus></div>

@@ -2,10 +2,11 @@
 
 # Meridian
 
-**A local-first study instrument for people working through a long video syllabus.**
+**A private study workspace for people working through a long video syllabus.**
 
 It indexes your lesson library, tracks what you actually watched, schedules recall cards
-from the same index, and keeps a focus log — all in one JSON file on your own disk.
+from the same index, and keeps a focus log. Personal workspace data syncs to the signed-in
+Supabase account; local media and indexing tools remain on your device.
 
 [**Live demo →**](https://meridianac.meridianhub.workers.dev/) · [Architecture](#architecture) · [Run it](#run-it) · [State model](#state-model)
 
@@ -33,8 +34,9 @@ Meridian closes that loop with three things a playlist cannot do:
 
 ## Architecture
 
-One codebase, two deployment modes, no build step. The Python layer indexes and serves;
-the browser layer renders. Nothing is compiled, bundled or transpiled.
+One codebase, a static browser app and optional local Python utilities, with no build step.
+The browser renders the application; Supabase owns authenticated personal data. Nothing is
+compiled, bundled or transpiled.
 
 ![Architecture](docs/architecture.png)
 
@@ -44,24 +46,32 @@ filenames, and emits `videos.generated.js`. `generate_study_bank.py` then builds
 and phase notes from that same index. Both write plain ES modules, so the browser imports
 them with no loader.
 
-**Band 02 — Serve (local, Python stdlib).** `server.py` is a threaded `http.server` with six
-endpoints: read state, merge state, stream media with byte-range support, re-scan, backup, and
-a Windows focus guard. No Flask, no FastAPI, no dependencies at all.
+**Band 02 — Local utilities (Python stdlib).** `server.py` serves local media and legacy
+development utilities. Its state, Vault filesystem, backup, rescan, and focus-guard endpoints
+are shared local APIs and must remain loopback-only. Ask endpoints separately validate the
+signed-in Supabase token and read the user's Vault rows through RLS. No Flask or FastAPI is used.
 
-**Band 03 — Render (browser, vanilla ES modules).** A hash router lazy-imports eleven screen
+**Band 03 — Render (browser, vanilla ES modules).** A hash router lazy-imports fourteen screen
 modules. `store.js` owns state and persistence. This is the only band that ships to the web.
 
-> **Hosted mode.** Bands 01 and 02 are absent. The same band-03 bundle is served statically
-> from Cloudflare Workers, Vercel or GitHub Pages. `/api/state` and `/media` return 404,
-> `store.js` falls back to `localStorage`, and the app runs read-only against the last synced
-> state. That is exactly what the [live demo](https://meridianac.meridianhub.workers.dev/) is.
+> **Hosted mode.** Local indexing and Python endpoints are absent. The app requires a
+> configured Supabase project and the committed database migration; until then it shows the
+> authentication setup screen and does not open a workspace. Authenticated state, Vault notes
+> and uploaded videos use the signed-in user's Supabase account. This branch includes a
+> same-origin Cloudflare Worker Ask API, but it has not been deployed or tested against live
+> accounts. `/api/state` and `/media` remain local-server endpoints, not hosted persistence.
+> See `MERIDIAN_DEPLOYMENT_GUIDE.md`. The live
+> demo link above points to a separate deployment and is not evidence that this repository has
+> been configured or deployed.
 
 ---
 
 ## The study loop
 
-Every screen writes into one state object and reads derived values back out of it. There is
-no second source of truth and nothing is stored twice.
+Screens read and write a per-account state object and derive their summaries from it. Supabase
+stores personal progress, tasks, activity logs, revision state, settings and clips in the
+owner's `user_state` row; Vault notes and uploaded video metadata use separate owner-scoped
+tables. Shared curriculum metadata is not personal account data.
 
 ![The study loop](docs/study-loop.png)
 
@@ -70,21 +80,24 @@ delta to `dailyLog[today]`. A focus block calls `recordFocusSession()`, which ap
 `focusSessions` and adds to `focusLog[today]`. Overview, Analytics and Reports never store
 anything — they call `getWeeklyTrend()` and `getHeatmap84()` and render what comes back.
 
-That is why the heatmap, the trend chart and the streak can never disagree with each other:
-they are three views of the same two dictionaries.
+That is why the heatmap, the trend chart and the streak derive from the same account-scoped logs.
 
 ---
 
 ## State model
 
-The whole application is one JSON object, `study-data.json`, written atomically
-(`tmp` → `replace`) so a crash mid-write cannot corrupt it.
+The authenticated application stores its personal state in the Supabase `user_state` row,
+secured by row-level security and keyed by the authenticated UUID. The optional local Python
+server retains a legacy `study-data.json` for local utilities; it is not the cloud workspace
+and is never auto-imported because ownership cannot be established.
 
-![State model](docs/state-model.png)
+![Legacy local-server state model](docs/state-model.png)
 
-Nine keys, all merged on load rather than overwritten: a key present on the server wins, a key
-that exists only in `localStorage` is kept. That is what lets the app survive both a cleared
-browser and a fresh clone of the repo.
+The diagram is from the local legacy implementation; it is not the hosted account schema.
+
+The account state contains progress, tasks, daily and focus logs, focus sessions, revision,
+notes, settings and clips. Browser cache is UUID-scoped. Legacy origin-wide browser data and
+the shared local file are left untouched rather than silently assigned to an account.
 
 ---
 
@@ -92,7 +105,7 @@ browser and a fresh clone of the repo.
 
 ![Screens](docs/screens.png)
 
-Eleven routes. Every one opens with the same **ledger strip** — a single hairline-bounded row
+Fourteen routes. Every one opens with the same **ledger strip** — a single hairline-bounded row
 of inline stats, no boxes, no fills, one hero figure in serif — and the same page head. The
 only thing that changes is what sits underneath.
 
@@ -107,15 +120,19 @@ only thing that changes is what sits underneath.
 | **Revision** | 125 cards in four buckets, answer → grade → next |
 | **Analytics** | Trend, 12-week heatmap, per-track coverage |
 | **Calendar** | Month grid with study / task / revision markers, day ledger |
-| **Reports** | Date range, per-day rows, CSV export |
-| **Settings** | Media roots, completion threshold, playback rate, backup |
+| **Reports** | Daily playback totals, date range, seven-day activity, CSV export |
+| **Board** | Filterable table view over queue data |
+| **Vault** | Private Markdown notes, lessons and daily entries |
+| **Ask** | Retrieval-grounded responses from private Vault data; local server required |
+| **Settings** | Account, playback, progress, focus and AI spending controls |
 
 ---
 
 ## Run it
 
-**Requirements:** Python 3.9+ and a Chromium-based browser. Nothing else — no `pip install`,
-no `npm install`.
+**Requirements:** a configured Supabase project, the applied migration, and a Chromium-based
+browser. Run the optional Python server for local media and Ask support. No `pip install` or
+`npm install` is required.
 
 ```bash
 git clone https://github.com/Jayasurya-m-067/meridian.git
@@ -161,7 +178,7 @@ Filenames are parsed for an optional leading number and an optional `[YYYY-MM-DD
 `.webm` and `.m4v` are indexed; `.xlsx`, `.pbix`, `.csv`, `.md`, `.pdf` and `.zip` are picked
 up as attached resources.
 
-Then re-index without restarting:
+Then re-index local media without restarting:
 
 ```bash
 curl -X POST http://127.0.0.1:8099/api/rescan
@@ -169,9 +186,13 @@ curl -X POST http://127.0.0.1:8099/api/rescan
 
 ### Deploy the hosted version
 
-The repo is already static-hostable. Push it and point any static host at the root:
+Authenticated production use requires Supabase configuration and the migration. This branch
+includes `worker.js` and `wrangler.jsonc` for a new Cloudflare Worker named `meridian`; it does
+not replace the separate live `meridianac` Worker. Configure the Worker variables/secrets and
+run `npx wrangler deploy` only after account-isolation checks. Do not expose `server.py` publicly.
 
-- **Cloudflare Workers / Pages** — connect the repo, no build command, output directory `/`
+- **Cloudflare Workers** — use the committed Wrangler configuration; Ask routes run in `worker.js`
+- **Cloudflare Pages / Vercel / GitHub Pages** — static assets only; no compatible hosted Ask backend is configured
 - **Vercel** — `vercel.json` is included; `cleanUrls` is on and `/assets/*` is cached for an hour
 - **GitHub Pages** — `.nojekyll` is included so `assets/` is served as-is
 
@@ -181,17 +202,28 @@ The repo is already static-hostable. Push it and point any static host at the ro
 
 ## API
 
-Six endpoints, all on `127.0.0.1:8099`. There is no auth because there is no network exposure —
-the server binds to loopback only.
+Local utility endpoints bind to `127.0.0.1:8099` and are not generally authenticated. Keep the
+server loopback-only. Ask routes require a Supabase bearer token, verify the user, and read that
+user's private notes through RLS.
 
 | Method | Path | Body | Returns |
 |---|---|---|---|
 | `GET` | `/api/state` | — | the full state object |
 | `POST` | `/api/state` | partial state | `{ ok: true }` — merges 9 known keys |
 | `GET` | `/media/<relPath>` | — | the file, with `Range` support and `206` responses |
+
+The Cloudflare Worker also implements authenticated `/api/ask/status`, `/api/ask/query`,
+`/api/ask/flashcards`, and `/api/ask/guide` routes. It validates the Supabase session and
+uses the caller's token for RLS-scoped Vault reads. Configure `MERIDIAN_LLM_KEY` only as a
+server-side Worker secret; the provider key is never part of browser assets. AI calls have a
+10-per-minute per-user Cloudflare rate limit per location; configure provider billing limits too.
 | `POST` | `/api/rescan` | — | `{ ok, count, hours }` |
 | `POST` | `/api/backup` | — | `{ ok, file }` — timestamped copy in `backups/` |
 | `POST` | `/api/focus-guard` | `{ apps: [...] }` | `{ ok, closed }` — Windows only |
+| `GET` | `/api/ask/status` | Supabase bearer token | Private-note index status |
+| `POST` | `/api/ask/query` | `{ question, k? }` + bearer token | Grounded answer with citations |
+| `POST` | `/api/ask/flashcards` | `{ path, count? }` + bearer token | Cards from an owned lesson |
+| `POST` | `/api/ask/guide` | `{ paths[], title? }` + bearer token | Guide from owned lessons |
 
 `/media` resolves the requested path against `MEDIA_ROOT` and rejects anything that escapes it,
 so a crafted `../` cannot read outside your library.
@@ -232,7 +264,7 @@ date, which is what makes columns actually align.
 ```
 meridian/
 ├── index.html                  app shell — rail, topbar, #view mount
-├── server.py                   stdlib HTTP server: state, media, rescan, backup
+├── server.py                   local HTTP server: media and development utilities
 ├── scan_videos.py              media indexer → videos.generated.js
 ├── generate_study_bank.py      card + note generator → study_bank.generated.js
 ├── launch.pyw                  Windows launcher (detached, no console)
@@ -245,19 +277,23 @@ meridian/
 │   │   ├── base.css            reset, type roles, app frame, reduced-motion
 │   │   ├── chrome.css          sidebar + topbar
 │   │   ├── components.css      ledger, rows, table, chips, pills, buttons, empty, toast
-│   │   └── screens.css         per-screen layout, all 11
+│   │   └── screens.css         per-screen layout
 │   ├── js/
 │   │   ├── app.js              boot
-│   │   ├── router.js           hash router, 11 lazy routes
+│   │   ├── router.js           hash router, 14 lazy routes
 │   │   ├── chrome.js           rail, topbar, theme, toast, dialog
 │   │   ├── ui.js               html`` template, 39 icons, formatters, ledger/pagehead/empty
-│   │   ├── store.js            state, persistence, media playback
-│   │   ├── data.js             the only file with values in it
+│   │   ├── auth.js             Supabase auth gate and account identity
+│   │   ├── store.js            account state, persistence, media playback
+│   │   ├── data.js             shared curriculum and UI data
 │   │   ├── videos.generated.js     ← generated
 │   │   ├── study_bank.generated.js ← generated
-│   │   └── screens/            11 screen modules
+│   │   ├── modules/            Board, Vault and Ask features
+│   │   └── screens/            screen modules
 │   ├── tokens.json             W3C design-token format
 │   └── tailwind.config.js      drop-in Tailwind v3 config
+├── supabase/migrations/        account schema, RLS and private storage
+├── modules/ask/                authenticated local Ask service and retrieval
 └── docs/                       diagrams and screenshots for this README
 ```
 
@@ -289,15 +325,19 @@ single hero figure gives each screen a clear first read.
 
 ## Known limitations
 
-- **`data.js` ships demo values.** The heatmap's older weeks are seeded heavier than real logs
-  so the full five-step ramp is visible. Swap for real daily totals.
-- **The folder picker and VLC handoff are stubs** that show a toast. They need a native bridge.
-- **Notes search is client-side** over the loaded notes, not indexed.
+- **Auth and isolation still need real-account verification.** OTP delivery, password recovery,
+  authenticated RLS and cross-account denial have not all been tested.
+- **The local folder picker is session-only.** Browser access must be granted again after reload.
+- **Ask defaults to local-only mode** to avoid AI provider charges. AI-assisted mode is an opt-in;
+  retrieved excerpts are sent to the configured provider.
 - **`/api/focus-guard` is Windows-only** — it shells out to `taskkill`.
-- **No sync between machines.** State lives in one `study-data.json`; copy it or use the backup
-  endpoint. There is no server-side account model by design.
-- **Verified in headless Chromium only** at 1440px and 390px. Real-device rendering and
-  screen-reader output have not been tested.
+- **Local state, filesystem Vault, backup and scanner APIs are development-only** and shared;
+  never expose `server.py` publicly. Settings can prepare a JSON export of account workspace
+  state, Vault notes and video metadata; restore/import and media bytes are not included.
+- **Hosted Ask is implemented in the Cloudflare Worker but not deployed or live-tested.**
+  Other static hosts still need their own authenticated backend.
+- **Responsive/accessibility review is incomplete.** The six requested viewport sizes, keyboard
+  flows and screen-reader output have not been fully verified.
 
 ---
 

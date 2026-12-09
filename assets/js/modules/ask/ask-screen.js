@@ -12,7 +12,9 @@
 import { html, raw, icon, pagehead, btn, empty, on, qs, qsa } from '../../ui.js';
 import { toast } from '../../chrome.js';
 import { renderMarkdown } from '../vault/markdown.js';
-import { listNotes, saveNote, currentMode, detectMode } from '../vault/vault-client.js';
+import { listNotes, saveNote, detectMode } from '../vault/vault-client.js';
+import { getAccessToken } from '../../auth.js';
+import { getSettingsState } from '../../store.js';
 
 const state = {
   q: '',
@@ -22,6 +24,7 @@ const state = {
   status: null,
   mode: 'ask',        // ask | cards | guide
   lessons: [],
+  notes: [],
   picked: new Set(),
   cards: null,
   guide: null,
@@ -115,7 +118,7 @@ function cardsHTML() {
           <div class="fc-a">${c.a}</div>
           <div class="fc-m">
             ${c.ts_valid
-              ? html`<button type="button" class="md-ts" data-cite="${c.path}" data-sec="0">@${c.ts}</button>`
+              ? html`<button type="button" class="md-ts" data-cite="${c.path}" data-sec="${c.ts_sec}">@${c.ts}</button>`
               : html`<span class="fc-bad">no timestamp</span>`}
           </div>
         </div>
@@ -151,24 +154,62 @@ function guideHTML() {
 
 export async function render(root) {
   await detectMode();
-  state.lessons = await listNotes('lessons');
+  state.q = '';
+  state.busy = false;
+  state.result = null;
+  state.error = null;
+  state.cards = null;
+  state.guide = null;
+  state.picked.clear();
+  [state.lessons, state.notes] = await Promise.all([
+    listNotes('lessons'),
+    listNotes('notes'),
+  ]);
 
-  let status = { configured: false, chunks: 0, lessons: state.lessons.length };
-  try {
-    const res = await fetch('/api/ask/status');
-    if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
-      status = await res.json();
+  async function askRequest(url, payload = null) {
+    const token = await getAccessToken();
+    if (!token) throw new Error('Your session expired. Sign in again.');
+    const response = await fetch(url, {
+      method: payload ? 'POST' : 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(payload ? { 'Content-Type': 'application/json' } : {}),
+      },
+      ...(payload ? { body: JSON.stringify(payload) } : {}),
+    });
+    let data;
+    try {
+      data = await response.json();
+    } catch (err) {
+      throw new Error('Ask is not available on this host. Its authenticated Python service is not running.');
     }
-  } catch (e) { /* static host */ }
+    if (!response.ok) throw new Error(data.error || `Ask request failed (${response.status}).`);
+    return data;
+  }
+
+  const status = {
+    configured: false,
+    ai_configured: false,
+    chunks: 0,
+    lessons: state.lessons.length,
+    reason: 'Ask service is unavailable on this host.',
+  };
+  try {
+    Object.assign(status, await askRequest('/api/ask/status'));
+  } catch (err) {
+    status.reason = err.message || status.reason;
+  }
   state.status = status;
 
   const hasTranscripts = state.lessons.some((l) => /^@\d{1,2}:\d{2}/m.test(l.body || ''));
+  const hasNotes = state.notes.length > 0;
+  const aiMode = getSettingsState().askAiMode === 'ai' ? 'ai' : 'local';
 
   root.innerHTML = String(html`
     <div class="page">
       ${pagehead(
         'Ask',
-        'Answers drawn only from your lessons and notes. Every claim carries a lesson and a timestamp.',
+        'Answers drawn only from your Vault lessons and notes. Citations link to their source.',
         html`
           <div class="seg" role="group" aria-label="Mode">
             <button type="button" data-mode="ask" aria-pressed="${String(state.mode === 'ask')}">Ask</button>
@@ -180,18 +221,43 @@ export async function render(root) {
 
       ${!status.configured ? html`
         <div class="ask-note warn">
-          <div class="an-h">${icon('gear', 14)}<b>No model key on the server</b></div>
-          <p>Retrieval works and will show you the exact passages, but answers need a key.
-             Set <code>MERIDIAN_LLM_KEY</code> in the server environment — it is read server-side only
-             and never sent to the browser.</p>
+          <div class="an-h">${icon('gear', 14)}<b>Private Ask is unavailable</b></div>
+          <p>${status.reason}</p>
         </div>
       ` : ''}
 
-      ${!hasTranscripts ? html`
+      ${status.configured && aiMode === 'ai' && !status.ai_configured ? html`
+        <div class="ask-note warn">
+          <div class="an-h">${icon('gear', 14)}<b>AI provider is not configured</b></div>
+          <p>Ask can return a local extractive answer, but model-generated answers, flashcards and study guides require the server-side <code>MERIDIAN_LLM_KEY</code>.</p>
+        </div>
+      ` : ''}
+      ${status.configured && aiMode === 'local' ? html`
         <div class="ask-note">
-          <div class="an-h">${icon('video', 14)}<b>No timestamped transcripts yet</b></div>
-          <p>Citations point at a lesson and a second, so the agent needs transcripts.
-             Run <code>python modules/ask/ingest.py --dir transcripts/</code> to add them.</p>
+          <p>Local-only mode is active. Ask will not call an AI provider or incur model usage charges.</p>
+        </div>
+      ` : ''}
+      ${status.configured && aiMode === 'ai' && status.ai_configured ? html`
+        <div class="ask-note">
+          <p>For model-generated responses, retrieved excerpts from your private notes are sent to the server's configured AI provider.</p>
+        </div>
+      ` : ''}
+      ${status.note_limit_reached ? html`
+        <div class="ask-note warn">
+          <p>Ask reached its 500-note limit and may not include older Vault items.</p>
+        </div>
+      ` : ''}
+
+      ${!hasTranscripts && !hasNotes ? html`
+        <div class="ask-note">
+          <div class="an-h">${icon('video', 14)}<b>No lessons or notes to search</b></div>
+          <p>Add private notes or timestamped lesson transcripts to your Vault first.</p>
+        </div>
+      ` : ''}
+      ${!hasTranscripts && hasNotes ? html`
+        <div class="ask-note">
+          <div class="an-h">${icon('note', 14)}<b>Searching your notes</b></div>
+          <p>Lesson timestamp citations become available when your Vault includes timestamped transcripts.</p>
         </div>
       ` : ''}
 
@@ -299,22 +365,9 @@ export async function render(root) {
     state.error = null;
     paint();
     try {
-      const res = await fetch('/api/ask/query', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question }),
-      });
-      const ct = res.headers.get('content-type') || '';
-      if (!ct.includes('json')) throw new Error('The agent needs the Python server. Static hosting has no model access.');
-      const data = await res.json();
-      if (!data.ok) {
-        state.error = data.error || 'The agent could not answer.';
-        state.errorHint = data.hint || '';
-      } else {
-        state.result = data;
-      }
+      state.result = await askRequest('/api/ask/query', { question, ai_mode: aiMode });
     } catch (err) {
-      state.error = err.message;
+      state.error = err.message || 'Ask request failed.';
     } finally {
       state.busy = false;
       paint();
@@ -327,6 +380,7 @@ export async function render(root) {
     state.mode = b.dataset.mode;
     state.cards = null;
     state.guide = null;
+    state.picked.clear();
     qsa('[data-mode]', root).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     paint();
   });
@@ -358,18 +412,18 @@ export async function render(root) {
   });
 
   on(root, 'click', '[data-gen-cards]', async () => {
+    if (!status.configured) {
+      state.cards = { ok: false, error: status.reason };
+      paint();
+      return;
+    }
     const path = [...state.picked][0];
     if (!path) { toast('Pick a lesson first', 'Flashcards'); return; }
     state.busy = true; paint();
     try {
-      const res = await fetch('/api/ask/flashcards', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ path, count: 6 }),
-      });
-      state.cards = await res.json();
+      state.cards = await askRequest('/api/ask/flashcards', { path, count: 6, ai_mode: aiMode });
     } catch (err) {
-      state.cards = { ok: false, error: 'The agent needs the Python server.' };
+      state.cards = { ok: false, error: err.message || 'Flashcard generation failed.' };
     } finally {
       state.busy = false; paint();
     }
@@ -389,17 +443,21 @@ export async function render(root) {
   });
 
   on(root, 'click', '[data-gen-guide]', async () => {
+    if (!status.configured) {
+      state.guide = { ok: false, error: status.reason };
+      paint();
+      return;
+    }
     if (!state.picked.size) { toast('Pick at least one lesson', 'Guide'); return; }
     state.busy = true; paint();
     try {
-      const res = await fetch('/api/ask/guide', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ paths: [...state.picked], title: 'Study guide' }),
+      state.guide = await askRequest('/api/ask/guide', {
+        paths: [...state.picked],
+        title: 'Study guide',
+        ai_mode: aiMode,
       });
-      state.guide = await res.json();
     } catch (err) {
-      state.guide = { ok: false, error: 'The agent needs the Python server.' };
+      state.guide = { ok: false, error: err.message || 'Study guide generation failed.' };
     } finally {
       state.busy = false; paint();
     }

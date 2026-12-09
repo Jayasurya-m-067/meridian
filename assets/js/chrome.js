@@ -4,11 +4,19 @@
 
 import { NAV, USER, FOCUS } from './data.js';
 import { html, raw, icon, esc, mount, qs, on, fmtClock } from './ui.js';
+import { getCurrentUser } from './auth.js';
+
+function scopedPreferenceKey(key) {
+  const user = getCurrentUser();
+  return user ? `${key}:${user.id}` : key;
+}
 
 /* ---------------- SIDEBAR ---------------- */
-export function renderRail() {
+export function renderRail(account = null) {
   const rail = qs('#rail');
-  try { if (localStorage.getItem('sm-rail') === 'mini') rail.classList.add('mini'); } catch (e) { /* noop */ }
+  const displayName = account?.email || USER.name;
+  const initials = account?.email ? account.email.slice(0, 2).toUpperCase() : USER.initials;
+  try { if (localStorage.getItem(scopedPreferenceKey('sm-rail')) === 'mini') rail.classList.add('mini'); } catch (e) { /* private mode */ }
   mount(rail, html`
     <div class="brand">
       <div class="mark" aria-hidden="true">M</div>
@@ -28,10 +36,10 @@ export function renderRail() {
     </nav>
 
     <div class="foot">
-      <div class="usermenu" role="button" tabindex="0" aria-label="Account menu">
-        <div class="av" aria-hidden="true">${USER.initials}</div>
-        <div class="who"><b>${USER.name}</b><span>${USER.plan}</span></div>
-      </div>
+      <a class="usermenu" href="#/settings" aria-label="Account settings for ${displayName}">
+        <div class="av" aria-hidden="true">${initials}</div>
+        <div class="who"><b>${displayName}</b><span>Account settings</span></div>
+      </a>
     </div>
   `);
 }
@@ -79,7 +87,7 @@ export function currentTheme() {
 
 export function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
-  try { localStorage.setItem(KEY, t); } catch (e) { /* private mode */ }
+  try { localStorage.setItem(scopedPreferenceKey(KEY), t); } catch (e) { /* private mode */ }
   syncThemeIcon();
 }
 
@@ -94,8 +102,7 @@ function syncThemeIcon() {
 
 export function initTheme() {
   let t = 'light';
-  try { t = localStorage.getItem(KEY) || 'light'; } catch (e) { /* noop */ }
-  if (!localStorage) t = 'light';
+  try { t = localStorage.getItem(scopedPreferenceKey(KEY)) || 'light'; } catch (e) { /* private mode */ }
   document.documentElement.setAttribute('data-theme', t);
 }
 
@@ -177,7 +184,7 @@ export function wireChrome() {
       rail.classList.toggle('open');
     } else {
       const mini = rail.classList.toggle('mini');
-      try { localStorage.setItem('sm-rail', mini ? 'mini' : 'full'); } catch (e) { /* noop */ }
+      try { localStorage.setItem(scopedPreferenceKey('sm-rail'), mini ? 'mini' : 'full'); } catch (e) { /* private mode */ }
     }
   });
 

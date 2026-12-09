@@ -5,7 +5,7 @@
 import { QUEUE, RESOURCES } from '../data.js';
 import { html, icon, ledger, pagehead, btn, pill, on, qs, qsa } from '../ui.js';
 import { toast } from '../chrome.js';
-import { openVideoPlayer, getMediaUrl } from '../store.js';
+import { openVideoPlayer, resolveMediaUrl } from '../store.js';
 
 const state = { track: 'all', status: 'all', q: '' };
 
@@ -92,7 +92,7 @@ function rowsHTML() {
                 </td>
                 <td class="num num">${r.ext}</td>
                 <td class="num num">${r.sizeKB} KB</td>
-                <td><a class="btn btn-quiet btn-sm" href="${getMediaUrl(r.relPath)}" target="_blank" download="${r.name}">Open</a></td>
+                <td><button class="btn btn-quiet btn-sm" type="button" data-resource="${r.id}">Open</button></td>
               </tr>
             `)}
           </tbody>
@@ -253,6 +253,21 @@ export function render(root) {
     const target = inProg[0] || QUEUE[0];
     if (!target) return toast('No videos indexed yet', 'Study Queue');
     openVideoPlayer(target, { onProgress: refreshAll });
+  });
+
+  on(root, 'click', '[data-resource]', async (e, button) => {
+    const resource = RESOURCES.find((item) => String(item.id) === button.dataset.resource);
+    if (!resource) return;
+    try {
+      const url = await resolveMediaUrl(resource.relPath);
+      if (!url) {
+        toast('Choose a local media folder or upload this resource to private storage.', 'Resources');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      toast(`Resource could not be opened: ${err.message || err}`, 'Resources');
+    }
   });
 
   on(root, 'click', '[data-rescan]', async () => {

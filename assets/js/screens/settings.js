@@ -5,7 +5,21 @@
 import { SETTINGS } from '../data.js';
 import { html, pagehead, btn, on, qs } from '../ui.js';
 import { toast } from '../chrome.js';
-import { getSettingsState, saveSettingsState, pickLocalMediaFolder } from '../store.js';
+import {
+  getSettingsState,
+  getWorkspaceSnapshot,
+  saveSettingsState,
+  pickLocalMediaFolder,
+} from '../store.js';
+import { getCurrentUser, getVerifiedUser, signOut } from '../auth.js';
+import { exportAllVaultNotes } from '../modules/vault/vault-cloud.js';
+import { createWorkspaceExport } from '../workspace-export.js';
+import {
+  deletePrivateVideo,
+  getSignedVideoById,
+  listPrivateVideos,
+  uploadPrivateVideo,
+} from '../video-storage.js';
 
 function rowHTML(row, gi, ri, saved) {
   const id = `s-${gi}-${ri}`;
@@ -20,18 +34,23 @@ function rowHTML(row, gi, ri, saved) {
       </div>
     `;
   } else if (row.type === 'switch') {
-    const isOn = saved.switches && key in saved.switches ? saved.switches[key] : !!row.on;
+    const isOn = row.setting === 'focusGuard'
+      ? !!saved.focusGuard
+      : saved.switches && key in saved.switches ? saved.switches[key] : !!row.on;
     ctl = html`
       <button class="switch" type="button" role="switch" aria-checked="${String(isOn)}"
               aria-labelledby="${id}-l" data-switch="${key}"></button>
     `;
   } else if (row.type === 'number') {
-    const val = row.label === 'Completion threshold'
+    const val = row.setting === 'threshold'
       ? (saved.threshold || row.value)
-      : (saved.numbers && key in saved.numbers ? saved.numbers[key] : row.value);
+      : row.setting === 'playbackRate'
+        ? (saved.playbackRate || row.value)
+        : (saved.numbers && key in saved.numbers ? saved.numbers[key] : row.value);
     ctl = html`
       <div class="numfield">
-        <input type="number" value="${val}" aria-labelledby="${id}-l" data-num="${key}">
+        <input type="number" value="${val}" min="${row.min}" max="${row.max}" step="${row.step}"
+               aria-labelledby="${id}-l" data-num="${key}">
         <span>${row.unit}</span>
       </div>
     `;
@@ -50,11 +69,12 @@ function rowHTML(row, gi, ri, saved) {
 
 export function render(root) {
   const saved = getSettingsState();
+  const account = getCurrentUser();
   root.innerHTML = String(html`
     <div class="page">
       ${pagehead(
         'Settings',
-        'Directories, thresholds and the focus rules that hold you to them.',
+        'Personal playback, progress and focus preferences.',
         html`${btn('Save all', { rank: 'primary', data: 'data-save-all' })}`
       )}
 
@@ -76,21 +96,85 @@ export function render(root) {
         `)}
 
         <section class="setgroup">
+          <div class="gh"><h2>AI spending controls</h2><span class="badge">Cost control</span></div>
+          <p class="gd">Local-only mode uses your private notes without calling a model provider. AI-assisted mode sends retrieved excerpts to the configured server-side provider and may incur usage charges.</p>
+          <div class="setrow">
+            <div class="lab"><b>Ask mode</b><span>Local-only is the default. Change this only when you want model-generated responses.</span></div>
+            <div class="ctl">
+              <select id="askAiMode" class="select" data-ai-mode aria-label="Ask AI spending mode">
+                <option value="local" ${saved.askAiMode === 'ai' ? '' : 'selected'}>Local-only · no provider calls</option>
+                <option value="ai" ${saved.askAiMode === 'ai' ? 'selected' : ''}>AI-assisted · provider usage may cost</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="setgroup">
+          <div class="gh"><h2>Local media</h2><span class="badge">This device</span></div>
+          <p class="gd">Choose a local video folder for playback. Browser access is temporary and must be granted again after reloading the page; files are not uploaded.</p>
+          <div class="setrow">
+            <div class="lab"><b>Video folder</b><span id="localMediaStatus">No folder selected for this page session.</span></div>
+            <div class="ctl">
+              <button class="btn btn-ghost btn-sm" type="button" data-browse-local>Choose folder…</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="setgroup">
+          <div class="gh"><h2>Account</h2><span class="badge">Verified</span></div>
+          <p class="gd">Your workspace is private to this verified account and stored under its Supabase user ID.</p>
+          <div class="setrow">
+            <div class="lab"><b>Signed in</b><span>${account?.email || 'Verified account'}</span></div>
+            <div class="ctl">
+              <button class="btn btn-ghost btn-sm" type="button" data-signout>Sign out</button>
+            </div>
+          </div>
+          <div class="setrow">
+            <div class="lab">
+              <b>Export account data</b>
+              <span>Prepare a JSON copy of workspace state, private Vault notes and video metadata. Video files themselves are not included.</span>
+            </div>
+            <div class="ctl">
+              <button class="btn btn-ghost btn-sm" type="button" data-prepare-export>Prepare export</button>
+              <a class="btn btn-ghost btn-sm" id="workspaceExportDownload" hidden download="meridian-workspace.json">Download JSON</a>
+            </div>
+          </div>
+          <p id="workspaceExportStatus" class="gd" aria-live="polite"></p>
+          <div class="setrow">
+            <div class="lab"><b>Private videos</b><span>Uploaded files are stored in the private account bucket. Maximum 2 GiB per file.</span></div>
+            <div class="ctl"><span id="cloudVideoCount" class="muted">Loading…</span></div>
+          </div>
+          <form id="cloudVideoUpload" class="cloud-video-form">
+            <div class="formrow">
+              <label for="cloudVideoFile">Video file</label>
+              <input id="cloudVideoFile" name="file" type="file" accept="video/*" required>
+            </div>
+            <div class="formrow">
+              <label for="cloudVideoTitle">Title</label>
+              <input id="cloudVideoTitle" name="title" type="text" maxlength="160" placeholder="Optional display title">
+            </div>
+            <div class="formrow">
+              <label for="cloudVideoPath">Course path</label>
+              <input id="cloudVideoPath" name="relPath" type="text" maxlength="500" placeholder="Optional indexed relative path">
+            </div>
+            <button class="btn btn-primary" type="submit">Upload private video</button>
+          </form>
+          <div id="cloudVideoList" class="cloud-video-list" aria-live="polite">Loading private videos…</div>
+        </section>
+
+        <section class="setgroup">
           <div class="gh"><h2>About</h2></div>
           <p class="gd">
-            Meridian 2.0.0 · local-first. All study data stays on this machine;
-            nothing is uploaded. Backups are written to the configured root.
+            Meridian · account-based workspace. Study data syncs to your private Supabase account;
+            local media remains on this device unless you upload it.
           </p>
           <div class="setrow">
             <div class="lab">
-              <b>Data location</b>
-              <span>Where the study database and backups live.</span>
+              <b>Workspace sync</b>
+              <span>Changes sync to this verified account. The local server backup endpoint is not used for cloud workspaces.</span>
             </div>
             <div class="ctl">
-              <div class="pathfield" style="max-width:320px">
-                <div class="inp">%APPDATA%\Meridian</div>
-                <button class="btn btn-ghost btn-sm" type="button" data-backup-now>Backup now</button>
-              </div>
+              <span class="badge">Supabase</span>
             </div>
           </div>
         </section>
@@ -103,26 +187,46 @@ export function render(root) {
     b.setAttribute('aria-checked', String(next));
     const key = b.dataset.switch;
     const [gi, ri] = key.split('-').map(Number);
-    if (!saved.switches) saved.switches = {};
-    saved.switches[key] = next;
+    const row = SETTINGS[gi].rows[ri];
+    if (row.setting === 'focusGuard') {
+      saved.focusGuard = next;
+    } else {
+      if (!saved.switches) saved.switches = {};
+      saved.switches[key] = next;
+    }
     saveSettingsState();
-    toast(`${SETTINGS[gi].rows[ri].label} <b>${next ? 'on' : 'off'}</b>`, 'Settings');
+    toast(`${row.label} <b>${next ? 'on' : 'off'}</b>`, 'Settings');
   });
 
   root.addEventListener('change', (e) => {
+    const aiModeInput = e.target.closest('[data-ai-mode]');
+    if (aiModeInput) {
+      saved.askAiMode = aiModeInput.value === 'ai' ? 'ai' : 'local';
+      saveSettingsState();
+      toast(`Ask mode set to <b>${saved.askAiMode === 'ai' ? 'AI-assisted' : 'local-only'}</b>`, 'Settings');
+      return;
+    }
+
     const numInp = e.target.closest('[data-num]');
     if (!numInp) return;
     const key = numInp.dataset.num;
     const [gi, ri] = key.split('-').map(Number);
-    const val = Number(numInp.value);
-    if (SETTINGS[gi].rows[ri].label === 'Completion threshold') {
-      saved.threshold = Math.max(10, Math.min(100, val || 90));
+    const row = SETTINGS[gi].rows[ri];
+    const entered = Number(numInp.value);
+    const val = Number.isFinite(entered)
+      ? Math.max(row.min, Math.min(row.max, entered))
+      : row.value;
+    numInp.value = String(val);
+    if (row.setting === 'threshold') {
+      saved.threshold = val;
+    } else if (row.setting === 'playbackRate') {
+      saved.playbackRate = val;
     } else {
       if (!saved.numbers) saved.numbers = {};
       saved.numbers[key] = val;
     }
     saveSettingsState();
-    toast(`${SETTINGS[gi].rows[ri].label} saved`, 'Settings');
+    toast(`${row.label} saved`, 'Settings');
   });
 
   on(root, 'click', '[data-save-all]', () => {
@@ -130,36 +234,154 @@ export function render(root) {
     toast('All settings saved', 'Settings');
   });
 
-  on(root, 'click', '[data-scan-now]', async () => {
+  on(root, 'click', '[data-signout]', async () => {
     try {
-      const res = await fetch('/api/rescan', { method: 'POST' });
-      if (res.ok) {
-        const info = await res.json();
-        toast(`Scanned <b>${info.count} videos</b> (${info.hours} h)`, 'Settings');
-        return;
-      }
-    } catch (e) { /* static */ }
-    toast('Rescan requires server.py', 'Settings');
-  });
-
-  on(root, 'click', '[data-browse]', async () => {
-    try {
-      const name = await pickLocalMediaFolder();
-      toast(`Connected local folder <b>${name}</b> for browser playback`, 'Settings');
+      await signOut();
     } catch (err) {
-      toast(err.name === 'AbortError' ? 'Folder selection cancelled' : 'Media root is M:\\projecto1 on localhost (or pick folder in Chrome/Edge on HTTPS)', 'Settings');
+      toast(`Sign out failed: ${err.message || err}`, 'Account');
     }
   });
 
-  on(root, 'click', '[data-backup-now]', async () => {
+  let exportUrl = null;
+  on(root, 'click', '[data-prepare-export]', async (e, button) => {
+    const status = qs('#workspaceExportStatus', root);
+    const download = qs('#workspaceExportDownload', root);
+    button.disabled = true;
+    status.textContent = 'Preparing your account export…';
+    download.hidden = true;
+
     try {
-      const res = await fetch('/api/backup', { method: 'POST' });
-      if (res.ok) {
-        const info = await res.json();
-        toast(`Backup saved to <b>${info.file}</b>`, 'Backup');
-        return;
+      const { user, verified } = await getVerifiedUser();
+      if (!user || !verified) throw new Error('Sign in with a verified account before exporting.');
+      const snapshot = getWorkspaceSnapshot();
+      if (snapshot.userId !== user.id) throw new Error('The active workspace does not match the signed-in account.');
+
+      const [vaultNotes, videos] = await Promise.all([
+        exportAllVaultNotes(user.id),
+        listPrivateVideos(),
+      ]);
+      const current = await getVerifiedUser();
+      if (!current.user || !current.verified || current.user.id !== user.id
+        || getWorkspaceSnapshot().userId !== user.id) {
+        throw new Error('The signed-in account changed during export. Please try again.');
       }
-    } catch (e) { /* static */ }
-    toast('Backup requires server.py', 'Backup');
+
+      const payload = createWorkspaceExport({
+        account: user,
+        state: snapshot.state,
+        vaultNotes,
+        videos,
+      });
+      if (exportUrl) URL.revokeObjectURL(exportUrl);
+      exportUrl = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {
+        type: 'application/json',
+      }));
+      const day = new Date().toISOString().slice(0, 10);
+      download.href = exportUrl;
+      download.download = `meridian-workspace-${day}.json`;
+      download.hidden = false;
+      status.textContent = 'Export prepared. Choose Download JSON to save it to this device.';
+      toast('Account export prepared', 'Account');
+    } catch (err) {
+      status.textContent = `Export failed: ${err.message || err}`;
+      toast(`Export failed: ${err.message || err}`, 'Account');
+    } finally {
+      button.disabled = false;
+    }
   });
+
+  on(root, 'click', '#workspaceExportDownload', () => {
+    const url = exportUrl;
+    if (!url) return;
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      if (exportUrl === url) {
+        exportUrl = null;
+        const download = qs('#workspaceExportDownload', root);
+        if (download) download.hidden = true;
+      }
+    }, 1000);
+  });
+
+  const videoList = qs('#cloudVideoList', root);
+  const videoCount = qs('#cloudVideoCount', root);
+  async function refreshPrivateVideos() {
+    try {
+      const videos = await listPrivateVideos();
+      videoCount.textContent = `${videos.length} file${videos.length === 1 ? '' : 's'}`;
+      videoList.innerHTML = videos.length ? String(html`
+        <div class="rows">
+          ${videos.map((video) => html`
+            <div class="row cloud-video-row">
+              <div class="body">
+                <div class="t">${video.title}</div>
+                <div class="m">${video.original_name}${video.rel_path ? ` · ${video.rel_path}` : ''} · ${(video.size_bytes / 1048576).toFixed(1)} MB</div>
+              </div>
+              <div class="r">
+                <button class="btn btn-quiet btn-sm" type="button" data-video-open="${video.id}">Open</button>
+                <button class="btn btn-quiet btn-sm" type="button" data-video-delete="${video.id}">Delete</button>
+              </div>
+            </div>
+          `)}
+        </div>
+      `) : 'No private videos uploaded yet.';
+    } catch (err) {
+      videoCount.textContent = 'Unavailable';
+      videoList.textContent = `Could not load private videos: ${err.message || err}`;
+    }
+  }
+
+  on(root, 'submit', '#cloudVideoUpload', async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const file = qs('#cloudVideoFile', form).files[0];
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
+    try {
+      await uploadPrivateVideo(file, {
+        title: qs('#cloudVideoTitle', form).value,
+        relPath: qs('#cloudVideoPath', form).value,
+      });
+      form.reset();
+      toast('Video uploaded to your private account storage', 'Storage');
+      await refreshPrivateVideos();
+    } catch (err) {
+      toast(`Video upload failed: ${err.message || err}`, 'Storage');
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  on(root, 'click', '[data-video-open]', async (event, button) => {
+    try {
+      const url = await getSignedVideoById(button.dataset.videoOpen);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      toast(`Video could not be opened: ${err.message || err}`, 'Storage');
+    }
+  });
+
+  on(root, 'click', '[data-video-delete]', async (event, button) => {
+    if (!window.confirm('Delete this private video and its cloud object?')) return;
+    try {
+      await deletePrivateVideo(button.dataset.videoDelete);
+      toast('Private video deleted', 'Storage');
+      await refreshPrivateVideos();
+    } catch (err) {
+      toast(`Video deletion failed: ${err.message || err}`, 'Storage');
+    }
+  });
+  refreshPrivateVideos();
+
+  on(root, 'click', '[data-browse-local]', async () => {
+    try {
+      const name = await pickLocalMediaFolder();
+      qs('#localMediaStatus', root).textContent = `Selected: ${name} (until this page is reloaded).`;
+      toast(`Selected local folder <b>${name}</b> for browser playback`, 'Settings');
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      toast(err.message || 'Local folder selection is unavailable in this browser.', 'Settings');
+    }
+  });
+
 }

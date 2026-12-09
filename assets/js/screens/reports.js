@@ -6,10 +6,18 @@ import { html, icon, pagehead, sechead, btn, on, qs } from '../ui.js';
 import { toast } from '../chrome.js';
 import { fmtHMS, getAllDailyLog, todayISO } from '../store.js';
 
-let filterFrom = '2026-12-09';
-let filterTo = '2027-01-09';
+function shiftDate(iso, days) {
+  const [year, month, day] = iso.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  date.setDate(date.getDate() + days);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
 
-function spark(bars) {
+let filterTo = todayISO();
+let filterFrom = shiftDate(filterTo, -30);
+
+function spark(date, daily) {
+  const bars = Array.from({ length: 7 }, (_, index) => daily[shiftDate(date, index - 6)] || 0);
   const max = Math.max(...bars, 1);
   return html`
     <div class="spark" aria-hidden="true">
@@ -27,8 +35,6 @@ export function render(root) {
       date,
       time: fmtHMS(sec),
       hours: (sec / 3600).toFixed(2),
-      sessions: 1,
-      spark: [Math.round(sec / 60)],
     }));
   const totalSec = rows.reduce((s, r) => s + (daily[r.date] || 0), 0);
   const r = {
@@ -45,19 +51,14 @@ export function render(root) {
     <div class="page">
       ${pagehead(
         'Reports',
-        'Playback history and the audit trail behind every number.',
+        'Daily playback totals recorded in your private workspace.',
         html`${btn('Export PDF', { rank: 'ghost', icon: 'download', data: 'data-pdf' })}`
       )}
 
       <div class="report-builder">
         <div class="fld">
-          <label for="rtype">Report</label>
-          <select id="rtype" class="select" style="height:30px">
-            <option>Daily study report</option>
-            <option>Session detail</option>
-            <option>Coverage audit</option>
-            <option>Migration log</option>
-          </select>
+          <label>Report</label>
+          <span class="badge">Daily playback</span>
         </div>
         <div class="fld">
           <label for="rfrom">From</label>
@@ -92,8 +93,8 @@ export function render(root) {
           <div class="v">${r.summary.hours}<u> h</u></div>
         </div>
         <div class="m">
-          <div class="k">Sessions</div>
-          <div class="v">${r.rows.length}</div>
+          <div class="k">Recorded days</div>
+          <div class="v">${r.summary.days}</div>
         </div>
       </div>
 
@@ -107,8 +108,7 @@ export function render(root) {
                 <th scope="col">Date</th>
                 <th scope="col" class="num">Study time</th>
                 <th scope="col" class="num">Hours</th>
-                <th scope="col" class="num">Sessions</th>
-                <th scope="col">Distribution</th>
+                <th scope="col">7-day activity</th>
                 <th scope="col"><span class="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -118,8 +118,7 @@ export function render(root) {
                   <td class="t num" style="font-size:var(--t-ui)">${row.date}</td>
                   <td class="num num">${row.time}</td>
                   <td class="num num">${row.hours}</td>
-                  <td class="num num">${row.sessions}</td>
-                  <td>${spark(row.spark)}</td>
+                  <td>${spark(row.date, daily)}</td>
                   <td style="text-align:right">
                     <span class="row-act">${icon('arrowright', 13)}</span>
                   </td>
@@ -129,16 +128,21 @@ export function render(root) {
           </table>
         </div>
         <p style="font-size:var(--t-xs);color:var(--faint);margin-top:var(--s3);line-height:1.6;max-width:70ch">
-          Only two days in this range have recorded playback. Days with no sessions are omitted rather than
-          shown as zero rows — the range header states the window, so the absence is legible.
+          Days without recorded playback are omitted. Each activity mark shows the seven-day playback pattern ending on that date.
         </p>
       </section>
     </div>
   `);
 
   on(root, 'click', '[data-gen]', () => {
-    filterFrom = qs('#rfrom', root).value || filterFrom;
-    filterTo = qs('#rto', root).value || filterTo;
+    const from = qs('#rfrom', root).value || filterFrom;
+    const to = qs('#rto', root).value || filterTo;
+    if (from > to) {
+      toast('Start date must be on or before end date', 'Reports');
+      return;
+    }
+    filterFrom = from;
+    filterTo = to;
     render(root);
     toast('Report regenerated for the selected range', 'Reports');
   });
@@ -152,7 +156,7 @@ export function render(root) {
   });
 
   on(root, 'click', '[data-csv]', () => {
-    const csvLines = ['Date,StudyTime,Hours,Sessions', ...r.rows.map((row) => `${row.date},${row.time},${row.hours},${row.sessions}`)];
+    const csvLines = ['Date,StudyTime,Hours', ...r.rows.map((row) => `${row.date},${row.time},${row.hours}`)];
     const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

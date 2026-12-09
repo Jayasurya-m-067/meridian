@@ -282,39 +282,36 @@ export const REPORTS = {
 /* ---------------- SETTINGS ---------------- */
 export const SETTINGS = [
   {
-    id: 'dirs',
-    title: 'Study video directories',
-    badge: 'ML + DA',
-    desc: 'Two separate roots, one per track. Multi-format scanning — mp4, mkv, mov, webm.',
-    rows: [
-      { type: 'path', label: 'Machine-Learning root', hint: 'D:\\Study\\ML', value: 'D:\\Study\\ML', set: true },
-      { type: 'path', label: 'Data-Analyst root', hint: 'Select Data-Analyst video folder…', value: '', set: false },
-      { type: 'switch', label: 'Auto-scan on launch', hint: 'Re-index both roots when the app starts.', on: true },
-      { type: 'number', label: 'Scan interval', hint: 'Hours between background re-scans.', value: 24, unit: 'hrs' },
-    ],
-    actions: [{ label: 'Save directories', primary: true }, { label: 'Scan now', primary: false }],
-  },
-  {
-    id: 'prefs',
-    title: 'Preferences',
+    id: 'playback',
+    title: 'Playback and progress',
     badge: '',
-    desc: 'Sensible defaults are already in place — VLC on localhost 8089, 90% completion threshold, daily backups.',
+    desc: 'Personal playback preferences sync with your account.',
     rows: [
-      { type: 'switch', label: 'Show day summary on close', hint: 'A short report of today before the window closes.', on: false },
-      { type: 'switch', label: 'Strict focus mode', hint: 'Blocks the app during a running focus block.', on: true },
-      { type: 'switch', label: 'Daily backup', hint: 'Writes study_monitor_auto_{date} to the backup root.', on: true },
-      { type: 'number', label: 'Completion threshold', hint: 'Watched coverage needed to mark a video complete.', value: 90, unit: '%' },
+      {
+        type: 'number', setting: 'threshold', label: 'Completion threshold',
+        hint: 'Watched coverage needed to mark a video complete.',
+        value: 90, unit: '%', min: 10, max: 100, step: 1,
+      },
+      {
+        type: 'number', setting: 'playbackRate', label: 'Playback rate',
+        hint: 'Default speed for video playback.',
+        value: 1, unit: '×', min: 0.25, max: 2, step: 0.25,
+      },
     ],
     actions: [],
   },
   {
-    id: 'advanced',
-    title: 'Advanced',
+    id: 'focus',
+    title: 'Focus',
     badge: '',
-    desc: 'VLC executable path, backup retention, DPAPI credential bindings and the focus whitelist.',
+    desc: 'Track tab changes during focus sessions. Local process blocking is available only with the local Python server.',
     rows: [
-      { type: 'switch', label: 'Allow focus whitelist', hint: 'Only whitelisted processes may run during a focus block.', on: false },
+      {
+        type: 'switch', setting: 'focusGuard', label: 'Track focus distractions',
+        hint: 'Count tab switches while a focus block is running.',
+        on: false,
+      },
     ],
-    actions: [{ label: 'Show advanced settings', primary: false }],
+    actions: [],
   },
 ];
