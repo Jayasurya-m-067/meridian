@@ -13,7 +13,8 @@
 | Calendar file change check | Passed | No Calendar screen/style source was modified. No visual browser regression check was performed. |
 | Supabase Auth settings (read-only) | Passed | `GET /auth/v1/settings` returned HTTP 200; email sign-in is enabled and email confirmation is required for the configured project. This does not verify actual SMTP delivery. |
 | Authenticated workspace tables, anonymous access (read-only) | Passed for anonymous denial | Requests to `user_state`, `user_vault_notes`, and `user_videos` each returned HTTP 401 / PostgreSQL `42501 permission denied`. This demonstrates anonymous access is blocked; it does not verify owner access or RLS behavior for signed-in accounts. An earlier check returned `PGRST205`; a later check found the tables. |
-| `meridian-videos` Storage bucket | Not verified | Anonymous bucket lookup returned `NoSuchBucket`; object listing returned an empty result. Public responses do not prove the bucket's existence/privacy configuration. Inspect it in Supabase Dashboard. |
+| Table RLS flags and policies | Passed for configuration presence | User-provided SQL Editor output shows `relrowsecurity = true` for all three workspace tables and the expected owner-only policies. This verifies configuration presence, not cross-account enforcement with authenticated users. |
+| `meridian-videos` Storage bucket | Passed for configuration presence | User-provided SQL Editor output shows the bucket exists with `public = false` and a 2 GiB limit. Owner-scoped read/upload/update/delete policies are present. No authenticated upload or cross-account download test was run. Existing `meridian-media` policies explicitly target a different bucket. |
 
 ## Not run
 

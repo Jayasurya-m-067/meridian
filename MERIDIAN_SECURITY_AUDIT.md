@@ -18,9 +18,9 @@ The security review of the implemented changes found **no confirmed exploitable 
 
 ## Security-critical unverified assumptions and limits
 
-1. **Live verification is partial.** A read-only Auth settings request returned HTTP 200 with email enabled and confirmation required. REST requests to all three workspace tables returned 401/42501 (permission denied to anon), which confirms anonymous access is blocked but does not prove authenticated owner policies work.
-2. **Storage bucket/policies remain unverified.** Anonymous bucket lookup reports `NoSuchBucket`, while object listing returns an empty result; public-key responses do not establish whether the private bucket and its policies are correctly configured. Inspect the bucket and policies through the project dashboard.
-3. **Existing Storage policies may be permissive.** The migration creates owner policies for `meridian-videos` but cannot prove that the target project's other `storage.objects` policies do not grant broader access. Review all existing policies and remove any that conflict before relying on isolation.
+1. **Live verification is partial.** A read-only Auth settings request returned HTTP 200 with email enabled and confirmation required. REST requests to all three workspace tables returned 401/42501 (permission denied to anon), confirming anonymous access is blocked. User-provided SQL Editor output shows RLS enabled and the expected owner-only policies; cross-account enforcement is not yet demonstrated.
+2. **Storage configuration is present.** User-provided SQL Editor output shows `meridian-videos` exists, is private, and has owner-scoped read/upload/update/delete policies. Authenticated upload and cross-account download behavior remain untested.
+3. **Other Storage policies remain a consideration.** The displayed existing `meridian-media` policies explicitly target a different bucket and do not match `meridian-videos`. Review any additional broad policies before relying on isolation.
 4. **Python APIs are unauthenticated.** `server.py` and `modules/vault/vault_api.py` rely on `server.py` binding to `127.0.0.1`. Never expose this server or proxy it publicly without adding authentication and owner-scoped storage.
 5. **Legacy data ownership is unknown.** Old `sm-state-v1` and `meridian-vault-v1` data is not imported. It remains in browser storage, but no verified account-mapping/recovery workflow exists.
 6. **Account separation is not proven.** No real two-account test was run. Authenticated owner behavior requires testing as two distinct verified users.

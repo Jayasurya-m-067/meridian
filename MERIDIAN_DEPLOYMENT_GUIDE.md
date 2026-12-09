@@ -23,7 +23,7 @@ Apply `supabase/migrations/202612090001_private_workspace.sql` to the intended p
 - Storage policies restrict each object to the first path segment matching the authenticated UUID.
 - No other permissive policies on `storage.objects` or these tables override the intended restrictions.
 
-The SQL is version-controlled. Current public REST checks find the three workspace tables and deny anonymous access, but do not verify authenticated RLS policies or the `meridian-videos` bucket. Confirm the full migration state and Storage policy configuration in the Supabase dashboard before using accounts.
+The SQL is version-controlled. REST checks find the three workspace tables and deny anonymous access. The user also confirmed in SQL Editor that RLS is enabled, expected owner policies exist, and `meridian-videos` is private. Authenticated RLS and Storage behavior must still be tested with accounts before production use.
 
 ## 3. Add public browser configuration
 
