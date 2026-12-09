@@ -5,8 +5,15 @@
 import { SETTINGS } from '../data.js';
 import { html, pagehead, btn, on, qs } from '../ui.js';
 import { toast } from '../chrome.js';
-import { getSettingsState, saveSettingsState, pickLocalMediaFolder } from '../store.js';
-import { getCurrentUser, signOut } from '../auth.js';
+import {
+  getSettingsState,
+  getWorkspaceSnapshot,
+  saveSettingsState,
+  pickLocalMediaFolder,
+} from '../store.js';
+import { getCurrentUser, getVerifiedUser, signOut } from '../auth.js';
+import { exportAllVaultNotes } from '../modules/vault/vault-cloud.js';
+import { createWorkspaceExport } from '../workspace-export.js';
 import {
   deletePrivateVideo,
   getSignedVideoById,
@@ -123,6 +130,17 @@ export function render(root) {
             </div>
           </div>
           <div class="setrow">
+            <div class="lab">
+              <b>Export account data</b>
+              <span>Prepare a JSON copy of workspace state, private Vault notes and video metadata. Video files themselves are not included.</span>
+            </div>
+            <div class="ctl">
+              <button class="btn btn-ghost btn-sm" type="button" data-prepare-export>Prepare export</button>
+              <a class="btn btn-ghost btn-sm" id="workspaceExportDownload" hidden download="meridian-workspace.json">Download JSON</a>
+            </div>
+          </div>
+          <p id="workspaceExportStatus" class="gd" aria-live="polite"></p>
+          <div class="setrow">
             <div class="lab"><b>Private videos</b><span>Uploaded files are stored in the private account bucket. Maximum 2 GiB per file.</span></div>
             <div class="ctl"><span id="cloudVideoCount" class="muted">Loading…</span></div>
           </div>
@@ -222,6 +240,67 @@ export function render(root) {
     } catch (err) {
       toast(`Sign out failed: ${err.message || err}`, 'Account');
     }
+  });
+
+  let exportUrl = null;
+  on(root, 'click', '[data-prepare-export]', async (e, button) => {
+    const status = qs('#workspaceExportStatus', root);
+    const download = qs('#workspaceExportDownload', root);
+    button.disabled = true;
+    status.textContent = 'Preparing your account export…';
+    download.hidden = true;
+
+    try {
+      const { user, verified } = await getVerifiedUser();
+      if (!user || !verified) throw new Error('Sign in with a verified account before exporting.');
+      const snapshot = getWorkspaceSnapshot();
+      if (snapshot.userId !== user.id) throw new Error('The active workspace does not match the signed-in account.');
+
+      const [vaultNotes, videos] = await Promise.all([
+        exportAllVaultNotes(user.id),
+        listPrivateVideos(),
+      ]);
+      const current = await getVerifiedUser();
+      if (!current.user || !current.verified || current.user.id !== user.id
+        || getWorkspaceSnapshot().userId !== user.id) {
+        throw new Error('The signed-in account changed during export. Please try again.');
+      }
+
+      const payload = createWorkspaceExport({
+        account: user,
+        state: snapshot.state,
+        vaultNotes,
+        videos,
+      });
+      if (exportUrl) URL.revokeObjectURL(exportUrl);
+      exportUrl = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {
+        type: 'application/json',
+      }));
+      const day = new Date().toISOString().slice(0, 10);
+      download.href = exportUrl;
+      download.download = `meridian-workspace-${day}.json`;
+      download.hidden = false;
+      status.textContent = 'Export prepared. Choose Download JSON to save it to this device.';
+      toast('Account export prepared', 'Account');
+    } catch (err) {
+      status.textContent = `Export failed: ${err.message || err}`;
+      toast(`Export failed: ${err.message || err}`, 'Account');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  on(root, 'click', '#workspaceExportDownload', () => {
+    const url = exportUrl;
+    if (!url) return;
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      if (exportUrl === url) {
+        exportUrl = null;
+        const download = qs('#workspaceExportDownload', root);
+        if (download) download.hidden = true;
+      }
+    }, 1000);
   });
 
   const videoList = qs('#cloudVideoList', root);

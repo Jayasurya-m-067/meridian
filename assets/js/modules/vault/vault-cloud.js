@@ -71,6 +71,27 @@ export async function listNotes(kind = 'notes') {
   return (await allRows()).filter((note) => note.kind === kind);
 }
 
+export async function exportAllVaultNotes(expectedUserId) {
+  const userId = await ownerId();
+  if (userId !== expectedUserId) throw new Error('The signed-in account changed before the Vault export started.');
+
+  const pageSize = 500;
+  const notes = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await getSupabaseClient().from(TABLE)
+      .select('user_id, path, title, body, tags, lesson, kind, created_at, updated_at')
+      .eq('user_id', userId)
+      .order('updated_at', { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    notes.push(...(data || []).map(mapRow));
+    if (!data || data.length < pageSize) break;
+  }
+
+  if (await ownerId() !== userId) throw new Error('The signed-in account changed during the Vault export.');
+  return notes;
+}
+
 function linksIn(text) {
   return [...String(text || '').matchAll(/\[\[([^\]|#]+)/g)]
     .map((match) => match[1].trim())

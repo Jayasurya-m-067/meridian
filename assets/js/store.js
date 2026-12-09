@@ -320,6 +320,16 @@ export function currentUserId() {
   return activeUserId;
 }
 
+export function getWorkspaceSnapshot() {
+  if (!activeUserId || !cloudReady) {
+    throw new Error('A loaded, verified workspace is required to export account data.');
+  }
+  return {
+    userId: activeUserId,
+    state: JSON.parse(JSON.stringify(state)),
+  };
+}
+
 export function getTasksForDate(dateStr) {
   if (!state.tasks[dateStr]) state.tasks[dateStr] = [];
   return state.tasks[dateStr];

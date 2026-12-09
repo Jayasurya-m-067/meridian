@@ -1,6 +1,6 @@
 # Meridian test report
 
-**Scope:** authentication, account isolation, Ask, Settings cost controls, Reports and analytics date windows in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
+**Scope:** authentication, account isolation, Ask, Settings cost controls and account export, Reports and analytics date windows in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, or production service was used.
 
 ## Executed checks
 
@@ -8,6 +8,7 @@
 |---|---|---|
 | `python -m unittest discover -s tests -v` | Passed | Seven focused tests verify per-request workspace isolation, owner-filtered PostgREST access with the caller token, private flashcard/guide sources, citation timestamp seconds, rejection without a bearer token, local-only model bypass, and API default-to-local/explicit-AI opt-in. Uses mocks/in-memory fixtures; not a live Supabase test. |
 | `node tests/analytics-window.mjs` | Passed | Freezes the date to 15 April 2027, verifies new-account Notes are empty while existing notes are preserved, and confirms the 84-day heatmap and six-week trend include current-day activity. |
+| `node tests/workspace-export.mjs` | Passed | Verifies export structure contains account workspace and Vault content, includes only allow-listed private video metadata, excludes auth tokens/object paths/signed URLs, and rejects incomplete inputs. |
 | Current `StudyHandler` Ask route, ephemeral loopback port | Passed | Runtime request to `/api/ask/status` without a bearer token returned HTTP 401. No user account or private notes were accessed. |
 | Existing listener on port 8099 | Inconclusive | It returned HTTP 200 for `/api/ask/status` without a bearer token, but the listener could not be attributed to the current source checkout. It was left running and untouched; the current handler was tested separately on an ephemeral port. |
 | `git diff --check` | Passed | No whitespace errors in the tracked working-tree changes checked. |
@@ -18,20 +19,20 @@
 | Calendar file change check | Passed | No Calendar screen/style source was modified. No visual browser regression check was performed. |
 | Supabase Auth settings (read-only) | Passed | `GET /auth/v1/settings` returned HTTP 200; email sign-in is enabled and email confirmation is required for the configured project. This does not verify actual SMTP delivery. |
 | Authenticated workspace tables, anonymous access (read-only) | Passed for anonymous denial | Requests to `user_state`, `user_vault_notes`, and `user_videos` each returned HTTP 401 / PostgreSQL `42501 permission denied`. This demonstrates anonymous access is blocked; it does not verify owner access or RLS behavior for signed-in accounts. An earlier check returned `PGRST205`; a later check found the tables. |
-| Table RLS flags and policies | Passed for configuration presence | User-provided SQL Editor output shows `relrowsecurity = true` for all three workspace tables and the expected owner-only policies. This verifies configuration presence, not cross-account enforcement with authenticated users. |
-| `meridian-videos` Storage bucket | Passed for configuration presence | User-provided SQL Editor output shows the bucket exists with `public = false` and a 2 GiB limit. Owner-scoped read/upload/update/delete policies are present. No authenticated upload or cross-account download test was run. Existing `meridian-media` policies explicitly target a different bucket. |
+| Table RLS flags and policies | Passed for configuration presence | User-provided SQL Editor output was reviewed and shows `relrowsecurity = true` for all three workspace tables and the expected verified-owner policies. This verifies configuration presence, not cross-account enforcement with authenticated users. |
+| `meridian-videos` Storage bucket | Passed for configuration presence | User-provided SQL Editor output was reviewed and shows the bucket exists with `public = false` and a 2 GiB limit. Owner-scoped read/upload/update/delete policies are present. No authenticated upload or cross-account download test was run. Existing `meridian-media` policies explicitly target a different bucket. |
 
 ## Not run
 
 - The repository had no pre-existing test runner or suite; `tests/test_ask_workspace.py` now provides a focused standard-library `unittest` suite.
 - The new Ask unit tests do not exercise live token validation, PostgREST/RLS, an LLM provider, browser rendering, or Supabase-backed account separation.
-- The migration was not executed by this agent. The user reports running it in SQL Editor; REST checks now find the three tables and deny anonymous access, but the SQL Editor result, RLS policy definitions and bucket configuration have not been independently inspected.
+- The migration was not executed by this agent. The user reports running it in SQL Editor, and supplied policy output was reviewed; REST checks find the three tables and deny anonymous access. Authenticated owner enforcement remains unverified.
 - No real signup, OTP delivery/verification, resend, password login, recovery email, reset, or logout.
 - No two-account test of first-time empty workspace, returning restore, cross-account reads/writes, cache separation, Vault, or video objects.
 - No RLS/storage policy enforcement test; target-project pre-existing policies are unknown.
 - No private upload, signed URL, delete, large-file playback, or expiry test.
 - No browser/console, keyboard/accessibility, or six-viewport responsive sweep (1440, 1280, 1024, 768, 390, 360 px).
-- No authenticated server/browser integration test for Ask, media folder, or backup. The isolated local-server check covered only rejection of an unauthenticated Ask request.
+- No authenticated server/browser integration test for Ask, media folder, account export or restore. Export serialization is unit-tested, but the live Vault/video fetch and browser download were not exercised. The isolated local-server check covered only rejection of an unauthenticated Ask request.
 - No static-host Ask service: the current deployment configuration is static and does not provide the authenticated Python API.
 - No Cloudflare/Vercel configuration or deployment smoke test.
 
