@@ -149,7 +149,7 @@ export function render(root) {
           ${sechead('6-week trend', 'Study and focus, never merged')}
           ${trendChart(trend)}
           <p style="font-size:var(--t-xs);color:var(--faint);margin-top:var(--s3);line-height:1.6">
-            Starts from 9 Dec 2026. Each bar fills as you log real video playback and focus blocks.
+            Rolling six-week window. Each bar uses your account's recorded playback and focus logs.
           </p>
         </section>
       </div>

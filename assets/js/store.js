@@ -2,7 +2,7 @@
    store.js — local-first persistence + media playback helpers
    ============================================================ */
 
-import { QUEUE, ROADMAPS, REVISION, NOTES, START_DATE } from './data.js';
+import { QUEUE, ROADMAPS, REVISION, START_DATE } from './data.js';
 import { html, pill, qs } from './ui.js';
 import { dialog, toast } from './chrome.js';
 import { getSupabaseClient } from './auth.js';
@@ -372,8 +372,10 @@ export function recordFocusSession(session, sec = 0) {
 }
 
 export function getWeeklyTrend() {
-  const [y, m, d] = START_DATE.split('-').map(Number);
-  const base = new Date(y, m - 1, d);
+  const today = new Date();
+  const daysSinceMonday = (today.getDay() + 6) % 7;
+  const base = new Date(today);
+  base.setDate(today.getDate() - daysSinceMonday - 35);
   const points = [];
   for (let w = 0; w < 6; w++) {
     const start = new Date(base);
@@ -398,7 +400,8 @@ export function getWeeklyTrend() {
 }
 
 export function getHeatmap84() {
-  const [y, m, d] = START_DATE.split('-').map(Number);
+  const firstDay = addDaysISO(todayISO(), -83);
+  const [y, m, d] = firstDay.split('-').map(Number);
   const base = new Date(y, m - 1, d);
   const levels = [];
   for (let i = 0; i < 84; i++) {
@@ -431,16 +434,7 @@ export function saveRevisionState() {
 }
 
 export function getNotes() {
-  if (!Array.isArray(state.notes)) {
-    state.notes = NOTES.map((n) => ({ ...n }));
-  } else {
-    const existingIds = new Set(state.notes.map((n) => n.id));
-    for (const n of NOTES) {
-      if (!existingIds.has(n.id)) {
-        state.notes.push({ ...n });
-      }
-    }
-  }
+  if (!Array.isArray(state.notes)) state.notes = [];
   return state.notes;
 }
 

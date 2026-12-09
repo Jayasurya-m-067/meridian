@@ -209,7 +209,7 @@ export async function render(root) {
     <div class="page">
       ${pagehead(
         'Ask',
-        'Answers drawn only from your lessons and notes. Every claim carries a lesson and a timestamp.',
+        'Answers drawn only from your Vault lessons and notes. Citations link to their source.',
         html`
           <div class="seg" role="group" aria-label="Mode">
             <button type="button" data-mode="ask" aria-pressed="${String(state.mode === 'ask')}">Ask</button>

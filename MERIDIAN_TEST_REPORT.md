@@ -1,12 +1,13 @@
 # Meridian test report
 
-**Scope:** authentication, account isolation, Ask, Settings cost controls, and Reports in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
+**Scope:** authentication, account isolation, Ask, Settings cost controls, Reports and analytics date windows in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
 
 ## Executed checks
 
 | Check | Result | Evidence / limits |
 |---|---|---|
 | `python -m unittest discover -s tests -v` | Passed | Seven focused tests verify per-request workspace isolation, owner-filtered PostgREST access with the caller token, private flashcard/guide sources, citation timestamp seconds, rejection without a bearer token, local-only model bypass, and API default-to-local/explicit-AI opt-in. Uses mocks/in-memory fixtures; not a live Supabase test. |
+| `node tests/analytics-window.mjs` | Passed | Freezes the date to 15 April 2027, verifies new-account Notes are empty while existing notes are preserved, and confirms the 84-day heatmap and six-week trend include current-day activity. |
 | Current `StudyHandler` Ask route, ephemeral loopback port | Passed | Runtime request to `/api/ask/status` without a bearer token returned HTTP 401. No user account or private notes were accessed. |
 | Existing listener on port 8099 | Inconclusive | It returned HTTP 200 for `/api/ask/status` without a bearer token, but the listener could not be attributed to the current source checkout. It was left running and untouched; the current handler was tested separately on an ephemeral port. |
 | `git diff --check` | Passed | No whitespace errors in the tracked working-tree changes checked. |
