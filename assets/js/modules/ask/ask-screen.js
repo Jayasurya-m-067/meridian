@@ -14,6 +14,7 @@ import { toast } from '../../chrome.js';
 import { renderMarkdown } from '../vault/markdown.js';
 import { listNotes, saveNote, detectMode } from '../vault/vault-client.js';
 import { getAccessToken } from '../../auth.js';
+import { getSettingsState } from '../../store.js';
 
 const state = {
   q: '',
@@ -202,6 +203,7 @@ export async function render(root) {
 
   const hasTranscripts = state.lessons.some((l) => /^@\d{1,2}:\d{2}/m.test(l.body || ''));
   const hasNotes = state.notes.length > 0;
+  const aiMode = getSettingsState().askAiMode === 'ai' ? 'ai' : 'local';
 
   root.innerHTML = String(html`
     <div class="page">
@@ -224,13 +226,18 @@ export async function render(root) {
         </div>
       ` : ''}
 
-      ${status.configured && !status.ai_configured ? html`
+      ${status.configured && aiMode === 'ai' && !status.ai_configured ? html`
         <div class="ask-note warn">
           <div class="an-h">${icon('gear', 14)}<b>AI provider is not configured</b></div>
           <p>Ask can return a local extractive answer, but model-generated answers, flashcards and study guides require the server-side <code>MERIDIAN_LLM_KEY</code>.</p>
         </div>
       ` : ''}
-      ${status.configured && status.ai_configured ? html`
+      ${status.configured && aiMode === 'local' ? html`
+        <div class="ask-note">
+          <p>Local-only mode is active. Ask will not call an AI provider or incur model usage charges.</p>
+        </div>
+      ` : ''}
+      ${status.configured && aiMode === 'ai' && status.ai_configured ? html`
         <div class="ask-note">
           <p>For model-generated responses, retrieved excerpts from your private notes are sent to the server's configured AI provider.</p>
         </div>
@@ -358,7 +365,7 @@ export async function render(root) {
     state.error = null;
     paint();
     try {
-      state.result = await askRequest('/api/ask/query', { question });
+      state.result = await askRequest('/api/ask/query', { question, ai_mode: aiMode });
     } catch (err) {
       state.error = err.message || 'Ask request failed.';
     } finally {
@@ -414,7 +421,7 @@ export async function render(root) {
     if (!path) { toast('Pick a lesson first', 'Flashcards'); return; }
     state.busy = true; paint();
     try {
-      state.cards = await askRequest('/api/ask/flashcards', { path, count: 6 });
+      state.cards = await askRequest('/api/ask/flashcards', { path, count: 6, ai_mode: aiMode });
     } catch (err) {
       state.cards = { ok: false, error: err.message || 'Flashcard generation failed.' };
     } finally {
@@ -447,6 +454,7 @@ export async function render(root) {
       state.guide = await askRequest('/api/ask/guide', {
         paths: [...state.picked],
         title: 'Study guide',
+        ai_mode: aiMode,
       });
     } catch (err) {
       state.guide = { ok: false, error: err.message || 'Study guide generation failed.' };

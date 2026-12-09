@@ -47,8 +47,9 @@ No automatic deployment was performed.
 
 - Start Meridian with `python server.py`; the server is intentionally loopback-bound.
 - Ask reads `SUPABASE_URL` and `SUPABASE_ANON_KEY` from `assets/js/supabase-config.js` (or the `MERIDIAN_SUPABASE_URL` and `MERIDIAN_SUPABASE_ANON_KEY` server environment variables). These are public project values; no service-role key is used.
-- For model-generated answers, flashcards and study guides, configure `MERIDIAN_LLM_KEY` in the local server process environment. Without it, Ask queries use a local extractive fallback; model generation is not available.
-- When configured, retrieved private note excerpts are sent by the server to the configured OpenAI-compatible provider. Review that provider's data handling and retention terms before using personal notes.
+- Ask defaults to account-persisted **Local-only** mode, which uses extractive retrieval and does not call an AI provider. The separate **AI-assisted** setting is an explicit opt-in.
+- For model-generated answers, flashcards and study guides in AI-assisted mode, configure `MERIDIAN_LLM_KEY` in the local server process environment. If the key is absent, Ask falls back locally.
+- In AI-assisted mode, retrieved private note excerpts are sent by the server to the configured OpenAI-compatible provider. Review that provider's data handling and retention terms before using personal notes.
 - Do not expose or reverse-proxy the Python server publicly. A production Ask endpoint needs a separately deployed authenticated backend with server-side model credentials and the same user/RLS checks.
 
 ## 6. Verify before production use

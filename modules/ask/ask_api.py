@@ -180,7 +180,8 @@ def handle(handler, parsed) -> bool:
                 k = max(1, min(12, int(body.get("k") or 6)))
             except (TypeError, ValueError):
                 k = 6
-            _json(handler, 200, ask.ask(question, k, notes=notes))
+            use_llm = body.get("ai_mode") == "ai"
+            _json(handler, 200, ask.ask(question, k, notes=notes, use_llm=use_llm))
             return True
 
         if path == "/api/ask/flashcards":
@@ -197,7 +198,8 @@ def handle(handler, parsed) -> bool:
                 count = max(3, min(12, int(body.get("count") or 6)))
             except (TypeError, ValueError):
                 count = 6
-            _json(handler, 200, ask.flashcards(lesson_path, count, note=note))
+            use_llm = body.get("ai_mode") == "ai"
+            _json(handler, 200, ask.flashcards(lesson_path, count, note=note, use_llm=use_llm))
             return True
 
         paths = body.get("paths")
@@ -211,7 +213,8 @@ def handle(handler, parsed) -> bool:
             if note.get("kind") == "lessons" and note.get("path") in paths
         ]
         title = str(body.get("title") or "Study guide").strip()[:160] or "Study guide"
-        _json(handler, 200, ask.study_guide(lesson_paths, title, notes=notes))
+        use_llm = body.get("ai_mode") == "ai"
+        _json(handler, 200, ask.study_guide(lesson_paths, title, notes=notes, use_llm=use_llm))
         return True
     except AskAPIError as exc:
         _json(handler, exc.status, {"ok": False, "error": exc.message})

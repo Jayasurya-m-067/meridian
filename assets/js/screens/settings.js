@@ -27,18 +27,23 @@ function rowHTML(row, gi, ri, saved) {
       </div>
     `;
   } else if (row.type === 'switch') {
-    const isOn = saved.switches && key in saved.switches ? saved.switches[key] : !!row.on;
+    const isOn = row.setting === 'focusGuard'
+      ? !!saved.focusGuard
+      : saved.switches && key in saved.switches ? saved.switches[key] : !!row.on;
     ctl = html`
       <button class="switch" type="button" role="switch" aria-checked="${String(isOn)}"
               aria-labelledby="${id}-l" data-switch="${key}"></button>
     `;
   } else if (row.type === 'number') {
-    const val = row.label === 'Completion threshold'
+    const val = row.setting === 'threshold'
       ? (saved.threshold || row.value)
-      : (saved.numbers && key in saved.numbers ? saved.numbers[key] : row.value);
+      : row.setting === 'playbackRate'
+        ? (saved.playbackRate || row.value)
+        : (saved.numbers && key in saved.numbers ? saved.numbers[key] : row.value);
     ctl = html`
       <div class="numfield">
-        <input type="number" value="${val}" aria-labelledby="${id}-l" data-num="${key}">
+        <input type="number" value="${val}" min="${row.min}" max="${row.max}" step="${row.step}"
+               aria-labelledby="${id}-l" data-num="${key}">
         <span>${row.unit}</span>
       </div>
     `;
@@ -62,7 +67,7 @@ export function render(root) {
     <div class="page">
       ${pagehead(
         'Settings',
-        'Directories, thresholds and the focus rules that hold you to them.',
+        'Personal playback, progress and focus preferences.',
         html`${btn('Save all', { rank: 'primary', data: 'data-save-all' })}`
       )}
 
@@ -82,6 +87,31 @@ export function render(root) {
             ` : ''}
           </section>
         `)}
+
+        <section class="setgroup">
+          <div class="gh"><h2>AI spending controls</h2><span class="badge">Cost control</span></div>
+          <p class="gd">Local-only mode uses your private notes without calling a model provider. AI-assisted mode sends retrieved excerpts to the configured server-side provider and may incur usage charges.</p>
+          <div class="setrow">
+            <div class="lab"><b>Ask mode</b><span>Local-only is the default. Change this only when you want model-generated responses.</span></div>
+            <div class="ctl">
+              <select id="askAiMode" class="select" data-ai-mode aria-label="Ask AI spending mode">
+                <option value="local" ${saved.askAiMode === 'ai' ? '' : 'selected'}>Local-only · no provider calls</option>
+                <option value="ai" ${saved.askAiMode === 'ai' ? 'selected' : ''}>AI-assisted · provider usage may cost</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="setgroup">
+          <div class="gh"><h2>Local media</h2><span class="badge">This device</span></div>
+          <p class="gd">Choose a local video folder for playback. Browser access is temporary and must be granted again after reloading the page; files are not uploaded.</p>
+          <div class="setrow">
+            <div class="lab"><b>Video folder</b><span id="localMediaStatus">No folder selected for this page session.</span></div>
+            <div class="ctl">
+              <button class="btn btn-ghost btn-sm" type="button" data-browse-local>Choose folder…</button>
+            </div>
+          </div>
+        </section>
 
         <section class="setgroup">
           <div class="gh"><h2>Account</h2><span class="badge">Verified</span></div>
@@ -139,26 +169,46 @@ export function render(root) {
     b.setAttribute('aria-checked', String(next));
     const key = b.dataset.switch;
     const [gi, ri] = key.split('-').map(Number);
-    if (!saved.switches) saved.switches = {};
-    saved.switches[key] = next;
+    const row = SETTINGS[gi].rows[ri];
+    if (row.setting === 'focusGuard') {
+      saved.focusGuard = next;
+    } else {
+      if (!saved.switches) saved.switches = {};
+      saved.switches[key] = next;
+    }
     saveSettingsState();
-    toast(`${SETTINGS[gi].rows[ri].label} <b>${next ? 'on' : 'off'}</b>`, 'Settings');
+    toast(`${row.label} <b>${next ? 'on' : 'off'}</b>`, 'Settings');
   });
 
   root.addEventListener('change', (e) => {
+    const aiModeInput = e.target.closest('[data-ai-mode]');
+    if (aiModeInput) {
+      saved.askAiMode = aiModeInput.value === 'ai' ? 'ai' : 'local';
+      saveSettingsState();
+      toast(`Ask mode set to <b>${saved.askAiMode === 'ai' ? 'AI-assisted' : 'local-only'}</b>`, 'Settings');
+      return;
+    }
+
     const numInp = e.target.closest('[data-num]');
     if (!numInp) return;
     const key = numInp.dataset.num;
     const [gi, ri] = key.split('-').map(Number);
-    const val = Number(numInp.value);
-    if (SETTINGS[gi].rows[ri].label === 'Completion threshold') {
-      saved.threshold = Math.max(10, Math.min(100, val || 90));
+    const row = SETTINGS[gi].rows[ri];
+    const entered = Number(numInp.value);
+    const val = Number.isFinite(entered)
+      ? Math.max(row.min, Math.min(row.max, entered))
+      : row.value;
+    numInp.value = String(val);
+    if (row.setting === 'threshold') {
+      saved.threshold = val;
+    } else if (row.setting === 'playbackRate') {
+      saved.playbackRate = val;
     } else {
       if (!saved.numbers) saved.numbers = {};
       saved.numbers[key] = val;
     }
     saveSettingsState();
-    toast(`${SETTINGS[gi].rows[ri].label} saved`, 'Settings');
+    toast(`${row.label} saved`, 'Settings');
   });
 
   on(root, 'click', '[data-save-all]', () => {
@@ -244,24 +294,14 @@ export function render(root) {
   });
   refreshPrivateVideos();
 
-  on(root, 'click', '[data-scan-now]', async () => {
-    try {
-      const res = await fetch('/api/rescan', { method: 'POST' });
-      if (res.ok) {
-        const info = await res.json();
-        toast(`Scanned <b>${info.count} videos</b> (${info.hours} h)`, 'Settings');
-        return;
-      }
-    } catch (e) { /* static */ }
-    toast('Rescan requires server.py', 'Settings');
-  });
-
-  on(root, 'click', '[data-browse]', async () => {
+  on(root, 'click', '[data-browse-local]', async () => {
     try {
       const name = await pickLocalMediaFolder();
-      toast(`Connected local folder <b>${name}</b> for browser playback`, 'Settings');
+      qs('#localMediaStatus', root).textContent = `Selected: ${name} (until this page is reloaded).`;
+      toast(`Selected local folder <b>${name}</b> for browser playback`, 'Settings');
     } catch (err) {
-      toast(err.name === 'AbortError' ? 'Folder selection cancelled' : 'Media root is M:\\projecto1 on localhost (or pick folder in Chrome/Edge on HTTPS)', 'Settings');
+      if (err.name === 'AbortError') return;
+      toast(err.message || 'Local folder selection is unavailable in this browser.', 'Settings');
     }
   });
 

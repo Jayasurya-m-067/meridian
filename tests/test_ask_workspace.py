@@ -1,4 +1,5 @@
 import io
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -81,6 +82,29 @@ class AskWorkspaceTests(unittest.TestCase):
             {"lessons/owner-a.md"},
         )
 
+    def test_local_only_mode_never_calls_the_model_provider(self):
+        with patch.object(ask, "_llm", side_effect=AssertionError("provider call")) as model:
+            answer = ask.ask(
+                "How does the zephyr microscope calibrate quartz samples?",
+                notes=[self.owner_a_lesson],
+                use_llm=False,
+            )
+            cards = ask.flashcards(
+                self.owner_a_lesson["path"],
+                note=self.owner_a_lesson,
+                use_llm=False,
+            )
+            guide = ask.study_guide(
+                [self.owner_a_lesson["path"]],
+                notes=[self.owner_a_lesson],
+                use_llm=False,
+            )
+
+        model.assert_not_called()
+        self.assertTrue(answer["found"])
+        self.assertTrue(cards["ok"])
+        self.assertTrue(guide["ok"])
+
     def test_api_rejects_missing_bearer_token(self):
         class Handler:
             command = "GET"
@@ -122,6 +146,36 @@ class AskWorkspaceTests(unittest.TestCase):
         self.assertIn("kind=in.", request_url)
         self.assertEqual(anon_key, "public-anon-key")
         self.assertEqual(access_token, "owner-session-token")
+
+    def test_api_defaults_to_local_mode_and_allows_explicit_ai_opt_in(self):
+        class Handler:
+            command = "POST"
+
+            def __init__(self, payload):
+                encoded = json.dumps(payload).encode("utf-8")
+                self.headers = {"Content-Length": str(len(encoded))}
+                self.rfile = io.BytesIO(encoded)
+                self.wfile = io.BytesIO()
+
+            def send_response(self, status):
+                self.status = status
+
+            def send_header(self, name, value):
+                pass
+
+            def end_headers(self):
+                pass
+
+        with patch.object(ask_api, "_private_notes", return_value=[]), \
+                patch.object(ask, "ask", return_value={"ok": True}) as run_ask:
+            for payload, expected in (
+                ({"question": "test"}, False),
+                ({"question": "test", "ai_mode": "ai"}, True),
+            ):
+                handler = Handler(payload)
+                ask_api.handle(handler, type("Parsed", (), {"path": "/api/ask/query"})())
+                self.assertEqual(handler.status, 200)
+                self.assertEqual(run_ask.call_args.kwargs["use_llm"], expected)
 
 
 if __name__ == "__main__":

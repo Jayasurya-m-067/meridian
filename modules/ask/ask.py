@@ -466,6 +466,7 @@ def ask(
     question: str,
     k: int = TOP_K,
     notes: list[dict[str, Any]] | None = None,
+    use_llm: bool = True,
 ) -> dict[str, Any]:
     question = (question or "").strip()
     if not question:
@@ -502,12 +503,15 @@ def ask(
         blocks.append(f"[{idx}] ({where})\n{c.text.strip()}")
     context = "\n\n".join(blocks)
 
-    try:
-        raw = _llm([
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": f"SOURCES\n\n{context}\n\nQUESTION\n{question}"},
-        ])
-    except RuntimeError:
+    if use_llm:
+        try:
+            raw = _llm([
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": f"SOURCES\n\n{context}\n\nQUESTION\n{question}"},
+            ])
+        except RuntimeError:
+            raw = _local_answer(question, sources)
+    else:
         raw = _local_answer(question, sources)
 
     if raw.startswith("NOT_FOUND"):
@@ -565,6 +569,7 @@ def flashcards(
     path: str,
     count: int = 6,
     note: dict[str, Any] | None = None,
+    use_llm: bool = True,
 ) -> dict[str, Any]:
     if note is None:
         note = vault.read_note(path)
@@ -585,13 +590,18 @@ def flashcards(
     step = max(1, len(stamped) // 24)
     sample = "\n".join(f"@{hms(s)} {t}" for s, t in stamped[::step][:24])
 
-    try:
-        raw = _llm([
-            {"role": "system", "content": CARD_SYSTEM},
-            {"role": "user", "content": f"LESSON: {note['title']}\n\nTRANSCRIPT SAMPLE\n{sample}\n\nWrite {count} cards."},
-        ], max_tokens=900, temperature=0.2)
-        cards = _parse_json_array(raw)
-    except RuntimeError:
+    if use_llm:
+        try:
+            raw = _llm([
+                {"role": "system", "content": CARD_SYSTEM},
+                {"role": "user", "content": f"LESSON: {note['title']}\n\nTRANSCRIPT SAMPLE\n{sample}\n\nWrite {count} cards."},
+            ], max_tokens=900, temperature=0.2)
+            cards = _parse_json_array(raw)
+        except RuntimeError:
+            cards = []
+    else:
+        cards = []
+    if not cards:
         cards = [
             {
                 "q": f"What key point is covered in {note['title']} at @{hms(s)}?",
@@ -649,6 +659,7 @@ def study_guide(
     paths: list[str],
     title: str = "Study guide",
     notes: list[dict[str, Any]] | None = None,
+    use_llm: bool = True,
 ) -> dict[str, Any]:
     if not paths:
         return {"ok": False, "error": "Select at least one lesson."}
@@ -672,12 +683,17 @@ def study_guide(
         where = f"{c.lesson} @ {hms(c.start_sec)}" if c.kind == "lesson" else f"note: {c.lesson}"
         blocks.append(f"[{idx}] ({where})\n{c.text.strip()[:1200]}")
 
-    try:
-        raw = _llm([
-            {"role": "system", "content": GUIDE_SYSTEM},
-            {"role": "user", "content": f"TITLE: {title}\n\nSOURCES\n\n" + "\n\n".join(blocks)},
-        ], max_tokens=1400, temperature=0.2)
-    except RuntimeError:
+    if use_llm:
+        try:
+            raw = _llm([
+                {"role": "system", "content": GUIDE_SYSTEM},
+                {"role": "user", "content": f"TITLE: {title}\n\nSOURCES\n\n" + "\n\n".join(blocks)},
+            ], max_tokens=1400, temperature=0.2)
+        except RuntimeError:
+            raw = ""
+    else:
+        raw = ""
+    if not raw:
         bullets = "\n".join(
             f"- **{c.lesson}**: {c.text.strip().splitlines()[0][:180]} [{i}]"
             for i, c in enumerate(sources, 1)

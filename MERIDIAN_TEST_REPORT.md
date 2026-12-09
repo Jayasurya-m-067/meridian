@@ -1,14 +1,17 @@
 # Meridian test report
 
-**Scope:** authentication, account isolation, and the authenticated local Ask path in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
+**Scope:** authentication, account isolation, Ask, Settings cost controls, and Reports in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
 
 ## Executed checks
 
 | Check | Result | Evidence / limits |
 |---|---|---|
-| `python -m unittest discover -s tests -v` | Passed | Five focused tests verify per-request workspace isolation, owner-filtered PostgREST access with the caller token, private flashcard/guide sources, citation timestamp seconds, and rejection of Ask requests without a bearer token. Uses mocks/in-memory fixtures; not a live Supabase test. |
+| `python -m unittest discover -s tests -v` | Passed | Seven focused tests verify per-request workspace isolation, owner-filtered PostgREST access with the caller token, private flashcard/guide sources, citation timestamp seconds, rejection without a bearer token, local-only model bypass, and API default-to-local/explicit-AI opt-in. Uses mocks/in-memory fixtures; not a live Supabase test. |
+| Current `StudyHandler` Ask route, ephemeral loopback port | Passed | Runtime request to `/api/ask/status` without a bearer token returned HTTP 401. No user account or private notes were accessed. |
+| Existing listener on port 8099 | Inconclusive | It returned HTTP 200 for `/api/ask/status` without a bearer token, but the listener could not be attributed to the current source checkout. It was left running and untouched; the current handler was tested separately on an ephemeral port. |
 | `git diff --check` | Passed | No whitespace errors in the tracked working-tree changes checked. |
 | `node --check` on changed JavaScript files | Passed | JavaScript syntax validation only; it does not execute browser modules or exercise Supabase calls. |
+| Settings/Reports code review | Passed for source-level behavior | Unsupported settings/report controls and fabricated session counts were removed; browser interactions were not exercised. |
 | Review of Supabase config | Passed | `assets/js/supabase-config.js` contains the public project URL and publishable key; no service-role key is present. |
 | Navigation-to-route comparison | Passed | Board, Vault and Ask IDs are registered in `assets/js/router.js`; source comparison only. |
 | Calendar file change check | Passed | No Calendar screen/style source was modified. No visual browser regression check was performed. |
@@ -27,7 +30,7 @@
 - No RLS/storage policy enforcement test; target-project pre-existing policies are unknown.
 - No private upload, signed URL, delete, large-file playback, or expiry test.
 - No browser/console, keyboard/accessibility, or six-viewport responsive sweep (1440, 1280, 1024, 768, 390, 360 px).
-- No local server/browser integration test for Ask, media folder, or backup.
+- No authenticated server/browser integration test for Ask, media folder, or backup. The isolated local-server check covered only rejection of an unauthenticated Ask request.
 - No static-host Ask service: the current deployment configuration is static and does not provide the authenticated Python API.
 - No Cloudflare/Vercel configuration or deployment smoke test.
 
