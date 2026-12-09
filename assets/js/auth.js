@@ -54,6 +54,11 @@ export async function getInitialSession() {
   return data.session;
 }
 
+export async function getAccessToken() {
+  const session = await getInitialSession();
+  return session?.access_token || null;
+}
+
 export async function getVerifiedUser() {
   const { data, error } = await getSupabaseClient().auth.getUser();
   if (error) throw error;

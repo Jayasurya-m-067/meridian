@@ -1,13 +1,14 @@
 # Meridian test report
 
-**Scope:** authentication and account-isolation code in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
+**Scope:** authentication, account isolation, and the authenticated local Ask path in the current workspace. The approved Calendar UI was not modified. No real account, password, OTP, Supabase project, or production service was used.
 
 ## Executed checks
 
 | Check | Result | Evidence / limits |
 |---|---|---|
+| `python -m unittest discover -s tests -v` | Passed | Five focused tests verify per-request workspace isolation, owner-filtered PostgREST access with the caller token, private flashcard/guide sources, citation timestamp seconds, and rejection of Ask requests without a bearer token. Uses mocks/in-memory fixtures; not a live Supabase test. |
 | `git diff --check` | Passed | No whitespace errors in the tracked working-tree changes checked. |
-| `node --check` on changed JavaScript files | Passed | All 13 JavaScript files changed since baseline parsed successfully with Node v24.14.1. Syntax validation only; it does not execute browser modules or exercise Supabase calls. |
+| `node --check` on changed JavaScript files | Passed | JavaScript syntax validation only; it does not execute browser modules or exercise Supabase calls. |
 | Review of Supabase config | Passed | `assets/js/supabase-config.js` contains the public project URL and publishable key; no service-role key is present. |
 | Navigation-to-route comparison | Passed | Board, Vault and Ask IDs are registered in `assets/js/router.js`; source comparison only. |
 | Calendar file change check | Passed | No Calendar screen/style source was modified. No visual browser regression check was performed. |
@@ -18,14 +19,16 @@
 
 ## Not run
 
-- No repository test suite was available: the baseline has no package manifest or configured test runner.
+- The repository had no pre-existing test runner or suite; `tests/test_ask_workspace.py` now provides a focused standard-library `unittest` suite.
+- The new Ask unit tests do not exercise live token validation, PostgREST/RLS, an LLM provider, browser rendering, or Supabase-backed account separation.
 - The migration was not executed by this agent. The user reports running it in SQL Editor; REST checks now find the three tables and deny anonymous access, but the SQL Editor result, RLS policy definitions and bucket configuration have not been independently inspected.
 - No real signup, OTP delivery/verification, resend, password login, recovery email, reset, or logout.
 - No two-account test of first-time empty workspace, returning restore, cross-account reads/writes, cache separation, Vault, or video objects.
 - No RLS/storage policy enforcement test; target-project pre-existing policies are unknown.
 - No private upload, signed URL, delete, large-file playback, or expiry test.
 - No browser/console, keyboard/accessibility, or six-viewport responsive sweep (1440, 1280, 1024, 768, 390, 360 px).
-- No local Python API, media folder, or backup integration test.
+- No local server/browser integration test for Ask, media folder, or backup.
+- No static-host Ask service: the current deployment configuration is static and does not provide the authenticated Python API.
 - No Cloudflare/Vercel configuration or deployment smoke test.
 
 ## Required test run after external setup

@@ -39,10 +39,19 @@ The repository has no frontend build-time secret injection. Keep the public valu
 - The app uses hash routes, so authentication should return to the same `index.html` origin. Do not expose `server.py` as a public API.
 - `vercel.json` contains limited static-host settings; there is no verified Cloudflare project binding, Wrangler config, deployment workflow, or production host configuration in this repository.
 - The README demo link points to a separate `meridianac` deployment and does not prove that `meridian` is deployed there.
+- Ask, flashcards and study guides currently require the loopback Python server. Its Ask routes validate a Supabase bearer token and read the user's Vault rows through RLS, but no hosted authenticated Ask function is configured. Ask will remain unavailable on static hosting until such a backend is deployed.
 
 No automatic deployment was performed.
 
-## 5. Verify before production use
+## 5. Run authenticated Ask locally
+
+- Start Meridian with `python server.py`; the server is intentionally loopback-bound.
+- Ask reads `SUPABASE_URL` and `SUPABASE_ANON_KEY` from `assets/js/supabase-config.js` (or the `MERIDIAN_SUPABASE_URL` and `MERIDIAN_SUPABASE_ANON_KEY` server environment variables). These are public project values; no service-role key is used.
+- For model-generated answers, flashcards and study guides, configure `MERIDIAN_LLM_KEY` in the local server process environment. Without it, Ask queries use a local extractive fallback; model generation is not available.
+- When configured, retrieved private note excerpts are sent by the server to the configured OpenAI-compatible provider. Review that provider's data handling and retention terms before using personal notes.
+- Do not expose or reverse-proxy the Python server publicly. A production Ask endpoint needs a separately deployed authenticated backend with server-side model credentials and the same user/RLS checks.
+
+## 6. Verify before production use
 
 Run the full test sequence in `MERIDIAN_TEST_REPORT.md`, including two distinct verified users, cross-account negative checks, storage upload/read/delete, password recovery, and anonymous/unverified RLS checks. Inspect the browser console and responsive layouts. Record the exact project, migration revision, and results.
 
