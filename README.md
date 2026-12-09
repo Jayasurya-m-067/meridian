@@ -54,12 +54,13 @@ signed-in Supabase token and read the user's Vault rows through RLS. No Flask or
 **Band 03 — Render (browser, vanilla ES modules).** A hash router lazy-imports fourteen screen
 modules. `store.js` owns state and persistence. This is the only band that ships to the web.
 
-> **Hosted mode.** Local indexing and Python endpoints are absent. The static app requires a
+> **Hosted mode.** Local indexing and Python endpoints are absent. The app requires a
 > configured Supabase project and the committed database migration; until then it shows the
 > authentication setup screen and does not open a workspace. Authenticated state, Vault notes
-> and uploaded videos use the signed-in user's Supabase account. Ask is not available on static
-> hosting until an authenticated hosted Ask backend is deployed. `/api/state` and `/media` are
-> local-server endpoints, not hosted persistence. See `MERIDIAN_DEPLOYMENT_GUIDE.md`. The live
+> and uploaded videos use the signed-in user's Supabase account. This branch includes a
+> same-origin Cloudflare Worker Ask API, but it has not been deployed or tested against live
+> accounts. `/api/state` and `/media` remain local-server endpoints, not hosted persistence.
+> See `MERIDIAN_DEPLOYMENT_GUIDE.md`. The live
 > demo link above points to a separate deployment and is not evidence that this repository has
 > been configured or deployed.
 
@@ -185,11 +186,13 @@ curl -X POST http://127.0.0.1:8099/api/rescan
 
 ### Deploy the hosted version
 
-The browser assets are static-hostable, but authenticated production use requires Supabase
-configuration and the migration. Ask also needs a separately deployed authenticated backend
-before it can run on a static host. Do not expose `server.py` publicly.
+Authenticated production use requires Supabase configuration and the migration. This branch
+includes `worker.js` and `wrangler.jsonc` for a new Cloudflare Worker named `meridian`; it does
+not replace the separate live `meridianac` Worker. Configure the Worker variables/secrets and
+run `npx wrangler deploy` only after account-isolation checks. Do not expose `server.py` publicly.
 
-- **Cloudflare Workers / Pages** — connect the repo, no build command, output directory `/`
+- **Cloudflare Workers** — use the committed Wrangler configuration; Ask routes run in `worker.js`
+- **Cloudflare Pages / Vercel / GitHub Pages** — static assets only; no compatible hosted Ask backend is configured
 - **Vercel** — `vercel.json` is included; `cleanUrls` is on and `/assets/*` is cached for an hour
 - **GitHub Pages** — `.nojekyll` is included so `assets/` is served as-is
 
@@ -208,6 +211,12 @@ user's private notes through RLS.
 | `GET` | `/api/state` | — | the full state object |
 | `POST` | `/api/state` | partial state | `{ ok: true }` — merges 9 known keys |
 | `GET` | `/media/<relPath>` | — | the file, with `Range` support and `206` responses |
+
+The Cloudflare Worker also implements authenticated `/api/ask/status`, `/api/ask/query`,
+`/api/ask/flashcards`, and `/api/ask/guide` routes. It validates the Supabase session and
+uses the caller's token for RLS-scoped Vault reads. Configure `MERIDIAN_LLM_KEY` only as a
+server-side Worker secret; the provider key is never part of browser assets. AI calls have a
+10-per-minute per-user Cloudflare rate limit per location; configure provider billing limits too.
 | `POST` | `/api/rescan` | — | `{ ok, count, hours }` |
 | `POST` | `/api/backup` | — | `{ ok, file }` — timestamped copy in `backups/` |
 | `POST` | `/api/focus-guard` | `{ apps: [...] }` | `{ ok, closed }` — Windows only |
@@ -322,10 +331,11 @@ single hero figure gives each screen a clear first read.
 - **Ask defaults to local-only mode** to avoid AI provider charges. AI-assisted mode is an opt-in;
   retrieved excerpts are sent to the configured provider.
 - **`/api/focus-guard` is Windows-only** — it shells out to `taskkill`.
-- **Local state, Vault, backup and scanner APIs are development-only** and shared; never expose
-  `server.py` publicly. Cloud backup/export is not implemented.
-- **Ask is not available on static hosting yet.** It requires an authenticated hosted backend
-  in addition to the local Python service.
+- **Local state, filesystem Vault, backup and scanner APIs are development-only** and shared;
+  never expose `server.py` publicly. Settings can prepare a JSON export of account workspace
+  state, Vault notes and video metadata; restore/import and media bytes are not included.
+- **Hosted Ask is implemented in the Cloudflare Worker but not deployed or live-tested.**
+  Other static hosts still need their own authenticated backend.
 - **Responsive/accessibility review is incomplete.** The six requested viewport sizes, keyboard
   flows and screen-reader output have not been fully verified.
 
