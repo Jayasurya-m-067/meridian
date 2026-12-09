@@ -4,7 +4,7 @@
 
 ## Baseline and constraints
 
-The app is static ES modules with a loopback Python server and has no existing Supabase config or project migrations. Cloudflare/Vercel dashboard access and production credentials are unavailable. The browser will therefore consume a public Supabase URL and anon/publishable key from a committed, empty configuration template; no service-role key will be accepted client-side. App startup must fail closed on hosted/production origins until that public configuration is supplied. No account data will be read before a confirmed email identity exists.
+The app is static ES modules with a loopback Python server and had no existing Supabase integration at baseline. The browser now consumes the user-provided public Supabase URL and publishable key from `assets/js/supabase-config.js`; no service-role key is used client-side. App startup fails closed if this public configuration is absent. No account data will be read before a confirmed email identity exists. The database migration is not yet visible through the project's REST schema.
 
 ## Target data architecture
 
@@ -71,7 +71,7 @@ The implementation cannot create or configure a Supabase project from this repos
 
 1. Create/select the intended Supabase project and configure password auth, email confirmation, SMTP/email OTP template, site URL and redirect allow-list.
 2. Apply the committed SQL migration and create/verify the private video bucket/policies.
-3. Set the public project URL and anon/publishable key in the documented frontend config (both are intended to be public; never enter a service-role key).
+3. Configure the public project URL and anon/publishable key in the frontend config (both are intended to be public; never enter a service-role key). This workspace now has those public values configured.
 4. Configure the static host for this repository and verify HTTPS redirects, asset caching and SPA routes.
 5. Run the two-account isolation, email delivery, recovery, storage ownership and deployment smoke tests from the guide.
 

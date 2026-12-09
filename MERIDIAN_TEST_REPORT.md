@@ -11,6 +11,8 @@
 | Review of Supabase config | Passed for fail-closed placeholder | `assets/js/supabase-config.js` has empty URL/key values; no secret was present. A real auth flow cannot run until configured. |
 | Navigation-to-route comparison | Passed | Board, Vault and Ask IDs are registered in `assets/js/router.js`; source comparison only. |
 | Calendar file change check | Passed | No Calendar screen/style source was modified. No visual browser regression check was performed. |
+| Supabase Auth settings (read-only) | Passed | `GET /auth/v1/settings` returned HTTP 200; email sign-in is enabled and email confirmation is required for the configured project. This does not verify actual SMTP delivery. |
+| `user_state` REST schema visibility (read-only) | Blocked | `GET /rest/v1/user_state?select=user_id&limit=1` returned `PGRST205` (table absent from PostgREST schema cache). The migration is not confirmed applied; the Supabase SQL Editor must be checked. |
 
 ## Not run
 
