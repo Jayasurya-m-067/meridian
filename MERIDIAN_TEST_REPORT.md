@@ -8,16 +8,17 @@
 |---|---|---|
 | `git diff --check` | Passed | No whitespace errors in the tracked working-tree changes checked. |
 | `node --check` on changed JavaScript files | Passed | All 13 JavaScript files changed since baseline parsed successfully with Node v24.14.1. Syntax validation only; it does not execute browser modules or exercise Supabase calls. |
-| Review of Supabase config | Passed for fail-closed placeholder | `assets/js/supabase-config.js` has empty URL/key values; no secret was present. A real auth flow cannot run until configured. |
+| Review of Supabase config | Passed | `assets/js/supabase-config.js` contains the public project URL and publishable key; no service-role key is present. |
 | Navigation-to-route comparison | Passed | Board, Vault and Ask IDs are registered in `assets/js/router.js`; source comparison only. |
 | Calendar file change check | Passed | No Calendar screen/style source was modified. No visual browser regression check was performed. |
 | Supabase Auth settings (read-only) | Passed | `GET /auth/v1/settings` returned HTTP 200; email sign-in is enabled and email confirmation is required for the configured project. This does not verify actual SMTP delivery. |
-| `user_state` REST schema visibility (read-only) | Blocked | `GET /rest/v1/user_state?select=user_id&limit=1` returned `PGRST205` (table absent from PostgREST schema cache). The migration is not confirmed applied; the Supabase SQL Editor must be checked. |
+| Authenticated workspace tables, anonymous access (read-only) | Passed for anonymous denial | Requests to `user_state`, `user_vault_notes`, and `user_videos` each returned HTTP 401 / PostgreSQL `42501 permission denied`. This demonstrates anonymous access is blocked; it does not verify owner access or RLS behavior for signed-in accounts. An earlier check returned `PGRST205`; a later check found the tables. |
+| `meridian-videos` Storage bucket | Not verified | Anonymous bucket lookup returned `NoSuchBucket`; object listing returned an empty result. Public responses do not prove the bucket's existence/privacy configuration. Inspect it in Supabase Dashboard. |
 
 ## Not run
 
 - No repository test suite was available: the baseline has no package manifest or configured test runner.
-- No migration application or PostgreSQL/Supabase SQL execution.
+- The migration was not executed by this agent. The user reports running it in SQL Editor; REST checks now find the three tables and deny anonymous access, but the SQL Editor result, RLS policy definitions and bucket configuration have not been independently inspected.
 - No real signup, OTP delivery/verification, resend, password login, recovery email, reset, or logout.
 - No two-account test of first-time empty workspace, returning restore, cross-account reads/writes, cache separation, Vault, or video objects.
 - No RLS/storage policy enforcement test; target-project pre-existing policies are unknown.
