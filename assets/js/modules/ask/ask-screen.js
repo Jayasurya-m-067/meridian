@@ -10,16 +10,18 @@
    ============================================================ */
 
 import { html, raw, icon, pagehead, btn, empty, on, qs, qsa } from '../../ui.js';
-import { toast } from '../../chrome.js';
+import { toast, dialog } from '../../chrome.js';
+import { QUEUE } from '../../data.js';
+import { openVideoPlayer, getSettingsState } from '../../store.js';
 import { renderMarkdown } from '../vault/markdown.js';
 import { listNotes, saveNote, detectMode } from '../vault/vault-client.js';
 import { getAccessToken } from '../../auth.js';
-import { getSettingsState } from '../../store.js';
 
 const state = {
   q: '',
   busy: false,
   result: null,
+  chat: [],           // [{ role: 'user'|'assistant', text, result?, error?, errorHint? }]
   error: null,
   status: null,
   mode: 'ask',        // ask | cards | guide
@@ -29,6 +31,77 @@ const state = {
   cards: null,
   guide: null,
 };
+
+let _mermaidPromise = null;
+function loadMermaid() {
+  if (!_mermaidPromise) {
+    _mermaidPromise = import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+      .then((m) => m.default || m)
+      .catch(() => null);
+  }
+  return _mermaidPromise;
+}
+
+async function renderMermaidBlocks(container) {
+  const blocks = qsa('pre.md-pre[data-lang="mermaid"]', container);
+  if (!blocks.length) return;
+  const mermaid = await loadMermaid();
+  if (!mermaid) return;
+  const dark = document.documentElement.dataset.theme === 'dark';
+  mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict' });
+  for (let i = 0; i < blocks.length; i++) {
+    const pre = blocks[i];
+    const code = pre.textContent.trim();
+    if (!code) continue;
+    try {
+      const id = `ask-mmd-${Date.now()}-${i}`;
+      const { svg } = await mermaid.render(id, code);
+      const wrap = document.createElement('div');
+      wrap.className = 'ask-diagram';
+      wrap.innerHTML = svg;
+      pre.replaceWith(wrap);
+    } catch (e) {
+      /* keep readable code fallback if diagram syntax fails */
+    }
+  }
+}
+
+function slugify(s) {
+  return String(s || '').toLowerCase().replace(/\.md$/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+async function openCitation(path, sec, label) {
+  const cleanName = path.split('/').pop().replace(/\.md$/i, '');
+  let note = null;
+  try { note = await readNote(path); } catch (e) { /* ignore */ }
+
+  const candidates = [cleanName, note && note.title, label].filter(Boolean).map(slugify);
+  const vid = QUEUE.find((v) => {
+    const vSlug = slugify(v.title || v.name || '');
+    const fSlug = slugify((v.file || v.relPath || '').split(/[\\/]/).pop());
+    return candidates.some((c) => c && (vSlug === c || fSlug === c || vSlug.includes(c) || c.includes(vSlug)));
+  });
+
+  if (vid) {
+    openVideoPlayer(vid, { seekSec: sec || 0 });
+    const mm = String(Math.floor((sec || 0) / 60)).padStart(2, '0');
+    const ss = String((sec || 0) % 60).padStart(2, '0');
+    toast(`Opened ${vid.title} at ${mm}:${ss}`, 'Citation');
+    return;
+  }
+
+  if (note && note.body) {
+    dialog({
+      title: note.title || cleanName,
+      sub: path,
+      body: `<div class="prose" style="max-height:60vh;overflow:auto">${renderMarkdown(note.body)}</div>`,
+      confirm: 'Close',
+    });
+    return;
+  }
+
+  toast(`Could not locate ${cleanName}`, 'Citation');
+}
 
 const SUGGESTIONS = [
   'What is the difference between a CTE and a subquery?',
@@ -52,16 +125,16 @@ function citeChip(c, i) {
 
 /* ---------------- answer ---------------- */
 
-function answerHTML() {
-  if (state.error) {
+function renderTurnResult(turn) {
+  if (turn.error) {
     return String(html`
       <div class="ask-note neg">
-        <b>${state.error}</b>
-        ${state.errorHint ? html`<p>${state.errorHint}</p>` : ''}
+        <b>${turn.error}</b>
+        ${turn.errorHint ? html`<p>${turn.errorHint}</p>` : ''}
       </div>
     `);
   }
-  const r = state.result;
+  const r = turn.result;
   if (!r) return '';
 
   if (!r.found) {
@@ -81,16 +154,44 @@ function answerHTML() {
 
   return String(html`
     <div class="ask-answer">
-      <div class="aa-body">${raw(renderMarkdown(r.answer))}</div>
-      <div class="aa-cites">
-        <div class="ac-h">Sources <span>${r.citations.length}</span></div>
-        <div class="cite-row">${r.citations.map((c, i) => citeChip(c, i))}</div>
-      </div>
+      <div class="aa-body prose">${raw(renderMarkdown(r.answer))}</div>
+      ${r.citations && r.citations.length ? html`
+        <div class="aa-cites">
+          <div class="ac-h">Sources <span>${r.citations.length}</span></div>
+          <div class="cite-row">${r.citations.map((c, i) => citeChip(c, i))}</div>
+        </div>
+      ` : html`
+        ${r.sources && r.sources.length ? html`
+          <div class="aa-cites">
+            <div class="ac-h">Related in your material <span>${r.sources.length}</span></div>
+            <div class="cite-row">${r.sources.slice(0, 3).map((c, i) => citeChip(c, i))}</div>
+          </div>
+        ` : ''}
+      `}
       ${r.dropped && r.dropped.length ? html`
         <p class="aa-drop">${r.dropped.length} citation${r.dropped.length > 1 ? 's' : ''} removed — the model referenced a source that does not exist.</p>
       ` : ''}
     </div>
   `);
+}
+
+function answerHTML() {
+  if (state.chat.length) {
+    return String(html`
+      <div class="ask-chat">
+        ${state.chat.map((t) => t.role === 'user'
+          ? html`<div class="ask-turn-q"><span class="tq-tag">You</span><span>${t.text}</span></div>`
+          : html`<div class="ask-turn-a">${raw(renderTurnResult(t))}</div>`)}
+      </div>
+    `);
+  }
+  if (state.error) {
+    return renderTurnResult({ error: state.error, errorHint: state.errorHint });
+  }
+  if (state.result) {
+    return renderTurnResult({ result: state.result });
+  }
+  return '';
 }
 
 /* ---------------- flashcards ---------------- */
@@ -143,10 +244,12 @@ function guideHTML() {
       </button>
     </div>
     <div class="prose guide-body">${raw(renderMarkdown(state.guide.markdown))}</div>
-    <div class="aa-cites">
-      <div class="ac-h">Sources <span>${state.guide.citations.length}</span></div>
-      <div class="cite-row">${state.guide.citations.map((c, i) => citeChip(c, i))}</div>
-    </div>
+    ${state.guide.citations && state.guide.citations.length ? html`
+      <div class="aa-cites">
+        <div class="ac-h">Sources <span>${state.guide.citations.length}</span></div>
+        <div class="cite-row">${state.guide.citations.map((c, i) => citeChip(c, i))}</div>
+      </div>
+    ` : ''}
   `);
 }
 
@@ -181,7 +284,7 @@ export async function render(root) {
     try {
       data = await response.json();
     } catch (err) {
-      throw new Error('Ask is not available on this host. Its authenticated Python service is not running.');
+      throw new Error('Ask is not available on this host. Its authenticated Ask service is not running.');
     }
     if (!response.ok) throw new Error(data.error || `Ask request failed (${response.status}).`);
     return data;
@@ -194,17 +297,9 @@ export async function render(root) {
     lessons: state.lessons.length,
     reason: 'Ask service is unavailable on this host.',
   };
-  try {
-    Object.assign(status, await askRequest('/api/ask/status'));
-  } catch (err) {
-    status.reason = err.message || status.reason;
-  }
-  state.status = status;
-
-  const hasTranscripts = state.lessons.some((l) => /^@\d{1,2}:\d{2}/m.test(l.body || ''));
-  const hasNotes = state.notes.length > 0;
   const aiMode = getSettingsState().askAiMode === 'ai' ? 'ai' : 'local';
 
+  // Render shell immediately so the page is never blank while checking status
   root.innerHTML = String(html`
     <div class="page">
       ${pagehead(
@@ -218,14 +313,25 @@ export async function render(root) {
           </div>
         `
       )}
+      <div id="askBanner"></div>
+      <div id="askStage"></div>
+    </div>
+  `);
 
+  const bannerEl = qs('#askBanner');
+  const stage = qs('#askStage');
+
+  const canUseNow = () => !!state.status?.configured;
+  const paintBanner = () => {
+    const hasTranscripts = (status.chunks > 0) || state.lessons.some((l) => /^@\d{1,2}:\d{2}/m.test(l.body || ''));
+    const hasNotes = state.notes.length > 0;
+    bannerEl.innerHTML = String(html`
       ${!status.configured ? html`
         <div class="ask-note warn">
           <div class="an-h">${icon('gear', 14)}<b>Private Ask is unavailable</b></div>
           <p>${status.reason}</p>
         </div>
       ` : ''}
-
       ${status.configured && aiMode === 'ai' && !status.ai_configured ? html`
         <div class="ask-note warn">
           <div class="an-h">${icon('gear', 14)}<b>AI provider is not configured</b></div>
@@ -247,7 +353,6 @@ export async function render(root) {
           <p>Ask reached its 500-note limit and may not include older Vault items.</p>
         </div>
       ` : ''}
-
       ${!hasTranscripts && !hasNotes ? html`
         <div class="ask-note">
           <div class="an-h">${icon('video', 14)}<b>No lessons or notes to search</b></div>
@@ -260,29 +365,29 @@ export async function render(root) {
           <p>Lesson timestamp citations become available when your Vault includes timestamped transcripts.</p>
         </div>
       ` : ''}
-
-      <div id="askStage"></div>
-    </div>
-  `);
-
-  const stage = qs('#askStage');
+    `);
+  };
 
   function paint() {
+    const locked = !canUseNow();
     if (state.mode === 'ask') {
       stage.innerHTML = String(html`
         <form class="ask-form" id="askForm">
           <div class="field grow">
             ${icon('search', 14)}
             <input type="search" id="askInput" value="${state.q}"
-                   placeholder="Ask about anything in your lessons or notes…"
+                   placeholder="Ask about DA, ML, your lessons, or request a diagram…"
                    aria-label="Your question" autocomplete="off">
           </div>
-          <button class="btn btn-primary" type="submit" ${state.busy ? raw('disabled') : ''}>
-            ${state.busy ? 'Searching…' : 'Ask'}
+          <button class="btn btn-primary" type="submit" ${state.busy || locked ? raw('disabled') : ''}>
+            ${state.busy ? 'Thinking…' : 'Ask'}
           </button>
+          ${state.chat.length ? html`
+            <button class="btn btn-ghost" type="button" data-clear-chat>New chat</button>
+          ` : ''}
         </form>
 
-        ${!state.result && !state.busy ? html`
+        ${!state.chat.length && !state.result && !state.busy ? html`
           <div class="ask-suggest">
             <div class="as-h">Try</div>
             ${SUGGESTIONS.map((s) => html`
@@ -291,14 +396,14 @@ export async function render(root) {
           </div>
         ` : ''}
 
+        ${raw(answerHTML())}
+
         ${state.busy ? html`
           <div class="ask-busy">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <em>Retrieving passages, then checking every citation…</em>
+            <em>Thinking and checking your study material…</em>
           </div>
         ` : ''}
-
-        ${answerHTML()}
       `);
     }
 
@@ -320,12 +425,12 @@ export async function render(root) {
             `)}
           </div>
           <div class="pick-acts">
-            <button class="btn btn-primary" type="button" data-gen-cards ${state.busy ? raw('disabled') : ''}>
+            <button class="btn btn-primary" type="button" data-gen-cards ${state.busy || locked ? raw('disabled') : ''}>
               ${state.busy ? 'Writing…' : 'Generate cards'}
             </button>
           </div>
         ` : empty('video', 'No lessons in the vault', 'Run the lesson seeder to create one .md per indexed video.')}
-        ${cardsHTML()}
+        ${raw(cardsHTML())}
       `);
     }
 
@@ -348,29 +453,46 @@ export async function render(root) {
             `)}
           </div>
           <div class="pick-acts">
-            <button class="btn btn-primary" type="button" data-gen-guide ${state.busy ? raw('disabled') : ''}>
+            <button class="btn btn-primary" type="button" data-gen-guide ${state.busy || locked ? raw('disabled') : ''}>
               ${state.busy ? 'Writing…' : 'Generate guide'}
             </button>
           </div>
         ` : empty('video', 'No lessons in the vault', 'Run the lesson seeder first.')}
-        ${guideHTML()}
+        ${raw(guideHTML())}
       `);
     }
+
+    renderMermaidBlocks(stage);
   }
 
   async function runAsk(question) {
-    state.q = question;
+    const history = state.chat
+      .filter((t) => t.role === 'user' || (t.result && t.result.found && t.result.answer))
+      .slice(-6)
+      .map((t) => ({ role: t.role, content: t.role === 'user' ? t.text : t.result.answer }));
+
+    state.chat.push({ role: 'user', text: question });
+    state.q = '';
     state.busy = true;
     state.result = null;
     state.error = null;
     paint();
     try {
-      state.result = await askRequest('/api/ask/query', { question, ai_mode: aiMode });
+      const data = await askRequest('/api/ask/query', { question, history, ai_mode: aiMode });
+      if (!data.ok) {
+        state.chat.push({ role: 'assistant', error: data.error || 'The agent could not answer.', errorHint: data.hint || '' });
+      } else {
+        state.result = data;
+        state.chat.push({ role: 'assistant', result: data });
+      }
     } catch (err) {
       state.error = err.message || 'Ask request failed.';
+      state.chat.push({ role: 'assistant', error: state.error });
     } finally {
       state.busy = false;
       paint();
+      const inp = qs('#askInput');
+      if (inp) inp.focus();
     }
   }
 
@@ -391,13 +513,25 @@ export async function render(root) {
     if (v) runAsk(v);
   });
 
-  on(root, 'click', '[data-suggest]', (e, b) => runAsk(b.dataset.suggest));
+  on(root, 'click', '[data-open-settings]', () => { location.hash = '#/settings'; });
+
+  on(root, 'click', '[data-suggest]', (e, b) => {
+    if (!canUseNow()) { toast('Verify your API key in Settings first', 'Ask'); return; }
+    runAsk(b.dataset.suggest);
+  });
+
+  on(root, 'click', '[data-clear-chat]', () => {
+    state.chat = [];
+    state.result = null;
+    state.error = null;
+    state.q = '';
+    paint();
+  });
 
   on(root, 'click', '[data-cite]', (e, b) => {
     const path = b.dataset.cite;
     const sec = Number(b.dataset.sec || 0);
-    window.dispatchEvent(new CustomEvent('meridian:open-lesson', { detail: { path, sec } }));
-    toast(`Opening <b>${path.split('/').pop().replace('.md', '')}</b> at ${b.textContent.trim()}`, 'Citation');
+    openCitation(path, sec, b.textContent.trim());
   });
 
   on(root, 'click', '[data-pick]', (e, b) => {
@@ -471,4 +605,32 @@ export async function render(root) {
   });
 
   paint();
+
+  // Hydrate server status & lessons without blocking initial render
+  (async () => {
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 4000);
+      const res = await fetch('/api/ask/status', { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
+        status = await res.json();
+        state.status = status;
+      }
+    } catch (e) { /* static host */ }
+    await detectMode();
+    const lessons = await listNotes('lessons');
+    state.lessons = lessons.length ? lessons : QUEUE.map((v) => ({
+      path: `lessons/${slugify(v.title || v.name)}.md`,
+      title: v.title || v.name,
+      tags: [v.track || 'Study'],
+      body: '',
+    }));
+    paintBanner();
+    state.status = status;
+  paintBanner();
+  paint();
+  askRequest('/api/ask/status').then((d) => { Object.assign(status, d); state.status = status; paintBanner(); paint(); }).catch((err) => { status.reason = err.message || status.reason; state.status = status; paintBanner(); paint(); });
+
+  })();
 }

@@ -1,9 +1,9 @@
 /* ============================================================
-   settings.js — grouped rows, one control per row, no mystery
+   settings.js — grouped rows, browser-truthful storage & backup
    ============================================================ */
 
-import { SETTINGS } from '../data.js';
-import { html, pagehead, btn, on, qs } from '../ui.js';
+import { SETTINGS, QUEUE } from '../data.js';
+import { html, pagehead, btn, on } from '../ui.js';
 import { toast } from '../chrome.js';
 import {
   getSettingsState,
@@ -70,6 +70,7 @@ function rowHTML(row, gi, ri, saved) {
 export function render(root) {
   const saved = getSettingsState();
   const account = getCurrentUser();
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || '');
   root.innerHTML = String(html`
     <div class="page">
       ${pagehead(
@@ -89,7 +90,7 @@ export function render(root) {
             ${g.rows.map((row, ri) => rowHTML(row, gi, ri, saved))}
             ${g.actions.length ? html`
               <div class="flex" style="margin-top:var(--s4);gap:var(--s2)">
-                ${g.actions.map((a) => btn(a.label, { rank: a.primary ? 'primary' : 'ghost', data: a.label === 'Scan now' ? 'data-scan-now' : '' }))}
+                ${g.actions.map((a) => btn(a.label, { rank: a.primary ? 'primary' : 'ghost', data: a.label === 'Scan now' ? 'data-scan-now' : 'data-save-all' }))}
               </div>
             ` : ''}
           </section>
@@ -176,6 +177,32 @@ export function render(root) {
             <div class="ctl">
               <span class="badge">Supabase</span>
             </div>
+          </div>
+          <div class="setrow">
+            <div class="lab">
+              <b>Ask AI API key</b>
+              <span>Stored masked in this browser only — never visible to others. Ask unlocks only after verification.</span>
+            </div>
+            <div class="ctl">
+              ${askKey.valid ? html`
+                <div class="pathfield" style="max-width:360px">
+                  <div class="inp">${askKey.masked} · Verified</div>
+                  <button class="btn btn-ghost btn-sm" type="button" data-clear-ask-key>Remove key</button>
+                </div>
+              ` : html`
+                <div class="pathfield" style="max-width:360px">
+                  <input type="password" id="askKeyInput" class="inp" placeholder="Paste Gemini API key…" autocomplete="off" style="min-width:190px">
+                  <button class="btn btn-primary btn-sm" type="button" data-verify-ask-key>Verify &amp; Save</button>
+                </div>
+              `}
+            </div>
+          </div>
+          <div class="setrow">
+            <div class="lab">
+              <b>Keyboard shortcuts</b>
+              <span><kbd>${isMac ? '⌘K' : 'Ctrl+K'}</kbd> search · <kbd>Shift+K</kbd> command palette · <kbd>Esc</kbd> close · <kbd>T</kbd> jump to today (Planner &amp; Calendar)</span>
+            </div>
+            <div class="ctl"></div>
           </div>
         </section>
       </div>

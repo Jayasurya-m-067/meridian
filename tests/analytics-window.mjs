@@ -26,7 +26,8 @@ try {
   const heatmap = getHeatmap84();
   const trend = getWeeklyTrend();
   assert.equal(heatmap.length, 84);
-  assert.equal(heatmap.at(-1), 4, 'the final heatmap day must be today');
+  assert.equal(heatmap.at(-1).date, todayISO(), 'the final heatmap date must be today');
+  assert.equal(heatmap.at(-1).level, 4, 'the final heatmap day level must reflect today');
   assert.equal(trend.length, 6);
   assert.equal(trend.at(-1).study, 2, 'the final trend week must include this week');
 } finally {

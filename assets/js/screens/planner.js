@@ -13,6 +13,7 @@ import {
   addTaskToDate,
   saveTasks,
   getDailyWatchedSec,
+  addDailyWatchedSec,
   openVideoPlayer,
 } from '../store.js';
 
@@ -257,7 +258,7 @@ export function render(root) {
 
         <aside class="plan-side" aria-label="Suggestions and plan">
           <div>
-            ${sechead('Suggested', 'From M:\\projecto1')}
+            ${sechead('Suggested', 'From your queue')}
             <div class="rows" id="suggList">
               ${suggestions.map((s, i) => html`
                 <div class="row" role="button" tabindex="0" data-sugg="${i}">
@@ -343,7 +344,7 @@ export function render(root) {
       sub: `Pinned to ${formatDayHeading(selectedDate)}.`,
       body: String(html`
         <div class="formrow">
-          <label for="nvfilter">Filter videos (M:\projecto1)</label>
+          <label for="nvfilter">Filter lessons</label>
           <input id="nvfilter" placeholder="Type to filter ${QUEUE.length} videos…">
         </div>
         <div class="formrow">
@@ -434,6 +435,8 @@ export function render(root) {
     const curTasks = getTasksForDate(selectedDate);
     const i = Number(b.dataset.idx);
     curTasks[i].done = !curTasks[i].done;
+    const mins = curTasks[i].durMin || parseDurMin(curTasks[i].dur, 30);
+    addDailyWatchedSec(selectedDate, curTasks[i].done ? mins * 60 : -(mins * 60));
     saveTasks();
     paint();
   });

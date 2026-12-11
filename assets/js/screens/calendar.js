@@ -203,6 +203,12 @@ function dayHTML() {
 }
 
 export function render(root) {
+  const jump = sessionStorage.getItem('sm-cal-date');
+  if (jump && /^\d{4}-\d{2}-\d{2}$/.test(jump)) {
+    sessionStorage.removeItem('sm-cal-date');
+    const [jy, jm, jd] = jump.split('-').map(Number);
+    state.year = jy; state.month = jm - 1; state.sel = jd;
+  }
   const dateStr = selectedISO();
   const schedCount = monthScheduledCount(state.year, state.month);
 
@@ -327,7 +333,7 @@ export function render(root) {
           <input id="calFilter" placeholder="Type to filter ${QUEUE.length} videos…">
         </div>
         <div class="formrow">
-          <label for="calVid">Video from M:\\projecto1</label>
+          <label for="calVid">Lesson</label>
           <select id="calVid">
             <option value="">— Custom task only —</option>
             ${html`${QUEUE.slice(0, 150).map((v) => html`<option value="${v.id}">[${v.track}] ${v.n} · ${v.t} (${v.dur})</option>`)}`}

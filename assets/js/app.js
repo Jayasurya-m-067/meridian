@@ -93,6 +93,10 @@ async function boot() {
   document.addEventListener('meridian:persistence-error', (event) => {
     toast(`Cloud save failed: ${event.detail?.message || 'Unknown error'}`, 'Sync');
   });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 }
 
 if (document.readyState === 'loading') {

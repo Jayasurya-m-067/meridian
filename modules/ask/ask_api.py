@@ -181,7 +181,8 @@ def handle(handler, parsed) -> bool:
             except (TypeError, ValueError):
                 k = 6
             use_llm = body.get("ai_mode") == "ai"
-            _json(handler, 200, ask.ask(question, k, notes=notes, use_llm=use_llm))
+            history = body.get("history") if isinstance(body.get("history"), list) else []
+            _json(handler, 200, ask.ask(question, k, notes=notes, use_llm=use_llm, history=history))
             return True
 
         if path == "/api/ask/flashcards":
