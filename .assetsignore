@@ -8,7 +8,7 @@ docs/
 /modules/
 supabase/
 tests/
-vault/
+/vault/
 *.py
 *.pyw
 *.bat
