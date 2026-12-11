@@ -240,14 +240,27 @@ export async function render(root) {
     if (submitBtn) submitBtn.disabled = true;
 
     try {
-      await uploadPrivateFile(file, { title, folder });
+      await uploadPrivateFile(file, {
+        title,
+        folder,
+        onProgress: ({ loaded, total, pct }) => {
+          if (statusEl) {
+            statusEl.textContent = `Uploading "${file.name}" — ${pct}% (${formatBytes(loaded)} / ${formatBytes(total)})`;
+          }
+        },
+      });
+      if (statusEl) statusEl.textContent = 'Saving file metadata…';
       await refreshPrivateLibrary();
       toast(`Uploaded "${title.trim() || file.name}" to your private library`, 'My Library');
       state.busy = false;
       paint();
     } catch (err) {
       state.busy = false;
-      if (submitBtn) submitBtn.disabled = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        const label = submitBtn.querySelector('span');
+        if (label) label.textContent = 'Upload';
+      }
       if (statusEl) statusEl.textContent = `Upload failed: ${err.message || err}`;
       toast(`Upload failed: ${err.message || err}`, 'My Library');
     }

@@ -1,4 +1,5 @@
-import { getSupabaseClient, getVerifiedUser } from './auth.js';
+import { getAccessToken, getSupabaseClient, getVerifiedUser } from './auth.js';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-config.js';
 
 const BUCKET = 'meridian-videos';
 const MAX_FILE_BYTES = 2 * 1024 * 1024 * 1024;
@@ -116,7 +117,70 @@ export async function listPrivateVideos() {
   return listPrivateFiles();
 }
 
-export async function uploadPrivateFile(file, { title = '', folder = '', relPath = '', durationSec = 0 } = {}) {
+function uploadObjectWithProgress({ bucket, objectPath, file, contentType, accessToken, onProgress }) {
+  if (typeof XMLHttpRequest === 'undefined' || !accessToken || !SUPABASE_URL) {
+    return null;
+  }
+  return new Promise((resolve, reject) => {
+    const encodedPath = objectPath.split('/').map(encodeURIComponent).join('/');
+    const url = `${SUPABASE_URL.replace(/\/+$/, '')}/storage/v1/object/${encodeURIComponent(bucket)}/${encodedPath}`;
+    const xhr = new XMLHttpRequest();
+    let stallTimer = null;
+    const resetStall = () => {
+      clearTimeout(stallTimer);
+      stallTimer = setTimeout(() => {
+        xhr.abort();
+        reject(new Error('Upload stalled for 60 seconds. Check your connection or try a smaller file (Supabase Free allows up to 50 MB per file).'));
+      }, 60000);
+    };
+
+    xhr.open('POST', url, true);
+    xhr.setRequestHeader('apikey', SUPABASE_ANON_KEY);
+    xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
+    xhr.setRequestHeader('x-upsert', 'false');
+    xhr.setRequestHeader('cache-control', '3600');
+    xhr.setRequestHeader('Content-Type', contentType || 'application/octet-stream');
+
+    xhr.upload.onprogress = (ev) => {
+      resetStall();
+      if (typeof onProgress === 'function' && ev.lengthComputable && ev.total > 0) {
+        onProgress({
+          loaded: ev.loaded,
+          total: ev.total,
+          pct: Math.min(100, Math.round((ev.loaded / ev.total) * 100)),
+        });
+      }
+    };
+    xhr.onload = () => {
+      clearTimeout(stallTimer);
+      if (xhr.status >= 200 && xhr.status < 300) {
+        resolve();
+        return;
+      }
+      let msg = `Upload failed (HTTP ${xhr.status})`;
+      try {
+        const parsed = JSON.parse(xhr.responseText || '{}');
+        if (parsed.message || parsed.error) msg = parsed.message || parsed.error;
+      } catch (e) {}
+      if (xhr.status === 413 || /maximum allowed size|payload too large/i.test(msg)) {
+        msg = 'File exceeds your Supabase Storage size limit (50 MB max on the Supabase Free plan).';
+      }
+      reject(new Error(msg));
+    };
+    xhr.onerror = () => {
+      clearTimeout(stallTimer);
+      reject(new Error('Network error during upload. If this file is over 50 MB, Supabase Free blocks uploads above 50 MB.'));
+    };
+    xhr.onabort = () => {
+      clearTimeout(stallTimer);
+    };
+
+    resetStall();
+    xhr.send(file);
+  });
+}
+
+export async function uploadPrivateFile(file, { title = '', folder = '', relPath = '', durationSec = 0, onProgress = null } = {}) {
   if (!(file instanceof File) || !file.size) throw new Error('Choose a non-empty file.');
   if (file.size > MAX_FILE_BYTES) throw new Error('The private storage limit is 2 GiB per file.');
 
@@ -137,19 +201,40 @@ export async function uploadPrivateFile(file, { title = '', folder = '', relPath
 
   const userId = await ownerId();
   const client = getSupabaseClient();
-  const safeName = file.name.replace(/[\\/\0]/g, '_').slice(-160) || (video ? 'video' : 'document');
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^_+|_+$/g, '').slice(-120) || (video ? 'video.mp4' : 'document');
   const objectPath = `${userId}/${crypto.randomUUID()}-${safeName}`;
 
-  const { error: uploadError } = await client.storage.from(BUCKET).upload(objectPath, file, {
-    cacheControl: '3600',
+  const accessToken = await getAccessToken().catch(() => null);
+  const xhrPromise = uploadObjectWithProgress({
+    bucket: BUCKET,
+    objectPath,
+    file,
     contentType,
-    upsert: false,
+    accessToken,
+    onProgress,
   });
-  if (uploadError) {
-    if (doc && String(uploadError.message || '').toLowerCase().includes('mime')) {
-      throw new Error('PDF/document uploads require applying the latest Supabase SQL migration (202612110001_multiuser_library_and_profiles.sql).');
+
+  if (xhrPromise) {
+    try {
+      await xhrPromise;
+    } catch (uploadError) {
+      if (doc && String(uploadError.message || '').toLowerCase().includes('mime')) {
+        throw new Error('PDF/document uploads require applying the latest Supabase SQL migration (202612110001_multiuser_library_and_profiles.sql).');
+      }
+      throw uploadError;
     }
-    throw uploadError;
+  } else {
+    const { error: uploadError } = await client.storage.from(BUCKET).upload(objectPath, file, {
+      cacheControl: '3600',
+      contentType,
+      upsert: false,
+    });
+    if (uploadError) {
+      if (doc && String(uploadError.message || '').toLowerCase().includes('mime')) {
+        throw new Error('PDF/document uploads require applying the latest Supabase SQL migration (202612110001_multiuser_library_and_profiles.sql).');
+      }
+      throw uploadError;
+    }
   }
 
   const baseRow = {
