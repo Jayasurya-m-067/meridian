@@ -7,6 +7,7 @@ import { qs } from './ui.js';
 
 const ROUTES = {
   overview:  { mod: () => import('./screens/overview.js'),  crumb: ['Overview'],   title: 'Overview' },
+  library:   { mod: () => import('./screens/library.js'),   crumb: ['My Library'], title: 'My Library' },
   queue:     { mod: () => import('./screens/queue.js'),     crumb: ['Study queue'], title: 'Study queue' },
   roadmaps:  { mod: () => import('./screens/roadmaps.js'),  crumb: ['Roadmaps'],   title: 'Roadmaps' },
   planner:   { mod: () => import('./screens/planner.js'),   crumb: ['Planner'],    title: 'Planner' },
