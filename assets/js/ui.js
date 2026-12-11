@@ -83,6 +83,7 @@ const P = {
   link: '<path d="M10 13a4 4 0 006 .4l2-2a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 11a4 4 0 00-6-.4l-2 2A4 4 0 0012 18l1-1"/>',
   refresh: '<path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/>',
   play_circle: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/>',
+  folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 };
 
 export function icon(name, size = 16, cls = '') {
