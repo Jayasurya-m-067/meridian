@@ -1,0 +1,183 @@
+/* ============================================================
+   library.css — private per-user videos, PDFs & study docs
+   ============================================================ */
+
+.lib-upload-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  padding: var(--s4);
+  margin-bottom: var(--s5);
+}
+
+.lib-upload-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+  flex-wrap: wrap;
+}
+
+.lib-upload-head h2 {
+  font-size: var(--t-md, 15px);
+  font-weight: 600;
+  margin: 0;
+}
+
+.lib-upload-form {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) minmax(160px, 1fr) minmax(140px, 0.8fr) auto;
+  gap: var(--s3);
+  align-items: end;
+}
+
+.lib-upload-form .fld {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lib-upload-form label {
+  font-size: var(--t-xs);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.lib-upload-form input[type="text"],
+.lib-upload-form input[type="file"] {
+  height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm, 6px);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--t-sm);
+  width: 100%;
+}
+
+.lib-upload-status {
+  margin-top: var(--s2);
+  font-size: var(--t-xs);
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.lib-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+  flex-wrap: wrap;
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: var(--s4);
+}
+
+.lib-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  padding: var(--s4);
+  transition: border-color 140ms ease;
+}
+
+.lib-card:hover {
+  border-color: var(--border-strong, var(--accent));
+}
+
+.lib-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.lib-card-title {
+  font-size: var(--t-ui, 14px);
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.lib-card-meta {
+  font-size: var(--t-xs);
+  color: var(--muted);
+  font-family: var(--f-mono);
+  margin-top: 4px;
+}
+
+.lib-kind-tag {
+  font-size: 11px;
+  font-family: var(--f-mono);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.lib-kind-tag.video {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.lib-prog-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lib-prog-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  font-family: var(--f-mono);
+}
+
+.lib-prog-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.lib-prog-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.lib-card-acts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--border);
+}
+
+.lib-pdf-frame {
+  width: 100%;
+  height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm, 6px);
+  background: var(--bg);
+}
+
+@media (max-width: 860px) {
+  .lib-upload-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -98,6 +98,52 @@ function setGateError(err) {
   drawAuthGate();
 }
 
+export async function claimUsername(username, displayName = '') {
+  const cleaned = String(username || '').trim().toLowerCase();
+  if (!cleaned) return null;
+  if (!/^[a-z0-9_]{3,30}$/.test(cleaned)) {
+    throw new Error('Username must be 3-30 lowercase letters, numbers, or underscores.');
+  }
+  const { data, error } = await getSupabaseClient().rpc('claim_username', {
+    p_username: cleaned,
+    p_display_name: displayName || '',
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function getUserProfile() {
+  const user = getCurrentUser();
+  if (!user?.id) return null;
+  try {
+    const { data, error } = await getSupabaseClient()
+      .from('user_profiles')
+      .select('username, display_name')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (error) return null;
+    return data || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function resolveIdentifierToEmail(identifier) {
+  const cleaned = String(identifier || '').trim().toLowerCase();
+  if (!cleaned) throw new Error('Enter your username or email.');
+  if (cleaned.includes('@')) return cleaned;
+  const { data, error } = await getSupabaseClient().rpc('resolve_login_email', {
+    p_identifier: cleaned,
+  });
+  if (error) {
+    throw new Error('Username login requires the latest Supabase migration, or sign in with your email address.');
+  }
+  if (!data) {
+    throw new Error('No account found with that username. Check your spelling or sign in with email.');
+  }
+  return String(data).trim().toLowerCase();
+}
+
 function drawAuthGate() {
   if (!gateRoot) return;
   const message = gateStatus
@@ -113,7 +159,7 @@ function drawAuthGate() {
   if (gateMode === 'signin') {
     form = html`
       <form data-auth-form="signin">
-        <label>Email<input name="email" type="email" autocomplete="email" required value="${gateEmail}"></label>
+        <label>Username or email<input name="identifier" type="text" autocomplete="username" placeholder="username or you@example.com" required value="${gateEmail}"></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="btn btn-primary" type="submit">Login</button>
       </form>
@@ -127,6 +173,7 @@ function drawAuthGate() {
     description = 'We will email a one-time verification code before opening your workspace.';
     form = html`
       <form data-auth-form="signup">
+        <label>Username<input name="username" type="text" autocomplete="username" pattern="[a-zA-Z0-9_]{3,30}" title="3-30 letters, numbers, or underscores" placeholder="e.g. surya_01"></label>
         <label>Email<input name="email" type="email" autocomplete="email" required value="${gateEmail}"></label>
         <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
         <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
@@ -224,6 +271,10 @@ function wireAuthGate(root) {
     try {
       if (form.dataset.authForm === 'signup') {
         gateEmail = email;
+        const username = String(values.get('username') || '').trim().toLowerCase();
+        if (username && !/^[a-z0-9_]{3,30}$/.test(username)) {
+          throw new Error('Username must be 3-30 letters, numbers, or underscores.');
+        }
         const password = String(values.get('password') || '');
         if (password !== String(values.get('confirmPassword') || '')) {
           throw new Error('The passwords do not match.');
@@ -231,25 +282,37 @@ function wireAuthGate(root) {
         const { error } = await getSupabaseClient().auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: `${location.origin}${location.pathname}` },
+          options: {
+            emailRedirectTo: `${location.origin}${location.pathname}`,
+            data: username ? { username } : {},
+          },
         });
         if (error) throw error;
         gateMode = 'verify';
         gateStatus = 'Check your email for the verification code.';
       } else if (form.dataset.authForm === 'verify') {
-        const { error } = await getSupabaseClient().auth.verifyOtp({
+        const { data, error } = await getSupabaseClient().auth.verifyOtp({
           email: gateEmail,
           token: String(values.get('token') || '').trim(),
           type: 'signup',
         });
         if (error) throw error;
+        const pendingUsername = data?.user?.user_metadata?.username;
+        if (pendingUsername) {
+          claimUsername(pendingUsername).catch(() => {});
+        }
         gateStatus = 'Email verified. Loading your private workspace…';
       } else if (form.dataset.authForm === 'signin') {
-        gateEmail = email;
-        const { error } = await getSupabaseClient().auth.signInWithPassword({
-          email,
+        const identifier = String(values.get('identifier') || values.get('email') || gateEmail).trim();
+        const resolvedEmail = await resolveIdentifierToEmail(identifier);
+        gateEmail = resolvedEmail;
+        const { data, error } = await getSupabaseClient().auth.signInWithPassword({
+          email: resolvedEmail,
           password: String(values.get('password') || ''),
         });
+        if (!error && data?.user?.user_metadata?.username) {
+          claimUsername(data.user.user_metadata.username).catch(() => {});
+        }
         if (error) {
           if (error.code === 'email_not_confirmed' || /email.*not confirmed/i.test(error.message || '')) {
             gateMode = 'verify';

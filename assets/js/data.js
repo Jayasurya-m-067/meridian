@@ -12,7 +12,8 @@ export const NAV = [
     group: 'Workspace',
     items: [
       { id: 'overview', label: 'Overview', icon: 'grid' },
-      { id: 'queue', label: 'Study Queue', icon: 'list', count: String(GENERATED_VIDEOS.length) },
+      { id: 'library', label: 'My Library', icon: 'folder', count: '0' },
+      { id: 'queue', label: 'Study Queue', icon: 'list', count: '0' },
       { id: 'roadmaps', label: 'Roadmaps', icon: 'tree' },
       { id: 'board', label: 'Board', icon: 'layers' },
     ],
@@ -90,7 +91,8 @@ export const OVERVIEW = {
 };
 
 /* ---------------- QUEUE ---------------- */
-export const QUEUE = GENERATED_VIDEOS;
+export const SAMPLE_QUEUE = GENERATED_VIDEOS;
+export const QUEUE = [];
 export const RESOURCES = GENERATED_RESOURCES;
 
 /* ---------------- FOCUS HISTORY ---------------- */

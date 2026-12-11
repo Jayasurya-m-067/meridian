@@ -11,7 +11,7 @@ import {
   saveSettingsState,
   pickLocalMediaFolder,
 } from '../store.js';
-import { getCurrentUser, getVerifiedUser, signOut } from '../auth.js';
+import { claimUsername, getCurrentUser, getUserProfile, getVerifiedUser, signOut } from '../auth.js';
 import { exportAllVaultNotes } from '../modules/vault/vault-cloud.js';
 import { createWorkspaceExport } from '../workspace-export.js';
 import {
@@ -111,6 +111,17 @@ export function render(root) {
         </section>
 
         <section class="setgroup">
+          <div class="gh"><h2>Curriculum</h2><span class="badge">Workspace</span></div>
+          <p class="gd">New accounts start with a clean library for your own uploaded videos and PDFs. Turn this on if you also want the built-in Data Analytics &amp; ML sample syllabus in Study Queue.</p>
+          <div class="setrow">
+            <div class="lab"><b>Sample DA/ML curriculum</b><span>Optional pre-indexed sample track alongside your private uploads.</span></div>
+            <div class="ctl">
+              <button type="button" class="switch" role="switch" aria-checked="${String(!!saved.showSampleCourse)}" data-sample-course aria-label="Show sample DA/ML curriculum"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="setgroup">
           <div class="gh"><h2>Local media</h2><span class="badge">This device</span></div>
           <p class="gd">Choose a local video folder for playback. Browser access is temporary and must be granted again after reloading the page; files are not uploaded.</p>
           <div class="setrow">
@@ -127,7 +138,17 @@ export function render(root) {
           <div class="setrow">
             <div class="lab"><b>Signed in</b><span>${account?.email || 'Verified account'}</span></div>
             <div class="ctl">
+              <a class="btn btn-ghost btn-sm" href="#/library">My Library</a>
               <button class="btn btn-ghost btn-sm" type="button" data-signout>Sign out</button>
+            </div>
+          </div>
+          <div class="setrow">
+            <div class="lab"><b>Username</b><span id="usernameStatus">Set a unique username so you can sign in with username + password.</span></div>
+            <div class="ctl">
+              <div class="pathfield" style="max-width:340px">
+                <input type="text" id="usernameInput" class="inp" pattern="[a-zA-Z0-9_]{3,30}" placeholder="e.g. surya_01" style="min-width:160px">
+                <button class="btn btn-ghost btn-sm" type="button" data-save-username>Save</button>
+              </div>
             </div>
           </div>
           <div class="setrow">
@@ -176,25 +197,6 @@ export function render(root) {
             </div>
             <div class="ctl">
               <span class="badge">Supabase</span>
-            </div>
-          </div>
-          <div class="setrow">
-            <div class="lab">
-              <b>Ask AI API key</b>
-              <span>Stored masked in this browser only — never visible to others. Ask unlocks only after verification.</span>
-            </div>
-            <div class="ctl">
-              ${askKey.valid ? html`
-                <div class="pathfield" style="max-width:360px">
-                  <div class="inp">${askKey.masked} · Verified</div>
-                  <button class="btn btn-ghost btn-sm" type="button" data-clear-ask-key>Remove key</button>
-                </div>
-              ` : html`
-                <div class="pathfield" style="max-width:360px">
-                  <input type="password" id="askKeyInput" class="inp" placeholder="Paste Gemini API key…" autocomplete="off" style="min-width:190px">
-                  <button class="btn btn-primary btn-sm" type="button" data-verify-ask-key>Verify &amp; Save</button>
-                </div>
-              `}
             </div>
           </div>
           <div class="setrow">
@@ -259,6 +261,40 @@ export function render(root) {
   on(root, 'click', '[data-save-all]', () => {
     saveSettingsState();
     toast('All settings saved', 'Settings');
+  });
+
+  on(root, 'click', '[data-sample-course]', (e, b) => {
+    const next = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', String(next));
+    saved.showSampleCourse = next;
+    saveSettingsState(saved);
+    toast(next ? 'Sample DA/ML curriculum enabled in Study Queue' : 'Sample curriculum hidden — showing your private library only', 'Workspace');
+  });
+
+  getUserProfile().then((profile) => {
+    const inp = qs('#usernameInput', root);
+    const status = qs('#usernameStatus', root);
+    if (profile?.username && inp) {
+      inp.value = profile.username;
+      if (status) status.textContent = `Signed in as @${profile.username}. You can log in with this username and your password.`;
+    }
+  }).catch(() => {});
+
+  on(root, 'click', '[data-save-username]', async (e, button) => {
+    const inp = qs('#usernameInput', root);
+    const status = qs('#usernameStatus', root);
+    const val = (inp?.value || '').trim().toLowerCase();
+    if (!val) { toast('Enter a username first', 'Account'); return; }
+    button.disabled = true;
+    try {
+      const savedName = await claimUsername(val);
+      if (status) status.textContent = `Username @${savedName} saved. You can now sign in with your username and password.`;
+      toast(`Username @${savedName} saved`, 'Account');
+    } catch (err) {
+      toast(`Could not save username: ${err.message || err}`, 'Account');
+    } finally {
+      button.disabled = false;
+    }
   });
 
   on(root, 'click', '[data-signout]', async () => {

@@ -2,11 +2,11 @@
    store.js — local-first persistence + media playback helpers
    ============================================================ */
 
-import { QUEUE, ROADMAPS, REVISION, START_DATE } from './data.js';
+import { QUEUE, SAMPLE_QUEUE, ROADMAPS, REVISION, START_DATE } from './data.js';
 import { html, pill, qs } from './ui.js';
 import { dialog, toast } from './chrome.js';
 import { getSupabaseClient } from './auth.js';
-import { getSignedVideoUrl } from './video-storage.js';
+import { getSignedVideoUrl, listPrivateFiles } from './video-storage.js';
 
 let localDirHandle = null;
 const blobUrlCache = new Map();
@@ -76,7 +76,8 @@ export async function resolveMediaUrl(relPath) {
 }
 
 const state = defaultState();
-const queueDefaults = QUEUE.map((video) => ({ ...video }));
+const sampleQueueDefaults = SAMPLE_QUEUE.map((video) => ({ ...video }));
+let privateLibraryItems = [];
 
 let saveTimer = null;
 
@@ -251,15 +252,71 @@ function hasMeaningfulState(saved) {
     || settings.playbackRate || settings.mediaBaseUrl || settings.focusGuard || settings.blockedApps));
 }
 
-function restoreQueueDefaults() {
-  for (let i = 0; i < QUEUE.length; i++) {
-    const video = QUEUE[i];
-    const defaults = queueDefaults[i];
-    for (const key of Object.keys(video)) {
-      if (!(key in defaults)) delete video[key];
-    }
-    Object.assign(video, defaults);
+function updateNavCounts() {
+  if (typeof document === 'undefined') return;
+  const qCnt = document.querySelector('[data-nav="queue"] .cnt');
+  if (qCnt) qCnt.textContent = String(QUEUE.length);
+  const libCnt = document.querySelector('[data-nav="library"] .cnt');
+  if (libCnt) libCnt.textContent = String(privateLibraryItems.length);
+}
+
+export function getPrivateLibraryItems() {
+  return privateLibraryItems;
+}
+
+export function rebuildQueue() {
+  QUEUE.length = 0;
+  let idx = 1;
+  for (const item of privateLibraryItems) {
+    if (item.file_kind !== 'video') continue;
+    const durSec = Number(item.duration_sec || 0);
+    QUEUE.push({
+      id: `cloud-${item.id}`,
+      idx: idx,
+      n: String(idx++).padStart(2, '0'),
+      cloudId: item.id,
+      objectPath: item.object_path,
+      t: item.title || item.original_name || 'Untitled video',
+      title: item.title || item.original_name || 'Untitled video',
+      roadmap: item.folder || 'My Library',
+      track: item.folder || 'My Library',
+      folder: item.folder || 'My Uploads',
+      relPath: item.rel_path || `cloud:${item.id}`,
+      durSec,
+      dur: fmtHMS(durSec),
+      watchSec: 0,
+      watch: '00:00:00',
+      cov: 0,
+      st: 'incomplete',
+      file: 'cloud',
+      sizeBytes: item.size_bytes || 0,
+      createdAt: item.created_at || '',
+    });
   }
+  if (state.settings?.showSampleCourse) {
+    for (const sample of sampleQueueDefaults) {
+      QUEUE.push({ ...sample });
+    }
+  }
+  hydrateVideos();
+  updateNavCounts();
+}
+
+export async function refreshPrivateLibrary() {
+  if (!activeUserId) {
+    privateLibraryItems = [];
+    rebuildQueue();
+    return [];
+  }
+  privateLibraryItems = await listPrivateFiles();
+  rebuildQueue();
+  return privateLibraryItems;
+}
+
+function restoreQueueDefaults() {
+  privateLibraryItems = [];
+  QUEUE.length = 0;
+  updateNavCounts();
 }
 
 export async function initStore(user) {
@@ -306,7 +363,11 @@ export async function initStore(user) {
   if (generation !== persistenceGeneration) return { imported: false, stale: true };
 
   persistLocal();
-  hydrateVideos();
+  try {
+    await refreshPrivateLibrary();
+  } catch (e) {
+    rebuildQueue();
+  }
   cloudReady = true;
   return { imported: false, stale: false };
 }
@@ -453,7 +514,7 @@ export function saveRoadmaps() {
 }
 
 export function downloadBackupJSON() {
-  const payload = JSON.stringify({ ...state, askKeyPresent: getAskKeyStatus().valid }, null, 2);
+  const payload = JSON.stringify(state, null, 2);
   const blob = new Blob([payload], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -685,10 +746,22 @@ export function openVideoPlayer(video, { onProgress, onAddToPlan, seekSec } = {}
   requestAnimationFrame(async () => {
     const vidEl = qs('#smPlayer');
     if (vidEl) {
+      vidEl.addEventListener('loadedmetadata', () => {
+        if ((!video.durSec || video.durSec <= 0) && Number.isFinite(vidEl.duration) && vidEl.duration > 0) {
+          video.durSec = Math.round(vidEl.duration);
+          video.dur = fmtHMS(video.durSec);
+          if (video.watchSec > 0) {
+            video.cov = Math.min(100, (video.watchSec / video.durSec) * 100);
+          }
+          if (watchVal) watchVal.textContent = `${fmtHMS(video.watchSec || 0)} / ${video.dur}`;
+          if (covVal) covVal.textContent = `${(video.cov || 0).toFixed(1)}%`;
+          if (covBar) covBar.style.width = `${Math.min(100, video.cov || 0)}%`;
+        }
+      }, { once: true });
       try {
         const resolved = await resolveMediaUrl(video.relPath);
         if (resolved && vidEl.getAttribute('src') !== resolved) vidEl.src = resolved;
-        if (!resolved) toast('Choose a local media folder or upload this video to private storage.', 'Playback');
+        if (!resolved) toast('Upload this video in My Library or choose a local media folder.', 'Playback');
       } catch (err) {
         toast(`Video could not be loaded: ${err.message || err}`, 'Playback');
       }

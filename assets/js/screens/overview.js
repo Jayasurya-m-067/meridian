@@ -90,9 +90,9 @@ export function render(root) {
     <div class="page">
       ${pagehead(
         'Overview',
-        watchSec === 0 ? 'No study logged yet. Open a lesson or start a focus block.' : 'Where the syllabus stands, and the one lesson to open next.',
+        totalVids === 0 ? 'Upload your own videos or PDFs in My Library to begin studying.' : (watchSec === 0 ? 'No study logged yet. Open a lesson or start a focus block.' : 'Where your study stands, and the one lesson to open next.'),
         html`
-          ${watchSec === 0 ? btn('Import backup', { rank: 'ghost', icon: 'upload', data: 'data-import-backup' }) : ''}
+          ${btn('My Library', { rank: 'ghost', icon: 'folder', data: 'data-go="library"' })}
           ${btn('Open study queue', { rank: 'ghost', icon: 'list', data: 'data-go="queue"' })}
           ${btn(pausedBlock ? 'Resume focus' : 'Start focus', { rank: 'primary', icon: 'play', data: 'data-go="focus"' })}
         `
@@ -126,7 +126,27 @@ export function render(root) {
               ${icon('arrowright', 15)}
             </div>
           </a>
-        ` : ''}
+        ` : html`
+          ${sechead('Get started', 'Your workspace is private to your account')}
+          <a class="s-continue" href="#/library" data-go="library">
+            <div class="play" aria-hidden="true">${icon('folder', 19)}</div>
+            <div class="info">
+              <span class="ep">Private library</span>
+              <h3>Upload your first study video or PDF</h3>
+              <div class="mt">
+                <span>Stored privately under your account</span><span class="dot"></span>
+                <span>Tracks exact playback progress &amp; notes</span>
+              </div>
+            </div>
+            <div class="go">
+              <div class="remain">
+                <b>My Library</b>
+                <span>Upload videos &amp; PDFs</span>
+              </div>
+              ${icon('arrowright', 15)}
+            </div>
+          </a>
+        `}
 
         <div class="split" style="margin-top:var(--s6)">
           <section>
