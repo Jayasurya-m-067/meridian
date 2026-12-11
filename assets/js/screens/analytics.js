@@ -122,7 +122,7 @@ export function render(root) {
         <section>
           ${sechead('Track coverage', 'Completed lessons against total')}
           <div class="curr">
-            ${tracks.map((t) => html`
+            ${tracks.length ? tracks.map((t) => html`
               <div class="track">
                 <div class="top">
                   <span class="tag">${t.code}</span>
@@ -135,7 +135,7 @@ export function render(root) {
                 </div>
                 <div class="foot">${t.ah} h watched of ${t.th} h indexed</div>
               </div>
-            `)}
+            `) : html`<p style="font-size:var(--t-sm);color:var(--muted);padding:var(--s3) 0">No tracks yet — create a roadmap or upload videos in My Library.</p>`}
           </div>
 
           <div style="margin-top:var(--s6)">

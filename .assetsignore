@@ -5,7 +5,7 @@
 **/.env*
 __pycache__/
 docs/
-modules/
+/modules/
 supabase/
 tests/
 vault/

@@ -3,7 +3,7 @@
    ============================================================ */
 
 import { QUEUE } from '../data.js';
-import { html, raw, icon, ledger, pagehead, btn, on, qs, qsa, fmtPct } from '../ui.js';
+import { html, raw, icon, ledger, pagehead, btn, empty, on, qs, qsa, fmtPct } from '../ui.js';
 import { toast, dialog } from '../chrome.js';
 import { getRoadmaps, saveRoadmaps, openVideoPlayer } from '../store.js';
 
@@ -100,8 +100,46 @@ function treeHTML(rm) {
 
 export function render(root) {
   const roadmaps = getRoadmaps();
+
+  on(root, 'click', '[data-new-rm]', () => {
+    dialog({
+      title: 'New roadmap',
+      sub: 'Add a custom learning track.',
+      body: String(html`
+        <div class="formrow"><label for="rmName">Roadmap name</label><input id="rmName" placeholder="e.g. System Design" autofocus></div>
+        <div class="formrow"><label for="rmCode">Short code (2–3 chars)</label><input id="rmCode" placeholder="SD" maxlength="3"></div>
+      `),
+      confirm: 'Create roadmap',
+      onConfirm: (s) => {
+        const name = qs('#rmName', s).value.trim();
+        if (!name) return toast('Name is required', 'Roadmaps');
+        const code = (qs('#rmCode', s).value.trim() || name.slice(0, 2)).toUpperCase();
+        const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        roadmaps.push({ id, code, name, done: 0, total: 0, pct: 0, phases: [{ name: '01_Foundations', pct: 0, open: true, topics: [] }] });
+        state.track = id;
+        state.selPi = 0;
+        state.selTi = null;
+        saveRoadmaps();
+        render(root);
+        toast(`Created <b>${name}</b>`, 'Roadmaps');
+      },
+    });
+  });
+
   let rm = roadmaps.find((r) => r.id === state.track) || roadmaps[0];
-  if (!rm) return;
+  if (!rm) {
+    root.innerHTML = String(html`
+      <div class="page">
+        ${pagehead(
+          'Roadmaps',
+          'Curriculum structure, phase by phase, with real coverage.',
+          html`${btn('New roadmap', { rank: 'primary', icon: 'plus', data: 'data-new-rm' })}`
+        )}
+        ${empty('No roadmaps yet', 'Create your own study roadmap to organize phases and topics.')}
+      </div>
+    `);
+    return;
+  }
   state.track = rm.id;
   if (state.selPi >= rm.phases.length) { state.selPi = 0; state.selTi = null; }
   roadmaps.forEach(computeRoadmapStats);
@@ -239,31 +277,6 @@ export function render(root) {
     saveRoadmaps();
     paint();
     toast(`Synced counts from <b>${QUEUE.length} indexed lessons</b>`, 'Roadmaps');
-  });
-
-  on(root, 'click', '[data-new-rm]', () => {
-    dialog({
-      title: 'New roadmap',
-      sub: 'Add a custom learning track.',
-      body: String(html`
-        <div class="formrow"><label for="rmName">Roadmap name</label><input id="rmName" placeholder="e.g. System Design" autofocus></div>
-        <div class="formrow"><label for="rmCode">Short code (2–3 chars)</label><input id="rmCode" placeholder="SD" maxlength="3"></div>
-      `),
-      confirm: 'Create roadmap',
-      onConfirm: (s) => {
-        const name = qs('#rmName', s).value.trim();
-        if (!name) return toast('Name is required', 'Roadmaps');
-        const code = (qs('#rmCode', s).value.trim() || name.slice(0, 2)).toUpperCase();
-        const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        roadmaps.push({ id, code, name, done: 0, total: 0, pct: 0, phases: [{ name: '01_Foundations', pct: 0, open: true, topics: [] }] });
-        state.track = id;
-        state.selPi = 0;
-        state.selTi = null;
-        saveRoadmaps();
-        render(root);
-        toast(`Created <b>${name}</b>`, 'Roadmaps');
-      },
-    });
   });
 
   on(root, 'click', '[data-add-phase]', () => {

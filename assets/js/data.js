@@ -23,9 +23,9 @@ export const NAV = [
     items: [
       { id: 'planner', label: 'Planner', icon: 'calendar' },
       { id: 'focus', label: 'Focus Center', icon: 'timer' },
-      { id: 'notes', label: 'Notes', icon: 'note', count: String(GENERATED_NOTES.length) },
+      { id: 'notes', label: 'Notes', icon: 'note', count: '0' },
       { id: 'vault', label: 'Vault', icon: 'note' },
-      { id: 'revision', label: 'Revision', icon: 'cards', count: String(GENERATED_REVISION_CARDS.length) },
+      { id: 'revision', label: 'Revision', icon: 'cards', count: '0' },
       { id: 'ask', label: 'Ask', icon: 'spark' },
     ],
   },
@@ -36,10 +36,6 @@ export const NAV = [
       { id: 'calendar', label: 'Calendar', icon: 'grid-cal' },
       { id: 'reports', label: 'Reports', icon: 'doc' },
     ],
-  },
-  {
-    group: '',
-    items: [{ id: 'settings', label: 'Settings', icon: 'gear' }],
   },
 ];
 
@@ -75,10 +71,7 @@ export const OVERVIEW = {
     remaining: '11h 05m',
     duration: '11:05:10',
   },
-  curriculum: [
-    { name: 'Machine-Learning', code: 'ML', done: 0, total: 196, pct: 0, ah: '0.00', th: '350.85' },
-    { name: 'Data-Analyst', code: 'DA', done: 0, total: 157, pct: 0, ah: '0.00', th: '140.17' },
-  ],
+  curriculum: [],
   recent: [],
   trend: [
     { label: 'Dec 09', study: 0, focus: 0 },
@@ -91,9 +84,9 @@ export const OVERVIEW = {
 };
 
 /* ---------------- QUEUE ---------------- */
-export const SAMPLE_QUEUE = GENERATED_VIDEOS;
+export const SAMPLE_QUEUE = [];
 export const QUEUE = [];
-export const RESOURCES = GENERATED_RESOURCES;
+export const RESOURCES = [];
 
 /* ---------------- FOCUS HISTORY ---------------- */
 export const FOCUS_SESSIONS = [];
@@ -107,10 +100,7 @@ export const ANALYTICS = {
     { k: 'Tasks done', v: '0', u: '/ 0', d: '0.0 h planned · 0 overdue' },
     { k: 'Revision accuracy', v: '0.0', u: '%', d: '9 new · 0 reviews' },
   ],
-  tracks: [
-    { name: 'Machine-Learning', code: 'ML', done: 0, total: 196, pct: 0, ah: '0.00', th: '350.85' },
-    { name: 'Data-Analyst', code: 'DA', done: 0, total: 157, pct: 0, ah: '0.00', th: '140.17' },
-  ],
+  tracks: [],
   trend: [
     { label: 'Dec 09', study: 0, focus: 0 },
     { label: 'Dec 16', study: 0, focus: 0 },
@@ -136,15 +126,11 @@ export const PLANNER = {
     { k: 'Completed', v: '0', d: 'total done' },
   ],
   tasks: [],
-  suggestions: [
-    { t: 'Finish Excel — Pivot Tables', m: 'Data-Analyst · lesson 01 continues', dur: '45 min' },
-    { t: 'SQL joins drill', m: 'Machine-Learning · weakest coverage', dur: '30 min' },
-    { t: 'Review 3 recall cards', m: 'Revision · overdue by 1 day', dur: '10 min' },
-  ],
+  suggestions: [],
 };
 
 /* ---------------- ROADMAPS ---------------- */
-export const ROADMAPS = GENERATED_ROADMAPS;
+export const ROADMAPS = [];
 
 /* ---------------- NOTES ---------------- */
 const CURATED_NOTES = [

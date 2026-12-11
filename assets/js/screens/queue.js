@@ -191,8 +191,8 @@ export function render(root) {
       <div class="q-filters">
         <div class="chips" role="group" aria-label="Track">
           <button class="chip" type="button" data-track="all" aria-pressed="${String(state.track === 'all')}">All <span class="n">${QUEUE.length}</span></button>
-          <button class="chip" type="button" data-track="ML" aria-pressed="${String(state.track === 'ML')}">ML <span class="n">${mlCount}</span></button>
-          <button class="chip" type="button" data-track="DA" aria-pressed="${String(state.track === 'DA')}">DA <span class="n">${daCount}</span></button>
+          ${mlCount ? html`<button class="chip" type="button" data-track="ML" aria-pressed="${String(state.track === 'ML')}">ML <span class="n">${mlCount}</span></button>` : ''}
+          ${daCount ? html`<button class="chip" type="button" data-track="DA" aria-pressed="${String(state.track === 'DA')}">DA <span class="n">${daCount}</span></button>` : ''}
           ${prCount ? html`<button class="chip" type="button" data-track="PR" aria-pressed="${String(state.track === 'PR')}">PR <span class="n">${prCount}</span></button>` : ''}
         </div>
         <div class="chips" role="group" aria-label="Status">
@@ -200,7 +200,7 @@ export function render(root) {
           <button class="chip" type="button" data-status="progress" aria-pressed="${String(state.status === 'progress')}">In progress</button>
           <button class="chip" type="button" data-status="new" aria-pressed="${String(state.status === 'new')}">Not started</button>
           <button class="chip" type="button" data-status="done" aria-pressed="${String(state.status === 'done')}">Completed</button>
-          <button class="chip" type="button" data-status="resources" aria-pressed="${String(state.status === 'resources')}">Resources <span class="n">${RESOURCES.length}</span></button>
+          ${RESOURCES.length ? html`<button class="chip" type="button" data-status="resources" aria-pressed="${String(state.status === 'resources')}">Resources <span class="n">${RESOURCES.length}</span></button>` : ''}
         </div>
         <div class="field grow">
           ${icon('search', 13)}

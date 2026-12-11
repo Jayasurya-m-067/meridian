@@ -120,8 +120,8 @@ export async function render(root) {
               <input id="libFile" name="file" type="file" accept="${ACCEPT_ATTR}" required>
             </div>
             <div class="fld">
-              <label for="libTitle">Title (optional)</label>
-              <input id="libTitle" name="title" type="text" maxlength="160" placeholder="e.g. Lecture 1 — Linear Algebra">
+              <label for="libTitle">Heading / Title</label>
+              <input id="libTitle" name="title" type="text" maxlength="160" placeholder="Write a heading for this video or document">
             </div>
             <div class="fld">
               <label for="libFolder">Course / Folder (optional)</label>

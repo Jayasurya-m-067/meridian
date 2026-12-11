@@ -1,4 +1,4 @@
-const CACHE = 'meridian-shell-v1';
+const CACHE = 'meridian-shell-v2';
 const SHELL = [
   './',
   './index.html',
